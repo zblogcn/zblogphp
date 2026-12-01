@@ -289,7 +289,13 @@ if (count($_POST) > 0) {
 - 钩子行为与旧版完全一致（调用点、触发顺序不变）；
 - 想覆盖某个管理页输出的场景将来可基于模板优先级机制实现，插件输出结构请尽量沿用本表的类名体系，以便样式统一。
 
-## 九、安全与约束清单
+## 九、常见坑
+
+- **变量名 `$lang` 是保留的**：`admin_header.php` 等框架文件在页面作用域内使用**全局** `$lang`（系统语言包，含 `lang_bcp47`、`msg` 等键）。插件页面若声明 `$lang = $zbp->lang['MyPlugin']` 会把它遮蔽掉，触发 `Undefined array key "lang_bcp47"` 致命错误。插件语言包一律用 `$demoLang = $zbp->lang['MyPlugin']` 这类别名。
+- **未登录访问管理页**：直接报错误 6 的页面体验差，建议在 CheckRights 之前判断 `$zbp->user->ID == 0` 时 `Redirect` 到登录页（示例插件已内置此逻辑）。
+- **错误页返回 HTTP 500 是正常行为**：`ShowError()` 抛异常渲染，状态码即 500——「登录失败」也表现为 500，不要误判为服务器故障。
+
+## 十、安全与约束清单
 
 - [ ] 所有页面走 `admin_header.php` 入口（自带 CSP、csrfToken meta），不要裸输出页面
 - [ ] GET 写操作链接用 `BuildSafeCmdURL()`；POST 用 `CheckIsRefererValid()` 或 `ValidToken()`
@@ -299,7 +305,7 @@ if (count($_POST) > 0) {
 - [ ] 历史类名契约不可改名（见 [契约清单](admin-modernization.md)）
 - [ ] 不引外部大 UI 框架（Vue/React/Bootstrap 等），组件靠兼容桥 + safelist 工具类
 
-## 十、示例插件
+## 十一、示例插件
 
 `zb_users/plugin/alma_adminui_demo/` 覆盖了上述全部要素，建议启用后对照阅读：
 
