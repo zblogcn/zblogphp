@@ -206,6 +206,7 @@ function misc_vrs()
 
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="viewport" content="width=device-width,viewport-fit=cover" />
         <?php
         if (strpos(GetVars('HTTP_USER_AGENT', 'SERVER', ''), 'Trident/')) {
             ?>
@@ -215,7 +216,7 @@ function misc_vrs()
         ?>
         <meta name="robots" content="none" />
         <meta name="generator" content="<?php echo $GLOBALS['option']['ZC_BLOG_PRODUCT_FULL']; ?>" />
-        <link rel="stylesheet" href="css/admin.css?<?php echo $GLOBALS['blogversion']; ?>" type="text/css" media="screen" />
+        <link rel="stylesheet" href="css/admin-modern.css?<?php echo $GLOBALS['blogversion']; ?>" type="text/css" media="screen" />
         <script src="script/common.js?<?php echo $GLOBALS['blogversion']; ?>"></script>
         <script src="script/c_admin_js_add.php?hash=<?php echo $zbp->html_js_hash; ?>&<?php echo $GLOBALS['blogversion']; ?>"></script>
         <?php
@@ -280,6 +281,7 @@ function misc_php_zbp_info()
 
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="viewport" content="width=device-width,viewport-fit=cover" />
         <?php
         if (strpos(GetVars('HTTP_USER_AGENT', 'SERVER', ''), 'Trident/')) {
             ?>
@@ -289,7 +291,7 @@ function misc_php_zbp_info()
         ?>
         <meta name="robots" content="none" />
         <meta name="generator" content="<?php echo $GLOBALS['option']['ZC_BLOG_PRODUCT_FULL']; ?>" />
-        <link rel="stylesheet" href="css/admin.css?<?php echo $GLOBALS['blogversion']; ?>" type="text/css" media="screen" />
+        <link rel="stylesheet" href="css/admin-modern.css?<?php echo $GLOBALS['blogversion']; ?>" type="text/css" media="screen" />
         <script src="script/common.js?<?php echo $GLOBALS['blogversion']; ?>"></script>
         <script src="script/c_admin_js_add.php?hash=<?php echo $zbp->html_js_hash; ?>&<?php echo $GLOBALS['blogversion']; ?>"></script>
         <?php
@@ -384,10 +386,6 @@ function misc_php_zbp_info()
 
             hr {
                 display: none;
-            }
-
-            div.bg {
-                background: #3a6ea5 !important;
             }
 
             .h {

@@ -32,7 +32,7 @@ unset($post_data['addinfo']);
     <meta name="renderer" content="webkit" />
     <meta name="viewport" content="width=device-width,viewport-fit=cover" />
     <title><?php echo $GLOBALS['blogname'] . '-' . $GLOBALS['lang']['msg']['error']; ?></title>
-    <link rel="stylesheet" href="<?php echo $GLOBALS['bloghost']; ?>zb_system/css/admin.css?<?php echo $GLOBALS['blogversion']; ?>" type="text/css" media="screen"/>
+    <link rel="stylesheet" href="<?php echo $GLOBALS['bloghost']; ?>zb_system/css/admin-modern.css?<?php echo $GLOBALS['blogversion']; ?>" type="text/css" media="screen"/>
     <script src="<?php echo $GLOBALS['bloghost']; ?>zb_system/script/common.js?<?php echo $GLOBALS['blogversion']; ?>"></script>
     <?php
     foreach ($GLOBALS['hooks']['Filter_Plugin_Other_Header'] as $fpname => &$fpsignal) {
@@ -51,11 +51,11 @@ unset($post_data['addinfo']);
                 <?php
                 if (!$GLOBALS['zbp']->isdebug) {
                     ?>
-                    <div class="divHeader lessinfo" style="margin-bottom:10px;">
+                    <div class="divHeader lessinfo">
                         <b><?php echo FormatString($error->getMessage(), '[noscript]'); ?></b></div>
                     <div class="content lessinfo">
                         <div>
-                            <p style="font-weight: normal;"><?php echo $GLOBALS['lang']['msg']['possible_causes_error']; ?></p>
+                            <p><?php echo $GLOBALS['lang']['msg']['possible_causes_error']; ?></p>
                             <?php echo $error->possible_causes_of_the_error(); ?>
                         </div>
                     </div>
@@ -65,8 +65,7 @@ unset($post_data['addinfo']);
     <?php
     if ($GLOBALS['zbp']->isdebug) {
         ?>
-                    <div class="divHeader moreinfo"
-                         style="margin-bottom:10px;"><?php echo $GLOBALS['lang']['msg']['error_tips']; ?></div>
+                    <div class="divHeader moreinfo"><?php echo $GLOBALS['lang']['msg']['error_tips']; ?></div>
                     <div class="content moreinfo">
                         <div>
                             <p><?php echo $GLOBALS['lang']['msg']['error_info']; ?></p>

@@ -31,6 +31,9 @@
 @source "../../admin/**/*.{php,js}";
 @source "../../function/*.php";
 @source "../../script/*.php";
+/* 边缘页面：login.php、defend/error.php 的类名也参与扫描 */
+@source "../../login.php";
+@source "../../defend/*.php";
 
 /* ============================================================
  * 兼容桥：旧类名 → 新样式
@@ -622,4 +625,126 @@
   .element-visibility-hidden { visibility: hidden; }
   .element-visibility-visible-always { visibility: visible; }
   .element-visibility-hidden-always { visibility: hidden; }
+}
+
+/* ============================================================
+ * 边缘页面：login.php / defend/error.php / c_system_misc.php（misc_vrs、phpinfo）
+ * 历史上这些页面引用 css/admin.css，本次起改引 admin-modern.css；
+ * admin.css 原样保留不删，供未升级场景与外部引用继续使用。
+ * 共用壳：body.body-login / body.error / body.short + .bg #wrapper .logo .login
+ * （结构类名沿用旧标记，插件注入的历史 HTML 仍可正常渲染）
+ * ============================================================ */
+@layer components {
+  body.body-login,
+  body.error,
+  body.short {
+    @apply min-h-screen bg-white font-sans text-admin-text antialiased;
+  }
+
+  /* 顶部深色渐变横幅（旧版蓝色 banner 的现代等价物，位于内容层之下） */
+  .bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -10;
+    width: 100%;
+    height: 15rem;
+    background: linear-gradient(180deg, oklch(24% 0.03 262), oklch(35% 0.05 256));
+  }
+  body.short .bg {
+    height: 12rem;
+  }
+
+  #wrapper {
+    @apply mx-auto w-full px-4 pb-20 sm:px-6;
+  }
+
+  .logo {
+    @apply flex h-44 items-center justify-center sm:h-48;
+  }
+  body.short .logo {
+    @apply h-36;
+  }
+  .logo img {
+    width: 200px;
+    height: 70px;
+    background: url("../image/admin/logo_white.svg") center / contain no-repeat;
+  }
+
+  /* 卡片：登录卡片；错误/权限页加 .loginw 加宽 */
+  .login {
+    @apply relative mx-auto -mt-6 mb-12 w-full max-w-md rounded-2xl bg-admin-surface p-6 shadow-xl ring-1 ring-admin-border sm:p-8;
+  }
+  .login.loginw {
+    @apply max-w-3xl p-6 sm:p-8;
+  }
+
+  /* misc_vrs 权限查看页的 dl/dt/dd 列表（登录表单已不再使用 dl 结构） */
+  .login dl {
+    @apply m-0;
+  }
+  .login dt {
+    @apply mb-3 text-sm leading-relaxed text-admin-muted;
+  }
+  .login dt b {
+    @apply font-medium text-admin-text;
+  }
+  .login dd {
+    @apply border-b border-dashed border-admin-border py-2 text-sm text-admin-muted last:border-b-0;
+  }
+  .login dd b {
+    @apply font-medium text-admin-text;
+  }
+
+  /* defend/error.php 的 divHeader / content / goback 结构 */
+  body.error .divHeader,
+  body.short .divHeader {
+    @apply mb-4 p-0 text-center text-xl font-semibold text-admin-text;
+  }
+  body.error .content,
+  body.short .content {
+    @apply text-sm leading-relaxed text-admin-muted;
+  }
+  body.error .content > div,
+  body.short .content > div {
+    @apply mb-3 rounded-admin border border-admin-border bg-admin-bg/60 p-4;
+  }
+  body.error .content > div > p,
+  body.short .content > div > p {
+    @apply mb-2 font-semibold text-admin-text;
+  }
+  body.error .content pre,
+  body.short .content pre {
+    @apply overflow-x-auto rounded-admin p-3 text-xs leading-relaxed;
+    background: oklch(24% 0.02 260);
+    color: oklch(95% 0.01 260);
+  }
+  body.error .content code,
+  body.short .content code {
+    @apply text-xs;
+  }
+  body.error .table_striped td,
+  body.short .table_striped td {
+    @apply border-b border-admin-border px-2 py-1.5 align-top text-xs;
+  }
+  body.error .goback,
+  body.short .goback {
+    @apply flex flex-wrap items-center gap-3 pt-4;
+  }
+  body.error .goback a,
+  body.short .goback a {
+    @apply inline-flex items-center gap-1.5 rounded-admin border border-admin-border bg-admin-bg px-4 py-2 text-sm font-medium text-admin-text no-underline transition-colors hover:border-admin-primary/40 hover:text-admin-primary;
+  }
+
+  /* 旧配色工具类（error 页与插件历史输出使用，契约保留） */
+  .blodcolor { @apply font-semibold text-admin-primary; }
+  .normalcolor { @apply text-admin-muted; }
+  .lightcolor { color: oklch(80% 0.06 255); }
+  .highcolor { color: oklch(62% 0.15 230); }
+  .anticolor { @apply text-admin-danger; }
+  .bg-blodcolor { @apply bg-admin-sidebar; }
+  .bg-normalcolor { @apply bg-admin-primary; }
+  .bg-lightcolor { @apply bg-admin-bg; }
+  .bg-highcolor { @apply bg-admin-primary/20; }
+  .bg-anticolor { @apply bg-admin-danger; }
 }
