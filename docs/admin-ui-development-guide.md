@@ -221,6 +221,8 @@ MakeSubMenu($strName, $strUrl, $strClass = 'm-left', $strTarget = '', $strId = '
 </div>
 ```
 
+> **注意**：`.SubMenu` 与 `.content-box-tabs` 是两套独立体系，`c_admin_js_add.php` 的选项卡 JS 只驱动后者。SubMenu 里放 `#tabN` 纯锚点不会切换选项卡（用户看到"点不动"）。若想用 SubMenu 做选项卡快速导航，需小段 JS 把点击转发到对应 `.content-box-tabs li a` 并同步 `m-now` 高亮——完整写法见示例插件 `alma_adminui_demo/main.php` 尾部脚本。
+
 ### 状态与列表页（模块/插件/主题卡片类）
 
 | 类名 | 用途 |
