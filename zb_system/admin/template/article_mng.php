@@ -32,11 +32,13 @@ echo '</select>&nbsp;&nbsp;&nbsp;&nbsp;' . $zbp->lang['msg']['type'] . ' <select
 echo '</form>';
 
 echo '<form method="post" action="' . $zbp->host . 'zb_system/cmd.php?act=PostBat&type=' . ZC_POST_TYPE_ARTICLE . '">';
+echo '<div class="table-scroll-x">';
 echo '<table border="1" class="tableFull tableBorder table_hover table_striped tableBorder-thcenter">';
 
 echo implode($tableths) . $tables;
 
 echo '</table>';
+echo '</div>';
 echo '<hr/><p class="pagebar">';
 
 foreach ($p->Buttons as $key => $value) {
