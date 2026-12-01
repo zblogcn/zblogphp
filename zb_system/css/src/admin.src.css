@@ -177,22 +177,32 @@
   .content-box-content { @apply p-4; }
   .tab-content { @apply p-0; }
 
-  /* 插件管理 */
-  .plugin-list { @apply grid gap-3 px-6 py-4 sm:grid-cols-2 xl:grid-cols-3; }
+  /* 插件管理：.plugin-list 是插件表格（tableFull 系）上的类，不是网格容器，勿设 display:grid */
+  .plugin-list i.icon-power { font-weight: bold; color: var(--color-admin-accent); }
+  .plugin-list i.icon-power.off { color: var(--color-admin-muted); }
+  .plugin-list i.icon-power.off:hover { color: var(--color-admin-danger); }
   .plugin-on { @apply text-admin-accent; }
-  .plugin-note { @apply text-xs text-admin-muted; }
+  .plugin-note { @apply text-xs text-admin-muted cursor-pointer; }
   .btn-enable { @apply text-admin-accent; }
   .btn-disable { @apply text-admin-danger; }
   /* 插件配置入口图标（plugin_mng.php，与 .btn-icon 组合输出） */
   .btn-manage { @apply text-admin-muted hover:text-admin-primary transition-colors; }
 
   /* 主题管理 */
-  .theme { @apply rounded-admin border border-admin-border bg-admin-surface overflow-hidden shadow-sm; }
+  .theme { @apply rounded-admin border border-admin-border bg-admin-surface overflow-hidden shadow-sm; width: 230px; height: auto; }
   .theme-name { @apply px-3 pt-3 font-medium text-admin-text; }
   .theme-author { @apply px-3 pb-2 text-xs text-admin-muted; }
   /* theme_mng.php 按 IsUsed 输出 theme-now / theme-other 两种状态卡 */
-  .theme-now { @apply border-admin-primary ring-1 ring-admin-primary/30; }
-  .theme-other { @apply transition-shadow hover:border-admin-muted/60 hover:shadow-md; }
+  .theme-now {
+    @apply float-left border-admin-primary bg-admin-primary/5 ring-1 ring-admin-primary/30;
+    padding: .6em 1em; margin: 0 1em 1em 0;
+  }
+  .theme-other {
+    @apply float-left bg-admin-surface transition-shadow hover:border-admin-muted/60 hover:shadow-md;
+    padding: .6em 1em; margin: 0 1em 1em 0;
+  }
+  /* 浮动小卡包含：防止溢出 divMain2 */
+  body.admin-ThemeMng #divMain2 { display: flow-root; }
   .theme-other a { @apply cursor-pointer; }
   .theme-other .theme-name img { @apply opacity-50; }
   /* 截图框：legacy 几何（原 admin2.css div.theme-img），padding-bottom 撑起固定高度承载外链截图 */
