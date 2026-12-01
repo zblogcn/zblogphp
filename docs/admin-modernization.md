@@ -90,7 +90,7 @@
 
 ## 四、已知问题与注意事项
 
-1. **登录接口 500（环境既有问题，非本次改造引入）**：`cmd.php?act=verify` 在 PHP 8.4 下登录报「非法访问/登录失败」，master 分支同样复现。与后台 UI 改造无关，需另行排查 c_system_event.php 的 CSRF/session 逻辑。
+1. **登录失败表现为 HTTP 500（更正）**：ZBP 的 `ShowError()` 抛异常渲染错误页，状态码即 500。登录密码错误时 `cmd.php?act=verify` 返回 500 + 「登录失败」错误页，master 分支同样如此——这是 ZBP 自身的错误页行为，不是服务器故障，也非本次改造引入。（2026-12-02 复核：修正此前"环境既有问题"的误判。）
 2. **浏览器缓存**：CSS 引用 `?v={blogversion}` 只在版本发布时变化，开发期热更新需手动清缓存。生产发布时随 blogversion 更新自动失效。
 3. **插件视觉交互风险（静态审计发现，未实测）**：`AdminColor`（折叠菜单样式覆写）与 `app_zblogcn_admin_css`（left-logo 注入）两个插件的自带 CSS 假设旧版几何，启用时建议人工过一遍与新框架的组合表现。
 4. **模块管理页 .widget-list**：为兼容 jQuery-UI 拖拽（helper:clone + connectToSortable）保留旧版 float 几何，勿改回 grid/flex。
