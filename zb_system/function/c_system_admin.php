@@ -602,23 +602,6 @@ function Admin_MemberMng()
 {
     global $zbp;
 
-    echo '<div class="divHeader">' . $zbp->lang['msg']['member_manage'] . '</div>';
-    echo '<div class="SubMenu">';
-    foreach ($GLOBALS['hooks']['Filter_Plugin_Admin_MemberMng_SubMenu'] as $fpname => &$fpsignal) {
-        $fpname();
-    }
-    echo '</div>';
-    echo '<div id="divMain2">';
-    echo '<form class="search" id="search" method="post" action="#">';
-
-    echo '<p>' . $zbp->lang['msg']['search'] . ':&nbsp;&nbsp;' . $zbp->lang['msg']['member_level'] . ' <select class="edit" size="1" name="level" style="width:140px;" ><option value="">' . $zbp->lang['msg']['any'] . '</option>';
-    foreach ($zbp->lang['user_level_name'] as $id => $name) {
-        echo '<option value="' . $id . '">' . $name . '</option>';
-    }
-    echo '</select>&nbsp;&nbsp;&nbsp;&nbsp;
-    <input name="search" style="width:250px;" type="text" value="" /> &nbsp;&nbsp;&nbsp;&nbsp;<input type="submit" class="button" value="' . $zbp->lang['msg']['submit'] . '"/></p>';
-    echo '</form>';
-
     $order_get = GetVars('order', 'GET');
 
     $p = new Pagebar('{%host%}zb_system/cmd.php?act=MemberMng{&order=%order%}{&page=%page%}', false);
@@ -682,7 +665,6 @@ function Admin_MemberMng()
     list($button_name_html) = MakeOrderButton('name', $p->UrlRule, $order_get);
     list($button_alias_html) = MakeOrderButton('alias', $p->UrlRule, $order_get);
 
-    echo '<table border="1" class="tableFull tableBorder tableBorder-thcenter table_hover table_striped">';
     $tables = '';
     $tableths = array();
     $tableths[] = '<tr>';
@@ -724,21 +706,7 @@ function Admin_MemberMng()
         $tables .= implode($tabletds);
     }
 
-    echo implode($tableths) . $tables;
-
-    echo '</table>';
-    echo '<hr/><p class="pagebar">';
-    foreach ($p->Buttons as $key => $value) {
-        if ($p->PageNow == $key) {
-            echo '<span class="now-page">' . $key . '</span>&nbsp;&nbsp;';
-        } else {
-            echo '<a href="' . $value . '">' . $key . '</a>&nbsp;&nbsp;';
-        }
-    }
-    echo '</p></div>';
-    echo '<script>ActiveLeftMenu("aMemberMng");</script>';
-    echo '<script>AddHeaderFontIcon("icon-people-fill");</script>';
-    echo '<script>$(\'a.order_button\').parent().bind(\'mouseenter mouseleave\', function() {$(this).find(\'a.order_button\').toggleClass(\'element-visibility-hidden\');});</script>';
+    include ZBP_PATH . 'zb_system/admin/template/member_mng.php';
 }
 
 //###############################################################################################################
@@ -749,22 +717,6 @@ function Admin_MemberMng()
 function Admin_UploadMng()
 {
     global $zbp;
-
-    echo '<div class="divHeader">' . $zbp->lang['msg']['upload_manage'] . '</div>';
-    echo '<div class="SubMenu">';
-    foreach ($GLOBALS['hooks']['Filter_Plugin_Admin_UploadMng_SubMenu'] as $fpname => &$fpsignal) {
-        $fpname();
-    }
-    echo '</div>';
-    echo '<div id="divMain2">';
-
-    echo '<form class="search" name="upload" id="upload" method="post" enctype="multipart/form-data" action="' . BuildSafeCmdURL('act=UploadPst') . '">';
-    echo '<p>' . $zbp->lang['msg']['upload_file'] . ': </p>';
-    echo '<p><input type="file" name="file" size="60" />&nbsp;&nbsp;';
-    echo '<label><input type="checkbox" name="auto_rename" checked/>' . $zbp->lang['msg']['auto_rename_uploadfile'] . '</label>&nbsp;&nbsp;';
-    echo '<input type="submit" class="button" value="' . $zbp->lang['msg']['submit'] . '" onclick="" />&nbsp;&nbsp;';
-    echo '<input class="button" type="reset" value="' . $zbp->lang['msg']['reset'] . '" /></p>';
-    echo '</form>';
 
     $w = array();
     if (!$zbp->CheckRights('UploadAll')) {
@@ -818,7 +770,6 @@ function Admin_UploadMng()
     list($button_logid_html) = MakeOrderButton('logid', $p->UrlRule, $order_get);
     list($button_posttime_html) = MakeOrderButton('posttime', $p->UrlRule, $order_get);
 
-    echo '<table border="1" class="tableFull tableBorder tableBorder-thcenter table_hover table_striped">';
     $tables = '';
     $tableHeaders = array();
     $tableHeaders[] = '<tr>';
@@ -853,20 +804,7 @@ function Admin_UploadMng()
         $tables .= implode($ret);
     }
 
-    echo implode($tableHeaders) . $tables;
-    echo '</table>';
-    echo '<hr/><p class="pagebar">';
-    foreach ($p->Buttons as $key => $value) {
-        if ($p->PageNow == $key) {
-            echo '<span class="now-page">' . $key . '</span>&nbsp;&nbsp;';
-        } else {
-            echo '<a href="' . $value . '">' . $key . '</a>&nbsp;&nbsp;';
-        }
-    }
-    echo '</p></div>';
-    echo '<script>ActiveLeftMenu("aUploadMng");</script>';
-    echo '<script>AddHeaderFontIcon("icon-inboxes-fill");</script>';
-    echo '<script>$(\'a.order_button\').parent().bind(\'mouseenter mouseleave\', function() {$(this).find(\'a.order_button\').toggleClass(\'element-visibility-hidden\');});</script>';
+    include ZBP_PATH . 'zb_system/admin/template/upload_mng.php';
 }
 
 //###############################################################################################################
@@ -980,53 +918,7 @@ function Admin_ThemeMng()
 
     $allthemes = $zbp->LoadThemes();
 
-    echo '<div class="divHeader">' . $zbp->lang['msg']['theme_manage'] . '</div>';
-    echo '<div class="SubMenu">';
-    foreach ($GLOBALS['hooks']['Filter_Plugin_Admin_ThemeMng_SubMenu'] as $fpname => &$fpsignal) {
-        $fpname();
-    }
-    echo '</div>';
-    echo '<div id="divMain2" style="min-width:550px;"><form id="frmTheme" method="post" action="../cmd.php?act=ThemeSet">';
-    echo '<input type="hidden" name="csrfToken" value="' . $zbp->GetCSRFToken() . '">';
-    echo '<input type="hidden" name="theme" id="theme" value="" />';
-    echo '<input type="hidden" name="style" id="style" value="" />';
-
-    foreach ($allthemes as $theme) {
-        echo "\n\n";
-
-        echo '<div class="theme ' . ($theme->IsUsed() ? 'theme-now' : 'theme-other') . '"';
-        echo ' data-themeid="' . htmlspecialchars($theme->id) . '"';
-        echo ' data-themename="' . htmlspecialchars($theme->name) . '"';
-        echo '>';
-        echo '<div class="theme-name">';
-
-        if (isset($zbp->lang[$theme->id]['theme_name'])) {
-            $theme->name = $zbp->lang[$theme->id]['theme_name'];
-        }
-
-        if ($theme->IsUsed() && $theme->path && !in_array('AppCentre', $zbp->GetPreActivePlugin())) {
-            echo '<a href="' . $theme->GetManageUrl() . '" title="' . $zbp->lang['msg']['manage'] . '"><i class="icon-tools"></i></a>&nbsp;&nbsp;';
-        } else {
-            echo '<i class="icon-layout-text-sidebar-reverse"></i>&nbsp;&nbsp;';
-        }
-        echo '<a target="_blank" href="' . htmlspecialchars($theme->url) . '" title=""><strong style="display:none;">' . htmlspecialchars($theme->id) . '</strong>';
-        echo '<b>' . htmlspecialchars($theme->name) . '</b></a></div>';
-        echo '<div class="theme-img"><span><img src="' . $theme->GetScreenshot() . '" title="' . htmlspecialchars($theme->name) . '" alt="' . htmlspecialchars($theme->name) . '" /></span></div>';
-        echo '<div class="theme-author">' . $zbp->lang['msg']['author'] . ': <a target="_blank" href="' . htmlspecialchars($theme->author_url) . '">' . htmlspecialchars($theme->author_name) . '</a></div>';
-        echo '<div class="theme-style">';
-        echo '<select class="edit" size="1" title="' . $zbp->lang['msg']['style'] . '">';
-        foreach ($theme->GetCssFiles() as $key => $value) {
-            echo '<option value="' . htmlspecialchars($key) . '" ' . ($theme->IsUsed() ? ($key == $zbp->style ? 'selected="selected"' : '') : '') . '>' . basename($value) . '</option>';
-        }
-        echo '</select>';
-        echo '<input type="button" onclick="$(\'#style\').val($(this).prev().val());$(\'#theme\').val(\'' . $theme->id . '\');$(\'#frmTheme\').submit();" class="theme-activate button" value="' . $zbp->lang['msg']['enable'] . '">';
-        echo '</div>';
-        echo '</div>';
-    }
-
-    echo '</form></div>';
-    echo '<script>ActiveLeftMenu("aThemeMng");</script>';
-    echo '<script>AddHeaderFontIcon("icon-grid-1x2-fill");</script>';
+    include ZBP_PATH . 'zb_system/admin/template/theme_mng.php';
 }
 
 //###############################################################################################################
@@ -1037,14 +929,6 @@ function Admin_ThemeMng()
 function Admin_ModuleMng()
 {
     global $zbp;
-
-    echo '<div class="divHeader">' . $zbp->lang['msg']['module_manage'] . '</div>';
-    echo '<div class="SubMenu">';
-    foreach ($GLOBALS['hooks']['Filter_Plugin_Admin_ModuleMng_SubMenu'] as $fpname => &$fpsignal) {
-        $fpname();
-    }
-    echo '</div>';
-    echo '<div id="divMain2" style="min-width:550px;">';
 
     $sm = array();
     $um = array();
@@ -1066,180 +950,9 @@ function Admin_ModuleMng()
         }
     }
 
-    //widget-list begin
-    echo '<div class="widget-left">';
-    echo '<div class="widget-list">';
-
-    echo '<script>';
-    echo 'var functions = {';
-    foreach ($zbp->modules as $key => $value) {
-        echo "'" . $value->FileName . "':'" . $value->Source . "' ,";
-    }
-    echo "'':''};";
-    echo '</script>';
-    echo "\r\n";
-    echo '<div class="widget-list-header">' . $zbp->lang['msg']['system_module'] . '</div>';
-    echo '<div class="widget-list-note">' . $zbp->lang['msg']['drag_module_to_sidebar'] . '</div>';
-    echo "\r\n";
-    foreach ($sm as $m) {
-        CreateModuleDiv($m);
-    }
-
-    echo '<div class="widget-list-header">' . $zbp->lang['msg']['user_module'] . '</div>';
-    echo "\r\n";
-    foreach ($um as $m) {
-        CreateModuleDiv($m);
-    }
-
-    echo '<div class="widget-list-header">' . $zbp->lang['msg']['plugin_module'] . '</div>';
-    echo "\r\n";
-    foreach ($pm as $m) {
-        CreateModuleDiv($m);
-    }
-
-    echo '<div class="widget-list-header">' . $zbp->lang['msg']['theme_module'] . '(htm)</div>';
-    echo "\r\n";
-    foreach ($tm as $m) {
-        CreateModuleDiv($m);
-    }
-
     $sideids = array(1 => '', 2 => '2', 3 => '3', 4 => '4', 5 => '5', 6 => '6', 7 => '7', 8 => '8', 9 => '9');
 
-    echo '<hr/>';
-    echo "\r\n";
-    echo '<form id="edit" method="post" action="' . BuildSafeCmdURL('act=SidebarSet') . '">';
-
-    foreach ($sideids as $key => $value) {
-        echo '<input type="hidden" id="strsidebar' . $value . '" name="edtSidebar' . $value . '" value="' . $zbp->option['ZC_SIDEBAR' . $value . '_ORDER'] . '"/>';
-    }
-    echo '</form>';
-    echo "\r\n";
-    echo '<div class="clear"></div></div>';
-    echo '</div>';
-    //widget-list end
-    echo "\r\n";
-    //siderbar-list begin
-    foreach ($sideids as $key => $value) {
-        $id = 'sidebar' . $value;
-        echo '<div class="siderbar-list">';
-        echo '<div class="siderbar-drop" id="siderbar' . $value . '"><div class="siderbar-header">' . $zbp->lang['msg'][$id] . '&nbsp;<img class="roll" src="../image/admin/loading.gif" width="16" alt="" /><span class="ui-icon ui-icon-triangle-1-s"></span></div><div  class="siderbar-sort-list" >';
-        echo '<div class="siderbar-note" >' . str_replace('%s', count($zbp->template->$id), $zbp->lang['msg']['sidebar_module_count']) . '</div>';
-        foreach ($zbp->template->$id as $m) {
-            CreateModuleDiv($m, false);
-        }
-        echo '</div></div>';
-        echo "\r\n";
-    }
-
-    echo '<div class="clear"></div></div>';
-    //siderbar-list end
-    echo "\r\n";
-    echo '<div class="clear"></div>';
-
-    echo '</div>';
-    echo "\r\n";
-
-    echo '<script>ActiveLeftMenu("aModuleMng");</script>'; ?>
-    <script>
-        $(function() {
-            function sortFunction() {
-                <?php
-                foreach ($sideids as $key => $value) {
-                    echo '
-        var s' . $key . ' = "";
-        $("#siderbar' . $value . '").find("div.funid").each(function(i) {
-            s' . $key . ' += $(this).html() + "|";
-        });
-        ';
-                    echo '$("#strsidebar' . $value . '").val(s' . $key . ');';
-                }
-                ?>
-
-                $.post($("#edit").attr("action"), {
-                    <?php
-                    foreach ($sideids as $key => $value) {
-                        echo '"sidebar' . $value . '": s' . $key . ',';
-                    }
-                    ?>
-                    },
-                    function(data) {
-                        //alert("Data Loaded: " + data);
-                    });
-
-            };
-
-            var t, f = 1;
-
-            function hideWidget(item) {
-                item.find(".ui-icon").removeClass("ui-icon-triangle-1-s").addClass("ui-icon-triangle-1-w");
-                t = item.next();
-                t.find(".widget").hide("fast").end().show();
-                t.find(".siderbar-note>span").text(t.find(".widget").length);
-            }
-
-            function showWidget(item) {
-                item.find(".ui-icon").removeClass("ui-icon-triangle-1-w").addClass("ui-icon-triangle-1-s");
-                t = item.next();
-                t.find(".widget").show("fast");
-                t.find(".siderbar-note>span").text(t.find(".widget").length);
-            }
-
-            $(".siderbar-header").click(function() {
-                if ($(this).hasClass("clicked")) {
-                    showWidget($(this));
-                    $(this).removeClass("clicked");
-                } else {
-                    hideWidget($(this));
-                    $(this).addClass("clicked");
-                }
-            });
-
-            $(".siderbar-sort-list").sortable({
-                items: '.widget',
-                start: function(event, ui) {
-                    showWidget(ui.item.parent().prev());
-                },
-                stop: function(event, ui) {
-                    var c = ui.item.find(".funid").html();
-                    var siderbarName = [];
-                    ui.item.parent().find(".funid").each(function(item, element) {
-                        var c = $(element).html();
-                        if (siderbarName[c] !== undefined) {
-                            siderbarName[c] += 1
-                        } else {
-                            siderbarName[c] = 1
-                        }
-                    })
-                    if (siderbarName[c] > 1) {
-                        ui.item.remove();
-                    };
-
-                    $(this).parent().find(".roll").show("slow");
-                    sortFunction();
-                    $(this).parent().find(".roll").hide("slow");
-                    showWidget($(this).parent().prev());
-                }
-            }).disableSelection();
-
-            $(".widget-list>.widget").draggable({
-                connectToSortable: ".siderbar-sort-list",
-                revert: "invalid",
-                containment: "document",
-                helper: "clone",
-                cursor: "move"
-            }).disableSelection();
-
-            $(".widget-list").droppable({
-                accept: ".siderbar-sort-list>.widget",
-                drop: function(event, ui) {
-                    ui.draggable.remove();
-                }
-            });
-
-        });
-    </script>
-    <?php
-    echo '<script>AddHeaderFontIcon("icon-grid-3x3-gap-fill");</script>';
+    include ZBP_PATH . 'zb_system/admin/template/module_mng.php';
 }
 
 //###############################################################################################################
@@ -1252,23 +965,6 @@ function Admin_PluginMng()
     global $zbp;
 
     $allplugins = $zbp->LoadPlugins();
-
-    echo '<div class="divHeader">' . $zbp->lang['msg']['plugin_manage'] . '</div>';
-    echo '<div class="SubMenu">';
-    foreach ($GLOBALS['hooks']['Filter_Plugin_Admin_PluginMng_SubMenu'] as $fpname => &$fpsignal) {
-        $fpname();
-    }
-    echo '</div>';
-    echo '<div id="divMain2">';
-    echo '<table border="1" class="tableFull tableBorder tableBorder-thcenter table_hover table_striped plugin-list">';
-    echo '<tr>
-
-    <th></th>
-    <th>' . $zbp->lang['msg']['name'] . '</th>
-    <th>' . $zbp->lang['msg']['author'] . '</th>
-    <th>' . $zbp->lang['msg']['date'] . '</th>
-    <th></th>
-    </tr>';
 
     $plugins = array();
 
@@ -1295,35 +991,7 @@ function Admin_PluginMng()
         }
     }
 
-    foreach ($plugins as $plugin) {
-        echo '<tr>';
-        echo '<td class="td5 tdCenter' . ($plugin->type == 'plugin' ? ' plugin' : '') . ($plugin->IsUsed() ? ' plugin-on' : '') . '" data-pluginid="' . htmlspecialchars($plugin->id) . '"><img ' . ($plugin->IsUsed() ? '' : 'style="opacity:0.2"') . ' src="' . $plugin->GetLogo() . '" alt="" width="32" height="32" /></td>';
-        echo '<td class="td25"><span class="plugin-note" title="' . htmlspecialchars($plugin->note) . '">' . htmlspecialchars($plugin->name) . ' ' . htmlspecialchars($plugin->version) . '</span></td>';
-        echo '<td class="td20"><a href="' . htmlspecialchars($plugin->author_url) . '" target="_blank">' . htmlspecialchars($plugin->author_name) . '</a></td>';
-        echo '<td class="td20">' . htmlspecialchars($plugin->modified) . '</td>';
-        echo '<td class="td10 tdCenter">';
-
-        if ($plugin->type == 'plugin') {
-            if ($plugin->IsUsed()) {
-                echo '<a href="' . BuildSafeCmdURL('act=PluginDis&amp;name=' . htmlspecialchars($plugin->id)) . '" title="' . $zbp->lang['msg']['disable'] . '" class="btn-icon btn-disable" data-pluginid="' . htmlspecialchars($plugin->id) . '"><i class="icon-cancel on"></i></a>';
-                echo '&nbsp;&nbsp;&nbsp;&nbsp;';
-            } else {
-                echo '<a href="' . BuildSafeCmdURL('act=PluginEnb&amp;name=' . htmlspecialchars($plugin->id)) . '" title="' . $zbp->lang['msg']['enable'] . '" class="btn-icon btn-enable" data-pluginid="' . htmlspecialchars($plugin->id) . '"><i class="icon-power off"></i></a>';
-            }
-        }
-
-        if ($plugin->IsUsed() && $plugin->CanManage()) {
-            echo '<a href="' . $plugin->GetManageUrl() . '" title="' . $zbp->lang['msg']['manage'] . '" class="btn-icon btn-manage" data-pluginid="' . htmlspecialchars($plugin->id) . '"><i class="icon-tools"></i></a>';
-        }
-
-        echo '</td>';
-
-        echo '</tr>';
-    }
-    echo '</table>';
-    echo '</div>';
-    echo '<script>ActiveLeftMenu("aPluginMng");';
-    echo 'AddHeaderFontIcon("icon-puzzle-fill"); $(".plugin-note").tooltip();</script>';
+    include ZBP_PATH . 'zb_system/admin/template/plugin_mng.php';
 }
 
 //###############################################################################################################
@@ -1335,185 +1003,11 @@ function Admin_SettingMng()
 {
     global $zbp;
 
-    echo '<div class="divHeader">' . $zbp->lang['msg']['settings'] . '</div>';
-    echo '<div class="SubMenu">';
-    foreach ($GLOBALS['hooks']['Filter_Plugin_Admin_SettingMng_SubMenu'] as $fpname => &$fpsignal) {
-        $fpname();
+    $decodedBlogHost = $zbp->option['ZC_BLOG_HOST'];
+    if (stripos($zbp->option['ZC_BLOG_HOST'], '/xn--') !== false && function_exists('mb_strtolower')) {
+        $Punycode = new Punycode();
+        $decodedBlogHost = $Punycode->decode($zbp->option['ZC_BLOG_HOST']);
     }
-    echo '</div>';
-    ?>
-    <form method="post" action="<?php echo BuildSafeCmdURL('act=SettingSav'); ?>" onsubmit="return checkDomain();">
-        <div id="divMain2">
-            <div class="content-box">
-                <!-- Start Content Box -->
 
-                <div class="content-box-header">
-                    <ul class="content-box-tabs">
-                        <li><a href="#tab1" class="default-tab"><span><?php echo $zbp->lang['msg']['basic_setting']; ?></span></a></li>
-                        <li><a href="#tab2"><span><?php echo $zbp->lang['msg']['global_setting']; ?></span></a></li>
-                        <li><a href="#tab3"><span><?php echo $zbp->lang['msg']['page_setting']; ?></span></a></li>
-                        <li><a href="#tab4"><span><?php echo $zbp->lang['msg']['comment_setting']; ?></span></a></li>
-                        <li><a href="#tab5"><span><?php echo @$zbp->langs->msg->backend_setting; ?></span></a></li>
-                        <li><a href="#tab6"><span><?php echo $zbp->lang['msg']['api_setting']; ?></span></a></li>
-                    </ul>
-                    <div class="clear"></div>
-                </div>
-                <!-- End .content-box-header -->
-
-                <div class="content-box-content">
-                    <?php
-                    $decodedBlogHost = $zbp->option['ZC_BLOG_HOST'];
-                    if (stripos($zbp->option['ZC_BLOG_HOST'], '/xn--') !== false && function_exists('mb_strtolower')) {
-                        $Punycode = new Punycode();
-                        $decodedBlogHost = $Punycode->decode($zbp->option['ZC_BLOG_HOST']);
-                    }
-
-                    echo '<div class="tab-content default-tab" style="border:none;padding:0px;margin:0;" id="tab1">';
-                    echo '<table style="padding:0px;margin:0px;width:100%;" class="table_hover table_striped">';
-                    echo '<tr><td class="td25"><p><b>' . $zbp->lang['msg']['blog_host'] . '</b><br/>';
-                    if ($zbp->ispermanent_domain) {
-                        echo '<span class="note">' . $zbp->lang['msg']['permanent_domain_is_enable'] . '</span><br/>';
-                    }
-                    if ($zbp->ispermanent_domain && (Null2Empty(GetValueInArray($zbp->option, 'ZC_PERMANENT_DOMAIN_FORCED_URL')) == '') && $zbp->option['ZC_PERMANENT_DOMAIN_ENABLE']) {
-                        echo '<span class="note">' . $zbp->lang['msg']['blog_host_add'] . '</span>';
-                    }
-                    echo '</p></td><td><p><input id="ZC_BLOG_HOST" name="ZC_BLOG_HOST" style="max-width:600px;width:90%;" type="text" value="' . $decodedBlogHost . '" ' . (($zbp->option['ZC_PERMANENT_DOMAIN_ENABLE'] && (Null2Empty(GetValueInArray($zbp->option, 'ZC_PERMANENT_DOMAIN_FORCED_URL'))) == '') ? '' : 'readonly="readonly" ') . 'oninput="disableSubmit($(this).val())" />&nbsp;&nbsp;';
-                    if ($zbp->ispermanent_domain && (Null2Empty(GetValueInArray($zbp->option, 'ZC_PERMANENT_DOMAIN_FORCED_URL')) == '') && $zbp->option['ZC_PERMANENT_DOMAIN_ENABLE']) {
-                        echo '<span class="js-tip"></span>';
-                        echo '<p><label onclick="$(\'#ZC_BLOG_HOST\').prop(\'readonly\', $(\'#ZC_PERMANENT_DOMAIN_ENABLE\').val()==0?true:false);   if($(\'#ZC_PERMANENT_DOMAIN_ENABLE\').val()==0){enableSubmit();$(\'.js-tip\').html(\'\');}else {disableSubmit();}"><input type="text" id="ZC_PERMANENT_DOMAIN_ENABLE" name="ZC_PERMANENT_DOMAIN_ENABLE" class="checkbox" value="' . $zbp->option['ZC_PERMANENT_DOMAIN_ENABLE'] . '"/></label>' . $zbp->lang['msg']['permanent_domain'] . '<span style="display:none;"></span></p>';
-                        echo '<script>
-var bCheck = false;
-function disableSubmit(newurl){
-    bCheck = true;
-}
-function enableSubmit(newurl){
-    bCheck = false;
-}
-function checkDomain(){
-    if(bCheck === false)return true;
-    if(bCheck === true){
-        var i = changeDomain($(\'#ZC_BLOG_HOST\').val());
-        if(i === true)
-            return true;
-        else
-            return false;
-    }
-}
-function changeDomain(newurl){
-    var token = "' . CreateWebToken("", (time() + 3600)) . '";
-    newurl = newurl.replace(" ","");
-    if(newurl.substr(newurl.length-1,1) != "/" ){
-        newurl = newurl + "/";
-    }
-    url = bloghost + "zb_system/cmd.php?act=misc&type=ping&token=" + token;
-    $(".js-tip").html("<em>' . $zbp->lang['msg']['verifying'] . '</em>");
-    $.getJSON(url,{url:newurl},function(data) {
-        if (data) {
-          $(".js-tip").html(data.err.msg);
-          if(data.err.code == 0){
-            enableSubmit();
-            return true;
-          }
-          console.log(data);
-          disableSubmit();
-          return false;
-        }
-      }).fail(function() {
-        $(".js-tip").html("<em>' . $zbp->lang['msg']['verify_fail'] . '</em>");
-        console.log( "error" );
-        disableSubmit();
-        return false;
-      });
-}
-    </script>';
-                    } else {
-                        echo '<script>
-function checkDomain(){
-    return true;
-}
-    </script>';
-                    };
-                    echo '</td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['blog_name'] . '</b></p></td><td><p><input id="ZC_BLOG_NAME" name="ZC_BLOG_NAME" style="max-width:600px;width:90%;" type="text" value="' . htmlspecialchars($zbp->option['ZC_BLOG_NAME']) . '" /></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['blog_subname'] . '</b></p></td><td><p><input id="ZC_BLOG_SUBNAME" name="ZC_BLOG_SUBNAME" style="max-width:600px;width:90%;"  type="text" value="' . htmlspecialchars($zbp->option['ZC_BLOG_SUBNAME']) . '" /></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['copyright'] . '</b><br/><span class="note">' . $zbp->lang['msg']['copyright_add'] . '</span></p></td><td><p><textarea cols="3" rows="6" id="ZC_BLOG_COPYRIGHT" name="ZC_BLOG_COPYRIGHT" style="max-width:600px;width:90%;">' . htmlspecialchars($zbp->option['ZC_BLOG_COPYRIGHT']) . '</textarea></p></td></tr>';
-
-                    echo '</table>';
-                    echo '</div>';
-
-                    echo '<div class="tab-content" style="border:none;padding:0px;margin:0;" id="tab2">';
-                    echo '<table style="padding:0px;margin:0px;width:100%;" class="table_hover table_striped">';
-
-                    echo '<tr><td class="td25"><p><b>' . $zbp->lang['msg']['blog_timezone'] . '</b></p></td><td><p><select id="ZC_TIME_ZONE_NAME" name="ZC_TIME_ZONE_NAME" style="max-width:600px;width:90%;" >';
-                    echo CreateOptionsOfTimeZone($zbp->option['ZC_TIME_ZONE_NAME']);
-                    echo '</select></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['blog_language'] . '</b></p></td><td><p><select id="ZC_BLOG_LANGUAGEPACK" name="ZC_BLOG_LANGUAGEPACK" style="max-width:600px;width:90%;" >';
-                    echo CreateOptionsOfLang($zbp->option['ZC_BLOG_LANGUAGEPACK']);
-                    echo '</select></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['debug_mode'] . '</b></p></td><td><p><input id="ZC_DEBUG_MODE" name="ZC_DEBUG_MODE" type="text" value="' . $zbp->option['ZC_DEBUG_MODE'] . '" class="checkbox"/></p></td></tr>';
-                    echo '<tr><td><p><b>' . @$zbp->langs->msg->show_warning_error . '</b></p></td><td><p><input id="ZC_DEBUG_MODE_WARNING" name="ZC_DEBUG_MODE_WARNING" type="text" value="' . $zbp->option['ZC_DEBUG_MODE_WARNING'] . '" class="checkbox"/></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['additional_security'] . '</b></p></td><td><p><input id="ZC_ADDITIONAL_SECURITY" name="ZC_ADDITIONAL_SECURITY" type="text" value="' . $zbp->option['ZC_ADDITIONAL_SECURITY'] . '" class="checkbox"/></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['using_cdn_guest_type'] . '</b></p></td><td><p><select id="ZC_USING_CDN_GUESTIP_TYPE" name="ZC_USING_CDN_GUESTIP_TYPE" style="max-width:600px;width:90%;" >';
-                    echo CreateOptionsOfGuestIPType($zbp->option['ZC_USING_CDN_GUESTIP_TYPE']);
-                    echo '</select></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['enable_xmlrpc'] . '</b></p></td><td><p><input id="ZC_XMLRPC_ENABLE" name="ZC_XMLRPC_ENABLE" type="text" value="' . $zbp->option['ZC_XMLRPC_ENABLE'] . '" class="checkbox"/></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['close_site'] . '</b></p></td><td><p><input id="ZC_CLOSE_SITE" name="ZC_CLOSE_SITE" type="text" value="' . $zbp->option['ZC_CLOSE_SITE'] . '" class="checkbox"/></p></td></tr>';
-
-                    echo '</table>';
-                    echo '</div>';
-                    echo '<div class="tab-content" style="border:none;padding:0px;margin:0;" id="tab3">';
-                    echo '<table style="padding:0px;margin:0px;width:100%;" class="table_hover table_striped">';
-
-                    echo '<tr><td class="td25"><p><b>' . $zbp->lang['msg']['display_count'] . '</b></p></td><td><p><input id="ZC_DISPLAY_COUNT" name="ZC_DISPLAY_COUNT" style="max-width:600px;width:90%;" type="text" value="' . $zbp->option['ZC_DISPLAY_COUNT'] . '" /></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['display_subcategorys'] . '</b></p></td><td><p><input id="ZC_DISPLAY_SUBCATEGORYS" name="ZC_DISPLAY_SUBCATEGORYS" type="text" value="' . $zbp->option['ZC_DISPLAY_SUBCATEGORYS'] . '" class="checkbox"/></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['pagebar_count'] . '</b></p></td><td><p><input id="ZC_PAGEBAR_COUNT" name="ZC_PAGEBAR_COUNT" style="max-width:600px;width:90%;" type="text" value="' . $zbp->option['ZC_PAGEBAR_COUNT'] . '" /></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['search_count'] . '</b></p></td><td><p><input id="ZC_SEARCH_COUNT" name="ZC_SEARCH_COUNT" style="max-width:600px;width:90%;" type="text" value="' . $zbp->option['ZC_SEARCH_COUNT'] . '" /></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['syntax_high_lighter'] . '</b></p></td><td><p><input id="ZC_SYNTAXHIGHLIGHTER_ENABLE" name="ZC_SYNTAXHIGHLIGHTER_ENABLE" type="text" value="' . $zbp->option['ZC_SYNTAXHIGHLIGHTER_ENABLE'] . '" class="checkbox"/></p></td></tr>';
-                    echo '</table>';
-                    echo '</div>';
-                    echo '<div class="tab-content" style="border:none;padding:0px;margin:0;" id="tab4">';
-                    echo '<table style="padding:0px;margin:0px;width:100%;" class="table_hover table_striped">';
-
-                    echo '<tr><td class="td25"><p><b>' . $zbp->lang['msg']['comment_turnoff'] . '</b></p></td><td><p><input id="ZC_COMMENT_TURNOFF" name="ZC_COMMENT_TURNOFF" type="text" value="' . $zbp->option['ZC_COMMENT_TURNOFF'] . '" class="checkbox"/></p></td></tr>';
-                    echo '<tr><td class="td25"><p><b>' . $zbp->lang['msg']['comment_audit'] . '</b><br/><span class="note">' . $zbp->lang['msg']['comment_audit_comment'] . '</span></p></td><td><p><input id="ZC_COMMENT_AUDIT" name="ZC_COMMENT_AUDIT" type="text" value="' . $zbp->option['ZC_COMMENT_AUDIT'] . '" class="checkbox"/></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['comment_reverse_order'] . '</b></p></td><td><p><input id="ZC_COMMENT_REVERSE_ORDER" name="ZC_COMMENT_REVERSE_ORDER" type="text" value="' . $zbp->option['ZC_COMMENT_REVERSE_ORDER'] . '" class="checkbox"/></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['comments_display_count'] . '</b></p></td><td><p><input id="ZC_COMMENTS_DISPLAY_COUNT" name="ZC_COMMENTS_DISPLAY_COUNT" type="text" value="' . $zbp->option['ZC_COMMENTS_DISPLAY_COUNT'] . '"  style="max-width:600px;width:90%;" /></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['comment_verify_enable'] . '</b></p></td><td><p><input id="ZC_COMMENT_VERIFY_ENABLE" name="ZC_COMMENT_VERIFY_ENABLE" type="text" value="' . $zbp->option['ZC_COMMENT_VERIFY_ENABLE'] . '" class="checkbox"/></p></td></tr>';
-
-                    echo '</table>';
-                    echo '</div>';
-                    echo '<div class="tab-content" style="border:none;padding:0px;margin:0;" id="tab5">';
-                    echo '<table style="padding:0px;margin:0px;width:100%;" class="table_hover table_striped">';
-                    echo '<tr><td class="td25"><p><b>' . $zbp->lang['msg']['allow_upload_type'] . '</b></p></td><td><p><input id="ZC_UPLOAD_FILETYPE" name="ZC_UPLOAD_FILETYPE" style="max-width:600px;width:90%;" type="text" value="' . htmlspecialchars($zbp->option['ZC_UPLOAD_FILETYPE']) . '" /></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['allow_upload_size'] . '</b><br/><span class="note">upload_max_filesize=' . ini_get('upload_max_filesize') . '<br/>post_max_size=' . ini_get('post_max_size') . '</span></p></td><td><p><input id="ZC_UPLOAD_FILESIZE" name="ZC_UPLOAD_FILESIZE" style="max-width:600px;width:90%;" type="text" value="' . $zbp->option['ZC_UPLOAD_FILESIZE'] . '" /></p></td></tr>';
-                    echo '<tr><td><p><b>' . @$zbp->langs->msg->get_text_intro . '</b></p></td><td><p><input id="ZC_ARTICLE_INTRO_WITH_TEXT" name="ZC_ARTICLE_INTRO_WITH_TEXT" type="text" value="' . $zbp->option['ZC_ARTICLE_INTRO_WITH_TEXT'] . '" class="checkbox"/></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['manage_count'] . '</b></p></td><td><p><input id="ZC_MANAGE_COUNT" name="ZC_MANAGE_COUNT" style="max-width:600px;width:90%;" type="text" value="' . $zbp->option['ZC_MANAGE_COUNT'] . '" /></p></td></tr>';
-                    echo '<tr><td><p><b>' . @$zbp->langs->msg->enable_post_batch_delete . '</b></p></td><td><p><input id="ZC_POST_BATCH_DELETE" name="ZC_POST_BATCH_DELETE" type="text" value="' . $zbp->option['ZC_POST_BATCH_DELETE'] . '" class="checkbox"/></p></td></tr>';
-                    echo '<tr><td><p><b>' . @$zbp->langs->msg->delete_member_with_alldata . '</b></p></td><td><p><input id="ZC_DELMEMBER_WITH_ALLDATA" name="ZC_DELMEMBER_WITH_ALLDATA" type="text" value="' . $zbp->option['ZC_DELMEMBER_WITH_ALLDATA'] . '" class="checkbox"/></p></td></tr>';
-                    echo '<tr><td><p><b>' . @$zbp->langs->msg->category_legacy_display . '</b></p></td><td><p><input id="ZC_CATEGORY_MANAGE_LEGACY_DISPLAY" name="ZC_CATEGORY_MANAGE_LEGACY_DISPLAY" type="text" value="' . $zbp->option['ZC_CATEGORY_MANAGE_LEGACY_DISPLAY'] . '" class="checkbox"/></p></td></tr>';
-                    //echo '<tr><td><p><b>' . @$zbp->langs->msg->enable_login_csrfcheck . '</b></p></td><td><p><input id="ZC_LOGIN_CSRFCHECK_ENABLE" name="ZC_LOGIN_CSRFCHECK_ENABLE" type="text" value="' . $zbp->option['ZC_LOGIN_CSRFCHECK_ENABLE'] . '" class="checkbox"/></p></td></tr>';
-                    echo '<tr><td><p><b>' . @$zbp->langs->msg->enable_login_verify . '</b></p></td><td><p><input id="ZC_LOGIN_VERIFY_ENABLE" name="ZC_LOGIN_VERIFY_ENABLE" type="text" value="' . $zbp->option['ZC_LOGIN_VERIFY_ENABLE'] . '" class="checkbox"/></p></td></tr>';
-                    echo '</table>';
-                    echo '</div>';
-
-                    echo '<div class="tab-content" style="border:none;padding:0px;margin:0;" id="tab6">';
-                    echo '<table style="padding:0px;margin:0px;width:100%;" class="table_hover table_striped">';
-                    echo '<tr><td class="td25"><p><b>' . $zbp->lang['msg']['enable_api'] . '</b></p></td><td><p><input id="ZC_API_ENABLE" name="ZC_API_ENABLE" type="text" value="' . $zbp->option['ZC_API_ENABLE'] . '" class="checkbox"/></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['enable_api_throttle'] . '</b><br/><span class="note">' . $zbp->lang['msg']['enable_api_throttle_note'] . '</span></p></td><td><p><input id="ZC_API_THROTTLE_ENABLE" name="ZC_API_THROTTLE_ENABLE" type="text" value="' . $zbp->option['ZC_API_THROTTLE_ENABLE'] . '" class="checkbox"/></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['api_throttle_max_reqs_per_min'] . '</b><br/><span class="note">' . $zbp->lang['msg']['api_throttle_max_reqs_note'] . '</span></p></td><td><p><input id="ZC_API_THROTTLE_MAX_REQS_PER_MIN" name="ZC_API_THROTTLE_MAX_REQS_PER_MIN" style="max-width:600px;width:90%;" type="text" value="' . $zbp->option['ZC_API_THROTTLE_MAX_REQS_PER_MIN'] . '" /></p></td></tr>';
-                    echo '<tr><td><p><b>' . $zbp->lang['msg']['api_display_count'] . '</b><br/><span class="note">' . $zbp->lang['msg']['api_throttle_max_reqs_note'] . '</span></p></td><td><p><input id="ZC_API_DISPLAY_COUNT" name="ZC_API_DISPLAY_COUNT" style="max-width:600px;width:90%;" type="text" value="' . $zbp->option['ZC_API_DISPLAY_COUNT'] . '" /></p></td></tr>';
-                    echo '</table>';
-                    echo '</div>';
-                    ?>
-                </div>
-                <!-- End .content-box-content -->
-
-            </div>
-            <hr />
-            <p><input type="submit" class="button" value="<?php echo $zbp->lang['msg']['submit']; ?>" id="btnPost" onclick="" /></p>
-        </div>
-    </form>
-    <?php
-    echo '<script>ActiveTopMenu("topmenu2");</script>';
-    echo '<script>AddHeaderFontIcon("icon-gear-fill");</script>';
+    include ZBP_PATH . 'zb_system/admin/template/setting_mng.php';
 }

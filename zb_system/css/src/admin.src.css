@@ -156,16 +156,70 @@
   .plugin-note { @apply text-xs text-admin-muted; }
   .btn-enable { @apply text-admin-accent; }
   .btn-disable { @apply text-admin-danger; }
+  /* 插件配置入口图标（plugin_mng.php，与 .btn-icon 组合输出） */
+  .btn-manage { @apply text-admin-muted hover:text-admin-primary transition-colors; }
 
   /* 主题管理 */
-  .theme { @apply rounded-admin border border-admin-border bg-admin-surface overflow-hidden; }
-  .theme-name { @apply font-medium text-admin-text; }
-  .theme-author { @apply text-xs text-admin-muted; }
+  .theme { @apply rounded-admin border border-admin-border bg-admin-surface overflow-hidden shadow-sm; }
+  .theme-name { @apply px-3 pt-3 font-medium text-admin-text; }
+  .theme-author { @apply px-3 pb-2 text-xs text-admin-muted; }
+  /* theme_mng.php 按 IsUsed 输出 theme-now / theme-other 两种状态卡 */
+  .theme-now { @apply border-admin-primary ring-1 ring-admin-primary/30; }
+  .theme-other { @apply transition-shadow hover:border-admin-muted/60 hover:shadow-md; }
+  .theme-other a { @apply cursor-pointer; }
+  .theme-other .theme-name img { @apply opacity-50; }
+  /* 截图框：legacy 几何（原 admin2.css div.theme-img），padding-bottom 撑起固定高度承载外链截图 */
+  .theme-img { @apply overflow-hidden; }
+  .theme-img span {
+    @apply relative block w-full text-center overflow-hidden border border-admin-border;
+    height: 0;
+    padding-bottom: 150px;
+  }
+  .theme-img span img { @apply absolute top-0 left-0 w-full min-h-full; }
+  /* 风格下拉 + 启用按钮一行排布（select.edit 默认 w-full，此处行内重置） */
+  .theme-style { @apply flex items-center gap-2 px-3 py-3; }
+  .theme-style .edit { @apply w-auto min-w-0 flex-1; }
+  .theme-style .theme-activate { @apply shrink-0; }
 
-  /* 模块管理 */
-  .widget { @apply rounded-admin border border-admin-border bg-admin-surface; }
-  .widget-title { @apply font-medium text-admin-text; }
-  .widget-list { @apply grid gap-3 px-6 py-4 sm:grid-cols-2 xl:grid-cols-3; }
+  /* 模块管理：float 双栏几何（原 admin2.css 几何平移，负外边距实现左宽右窄）。
+     .widget-list 是 jQuery UI draggable/sortable/droppable 的宿主（module_mng.php），
+     必须保持 float 布局语义，勿改回 grid/flex，否则破坏拖拽占位计算。 */
+  .widget-left {
+    float: left;
+    clear: left;
+    width: 100%;
+    margin-right: -290px;
+    overflow: hidden;
+  }
+  .widget-list {
+    @apply rounded-admin border border-admin-border bg-admin-surface;
+    min-width: 270px;
+    margin-right: 290px;
+    padding: 0.75rem 0.75rem 1.25rem;
+  }
+  .widget-list-header { @apply clear-both mb-1.5 rounded-admin bg-admin-bg px-3 py-2 text-center text-sm font-bold text-admin-text; }
+  .widget-list-note { @apply py-1 text-center text-xs text-admin-muted; }
+
+  /* 可拖拽模块卡片（CreateModuleDiv 输出，固定宽度 float 排布） */
+  .widget { @apply relative float-left rounded-admin border border-admin-border bg-admin-surface shadow-sm; width: 15.75rem; margin: 0.25rem; }
+  .widget-title { @apply px-3 py-2 text-sm font-medium text-admin-text cursor-move; }
+  .widget-title span { @apply inline-block; }
+  .widget-title i { @apply mx-1.5 text-admin-primary; }
+  .widget-title a:hover i { @apply text-admin-danger; }
+  .widget-action { @apply float-right; }
+
+  /* 侧栏拖放区：siderbar-list 浮右 290px，与 .widget-left 的负外边距对应 */
+  .siderbar-list { float: right; width: 290px; }
+  .siderbar-drop { @apply float-right rounded-t-admin border-2 border-admin-border bg-admin-surface; margin: 0 5px 10px 15px; }
+  .siderbar-header { @apply clear-both cursor-pointer rounded-t-admin bg-admin-bg px-2 py-1.5 text-center text-sm font-bold text-admin-text; }
+  .siderbar-header:hover { @apply text-admin-text bg-admin-primary/20; }
+  .siderbar-header .ui-icon { @apply float-right; }
+  /* 排序列表：sortable 容器，模块卡叠在占位文字之上 */
+  .siderbar-sort-list { @apply float-right relative z-0; width: 262px; min-height: 30px; }
+  .siderbar-sort-list .widget { @apply relative z-[2]; }
+  .siderbar-note { @apply absolute top-0 left-0 z-[1] mt-[3px] w-[252px] bg-admin-surface text-center text-sm font-bold text-admin-muted; }
+  /* 保存中的 loading 小图：默认隐藏，JS 保存排序时 jQuery .show()/.hide() 控制 */
+  .siderbar-list .roll { @apply hidden; }
 
   /* 通用 */
   .clear { @apply clear-both; }
