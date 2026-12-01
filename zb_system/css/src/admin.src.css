@@ -31,6 +31,15 @@
 @source "../../admin/**/*.{php,js}";
 @source "../../function/*.php";
 @source "../../script/*.php";
+@source "../../login.php";
+@source "../../defend/*.php";
+
+/* 插件后台页 safelist：zb_users/plugin/ 下的 PHP 不在扫描范围，
+   插件开发文档（docs/admin-ui-development-guide.md）引用的工具类必须在此强制生成 */
+@source inline("{mb-2,mb-3,mb-4,mt-2,mt-4,p-3,p-4,px-3,px-4,py-2,py-3,gap-2,gap-3,gap-4,grid,grid-cols-1,sm:grid-cols-2,lg:grid-cols-3,xl:grid-cols-4,rounded-admin,rounded-full,border,w-full,hidden,inline-flex,flex,flex-wrap,items-center,justify-center,font-medium,font-semibold,text-xs,text-sm,text-base,text-lg}");
+@source inline("{text-admin-danger,text-admin-muted,text-admin-accent,text-admin-primary,text-admin-text,bg-admin-bg,bg-admin-surface,bg-admin-primary,bg-admin-accent,bg-admin-danger,border-admin-border}");
+@source inline("{hover:}{bg-admin-bg,bg-admin-bg/40,text-admin-primary,bg-admin-primary/90,bg-admin-danger/90,border-admin-muted/40}");
+
 /* 边缘页面：login.php、defend/error.php 的类名也参与扫描 */
 @source "../../login.php";
 @source "../../defend/*.php";
