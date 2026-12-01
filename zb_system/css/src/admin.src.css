@@ -51,11 +51,21 @@
  * ============================================================ */
 @layer components {
   /* 页面框架 */
+  /* AddHeaderIcon/AddHeaderFontIcon 会以 inline 背景图挂到 .divHeader 上（旧契约），
+     必须限定 no-repeat + 左侧图标槽位，否则 logo 横向平铺整行 */
   .divHeader {
     @apply px-6 pt-6 pb-2 text-lg font-semibold text-admin-text;
+    background-repeat: no-repeat;
+    background-position: 0.75rem center;
+    background-size: 1.4em;
+    padding-left: 2.6rem;
   }
   .divHeader2 {
     @apply px-6 pb-3 text-base font-medium text-admin-muted;
+    background-repeat: no-repeat;
+    background-position: 0.75rem center;
+    background-size: 1.4em;
+    padding-left: 2.6rem;
   }
   /* SubMenu 与旧版一致默认隐藏，由 c_admin_js_add.php 在有子项时 .show() 展开
      （jQuery show() 会写入内联 display:block，因此子项按行内布局兼容设计） */
