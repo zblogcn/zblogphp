@@ -1,0 +1,177 @@
+/*
+ * Z-BlogPHP 后台样式源文件（Tailwind v4, CSS-first 配置）
+ * 编译：cd zb_system/css && npm run build → ../admin-modern.css
+ * 静态分发产物 admin-modern.css 直接入库，运行时无 Node 依赖。
+ */
+
+@import "tailwindcss";
+
+/* ---------- 设计 token ---------- */
+@theme {
+  --color-admin-bg: oklch(97.6% 0.006 255);        /* 页面底色 */
+  --color-admin-surface: white;                     /* 卡片/内容面板 */
+  --color-admin-sidebar: oklch(23% 0.025 262);      /* 左侧菜单深色 */
+  --color-admin-sidebar-hover: oklch(30% 0.03 262);
+  --color-admin-primary: oklch(55% 0.17 255);       /* 主操作色 */
+  --color-admin-accent: oklch(70% 0.15 165);
+  --color-admin-text: oklch(24% 0.015 260);
+  --color-admin-muted: oklch(55% 0.02 260);
+  --color-admin-border: oklch(91% 0.008 260);
+  --color-admin-danger: oklch(58% 0.21 27);
+
+  --font-sans: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+  --radius-admin: 0.5rem;
+
+  /* 暗色模式：CSS 变量层，html.dark 时切换 */
+  --admin-transition: 0.2s ease;
+}
+
+/* ---------- Tailwind 内容源 ---------- */
+@source "../../admin/**/*.{php,js}";
+@source "../../function/*.php";
+@source "../../script/*.php";
+
+/* ============================================================
+ * 兼容桥：旧类名 → 新样式
+ * 插件输出的 HTML 使用历史类名，全部在此重定义。
+ * 契约清单见 docs/admin-modernization.md，类名不可删除。
+ * ============================================================ */
+@layer components {
+  /* 页面框架 */
+  .divHeader {
+    @apply px-6 pt-6 pb-2 text-lg font-semibold text-admin-text;
+  }
+  .divHeader2 {
+    @apply px-6 pb-3 text-base font-medium text-admin-muted;
+  }
+  .SubMenu {
+    @apply flex flex-wrap items-center gap-1 px-6 py-2 text-sm;
+  }
+  .SubMenu span.m-left {
+    @apply inline-flex items-center gap-1.5 rounded-admin px-3 py-1.5 text-admin-muted hover:bg-admin-bg hover:text-admin-text transition-colors cursor-pointer;
+  }
+  .SubMenu span.m-right {
+    @apply inline-flex items-center gap-1.5 rounded-admin px-3 py-1.5 text-admin-muted hover:bg-admin-bg hover:text-admin-text transition-colors cursor-pointer ml-auto;
+  }
+
+  /* 表格 */
+  .tableFull {
+    @apply w-full border-collapse text-sm;
+  }
+  .tableBorder {
+    @apply w-full border-collapse text-sm bg-admin-surface rounded-admin overflow-hidden shadow-sm;
+  }
+  .tableBorder td,
+  .tableBorder th {
+    @apply border-b border-admin-border px-3 py-2.5 text-left align-middle;
+  }
+  .tableBorder-thcenter th {
+    @apply text-center;
+  }
+  .table_striped tbody tr:nth-child(even) {
+    @apply bg-admin-bg/60;
+  }
+  .table_hover tbody tr:hover {
+    @apply bg-admin-bg transition-colors;
+  }
+  .td5   { @apply w-[5%]; }
+  .td10  { @apply w-[10%]; }
+  .td15  { @apply w-[15%]; }
+  .td20  { @apply w-[20%]; }
+  .td25  { @apply w-[25%]; }
+  .tdCenter { @apply text-center; }
+
+  /* 表单 */
+  .editmod {
+    @apply mb-4;
+  }
+  .editmod2 {
+    @apply mb-4;
+  }
+  .editmod3 {
+    @apply mb-4 text-sm;
+  }
+  .editinputname {
+    @apply block mb-1 text-sm font-medium text-admin-text;
+  }
+  .edit {
+    @apply w-full rounded-admin border border-admin-border bg-admin-surface px-3 py-2 text-sm text-admin-text
+           focus:border-admin-primary focus:outline-none focus:ring-2 focus:ring-admin-primary/20 transition-colors;
+  }
+  .editmod input[type="text"], .editmod input[type="password"], .editmod input[type="email"],
+  .editmod input[type="number"], .editmod select, .editmod textarea,
+  .editmod2 input[type="text"], .editmod2 textarea, .editmod2 select {
+    @apply w-full rounded-admin border border-admin-border bg-admin-surface px-3 py-2 text-sm text-admin-text
+           focus:border-admin-primary focus:outline-none focus:ring-2 focus:ring-admin-primary/20 transition-colors;
+  }
+  .button {
+    @apply inline-flex items-center gap-1.5 rounded-admin border border-admin-border bg-admin-surface px-4 py-2
+           text-sm font-medium text-admin-text hover:bg-admin-bg hover:border-admin-muted/40
+           focus:outline-none focus:ring-2 focus:ring-admin-primary/20 transition-colors cursor-pointer;
+  }
+  .btn-icon {
+    @apply inline-flex h-7 w-7 items-center justify-center rounded-admin text-admin-muted hover:bg-admin-bg hover:text-admin-primary transition-colors;
+  }
+
+  /* 分页 */
+  .pagebar {
+    @apply flex items-center justify-center gap-1.5 px-6 py-4 text-sm;
+  }
+  .pagebar a, .pagebar span {
+    @apply inline-flex min-w-8 justify-center rounded-admin px-2.5 py-1.5 text-admin-muted hover:bg-admin-bg hover:text-admin-text transition-colors;
+  }
+  .now-page {
+    @apply bg-admin-primary text-white hover:bg-admin-primary hover:text-white;
+  }
+
+  /* 提示 */
+  .note {
+    @apply rounded-admin border border-admin-border bg-admin-bg px-3 py-2 text-sm text-admin-muted;
+  }
+  .cmt-note {
+    @apply text-admin-muted text-xs;
+  }
+  .star {
+    @apply text-admin-danger;
+  }
+
+  /* 选项卡（c_admin_js_add.php 依赖 tab-content / default-tab 行为） */
+  .content-box { @apply rounded-admin bg-admin-surface shadow-sm; }
+  .content-box-header { @apply border-b border-admin-border; }
+  .content-box-tabs { @apply flex gap-1 border-b border-admin-border px-3 pt-2; }
+  .content-box-tabs a { @apply rounded-t-admin px-3.5 py-2 text-sm text-admin-muted hover:text-admin-text transition-colors; }
+  .content-box-tabs a.default-tab { @apply bg-admin-surface text-admin-text font-medium border border-b-0 border-admin-border -mb-px; }
+  .content-box-content { @apply p-4; }
+  .tab-content { @apply p-0; }
+
+  /* 插件管理 */
+  .plugin-list { @apply grid gap-3 px-6 py-4 sm:grid-cols-2 xl:grid-cols-3; }
+  .plugin-on { @apply text-admin-accent; }
+  .plugin-note { @apply text-xs text-admin-muted; }
+  .btn-enable { @apply text-admin-accent; }
+  .btn-disable { @apply text-admin-danger; }
+
+  /* 主题管理 */
+  .theme { @apply rounded-admin border border-admin-border bg-admin-surface overflow-hidden; }
+  .theme-name { @apply font-medium text-admin-text; }
+  .theme-author { @apply text-xs text-admin-muted; }
+
+  /* 模块管理 */
+  .widget { @apply rounded-admin border border-admin-border bg-admin-surface; }
+  .widget-title { @apply font-medium text-admin-text; }
+  .widget-list { @apply grid gap-3 px-6 py-4 sm:grid-cols-2 xl:grid-cols-3; }
+
+  /* 通用 */
+  .clear { @apply clear-both; }
+  .off-hide { @apply hidden; }
+  .search { @apply rounded-admin border border-admin-border px-3 py-2 text-sm focus:border-admin-primary focus:outline-none focus:ring-2 focus:ring-admin-primary/20; }
+  .js-tip { @apply text-xs text-admin-muted; }
+}
+
+/* ---------- 工具扩展：滚动容器（表格窄屏横滑的统一方案） ---------- */
+@layer utilities {
+  .table-scroll-x {
+    @apply w-full overflow-x-auto;
+  }
+}

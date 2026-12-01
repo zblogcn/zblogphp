@@ -1,0 +1,12 @@
+{
+  "name": "zblogphp-admin-css",
+  "private": true,
+  "description": "Build pipeline for Z-BlogPHP admin CSS (Tailwind v4, compiled static output)",
+  "scripts": {
+    "build": "tailwindcss -i ./src/admin.src.css -o ./admin-modern.css --minify",
+    "watch": "tailwindcss -i ./src/admin.src.css -o ./admin-modern.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0"
+  }
+}
