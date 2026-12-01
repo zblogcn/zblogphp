@@ -77,96 +77,108 @@ if ($mod->SourceType == 'themeinclude') {
         ?>
     </div>
     <div id="divMain2" class="edit tag_edit">
-        <form id="edit" name="edit" method="post" action="#">
+        <form id="edit" name="edit" method="post" action="#" class="max-w-3xl">
             <input id="edtID" name="ID" type="hidden" value="<?php echo $mod->ID; ?>" />
             <input id="edtSource" name="Source" type="hidden" value="<?php echo $mod->Source; ?>" />
-            <p <?php echo $ishide; ?>>
-                <span class="title">
-                    <?php echo $lang['msg']['name']; ?>:</span>
-                <span class="star">(*)</span>
-                <br />
+            <div class="editmod" <?php echo $ishide; ?>>
+                <label for="edtName" class="editinputname">
+                    <span class="title"><?php echo $lang['msg']['name']; ?>:</span>
+                    <span class="star">(*)</span>
+                </label>
                 <input id="edtName" class="edit" size="40" name="Name" maxlength="<?php echo $zbp->option['ZC_MODULE_NAME_MAX']; ?>" type="text" value="<?php echo FormatString($mod->Name, '[html-format]'); ?>" />
-                (
-                <?php echo $lang['msg']['hide_title']; ?>
-                :
-                <input type="text" id="IsHideTitle" name="IsHideTitle" class="checkbox" value="<?php echo $mod->IsHideTitle; ?>" />)</p>
-            <p>
-                <span class="title">
-                    <?php echo $lang['msg']['filename']; ?>:</span>
-                <span class="star">(*)</span>
-                <br />
-                <input id="edtFileName" <?php echo $islock; ?> class="edit" size="40" name="FileName" type="text" value="<?php echo FormatString($mod->FileName, '[html-format]'); ?>" /></p>
-            <p <?php echo $ishide; ?>>
-                <span class="title">
-                    <?php echo $lang['msg']['htmlid']; ?>:</span>
-                <span class="star">(*)</span>
-                <br />
-                <input id="edtHtmlID" class="edit" size="40" name="HtmlID" type="text" value="<?php echo FormatString($mod->HtmlID, '[html-format]'); ?>" /></p>
-            <p <?php echo $ishide; ?>>
-                <span class='title'>
-                    <?php echo $lang['msg']['type']; ?>:</span>
-                <br />
-                <input id="Type_DIV" name="Type" type="radio" class="radio" value="div" <?php echo $mod->Type == 'div' ? 'checked="checked"' : ''; ?> onclick="$('#pMaxLi').css('display','none');" />
-                <label for="Type_DIV">DIV</label>
-                &nbsp;&nbsp;&nbsp;&nbsp;
-                <input id="Type_UL" type="radio" class="radio" name="Type" value="ul" <?php echo $mod->Type == 'div' ? '' : 'checked="checked"'; ?> onclick="$('#pMaxLi').css('display','block');" />
-                <label for="Type_UL">UL</label>
-            </p>
-            <p id="pMaxLi" style="<?php echo $mod->Type == 'div' ? 'display:none;' : ''; ?>">
-                <span class='title'>
-                    <?php echo $lang['msg']['max_li_in_ul']; ?>:</span>
-                <br />
-                <input type="text" name="MaxLi" value="<?php echo $mod->MaxLi; ?>" size="40" /></p>
+                <div class="mt-2 text-sm text-admin-muted">
+                    <?php echo $lang['msg']['hide_title']; ?>:
+                    <input type="text" id="IsHideTitle" name="IsHideTitle" class="checkbox" value="<?php echo $mod->IsHideTitle; ?>" />
+                </div>
+            </div>
+            <div class="editmod">
+                <label for="edtFileName" class="editinputname">
+                    <span class="title"><?php echo $lang['msg']['filename']; ?>:</span>
+                    <span class="star">(*)</span>
+                </label>
+                <input id="edtFileName" <?php echo $islock; ?> class="edit" size="40" name="FileName" type="text" value="<?php echo FormatString($mod->FileName, '[html-format]'); ?>" />
+            </div>
+            <div class="editmod" <?php echo $ishide; ?>>
+                <label for="edtHtmlID" class="editinputname">
+                    <span class="title"><?php echo $lang['msg']['htmlid']; ?>:</span>
+                    <span class="star">(*)</span>
+                </label>
+                <input id="edtHtmlID" class="edit" size="40" name="HtmlID" type="text" value="<?php echo FormatString($mod->HtmlID, '[html-format]'); ?>" />
+            </div>
+            <div class="editmod" <?php echo $ishide; ?>>
+                <span class='title editinputname'><?php echo $lang['msg']['type']; ?>:</span>
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+                    <span class="inline-flex items-center">
+                        <input id="Type_DIV" name="Type" type="radio" class="radio" value="div" <?php echo $mod->Type == 'div' ? 'checked="checked"' : ''; ?> onclick="$('#pMaxLi').css('display','none');" />
+                        <label for="Type_DIV">DIV</label>
+                    </span>
+                    <span class="inline-flex items-center">
+                        <input id="Type_UL" type="radio" class="radio" name="Type" value="ul" <?php echo $mod->Type == 'div' ? '' : 'checked="checked"'; ?> onclick="$('#pMaxLi').css('display','block');" />
+                        <label for="Type_UL">UL</label>
+                    </span>
+                </div>
+            </div>
+            <div id="pMaxLi" class="editmod" style="<?php echo $mod->Type == 'div' ? 'display:none;' : ''; ?>">
+                <span class='title editinputname'><?php echo $lang['msg']['max_li_in_ul']; ?>:</span>
+                <input type="text" name="MaxLi" value="<?php echo $mod->MaxLi; ?>" size="40" />
+            </div>
             <?php
             if ($mod->FileName == 'catalog') {
                 ?>
-                <p>
-                    <span class='title'>
-                        <?php echo $lang['msg']['style']; ?>:</span>
-                    &nbsp;&nbsp;
-                        <input id="catalog_style_normal" name="catalog_style" type="radio" class="radio" value="0" <?php echo $zbp->option['ZC_MODULE_CATALOG_STYLE'] == '0' ? 'checked="checked"' : ''; ?> />&nbsp;
-                        <label for="catalog_style_normal"><?php echo $lang['msg']['catalog_style_normal']; ?></label>
-                    &nbsp;&nbsp;
-                        <input id="catalog_style_tree" name="catalog_style" type="radio" class="radio" value="1" <?php echo $zbp->option['ZC_MODULE_CATALOG_STYLE'] == '1' ? 'checked="checked"' : ''; ?> />&nbsp;
-                        <label for="catalog_style_tree"><?php echo $lang['msg']['catalog_style_tree']; ?></label>
-                    &nbsp;&nbsp;
-                        <input id="catalog_style_ul" name="catalog_style" type="radio" class="radio" value="2" <?php echo $zbp->option['ZC_MODULE_CATALOG_STYLE'] == '2' ? 'checked="checked"' : ''; ?> />&nbsp;
-                        <label for="catalog_style_ul"><?php echo $lang['msg']['catalog_style_ul']; ?></label>
-                    &nbsp;&nbsp;
-                </p>
+                <div class="editmod">
+                    <span class='title editinputname'><?php echo $lang['msg']['style']; ?>:</span>
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+                        <span class="inline-flex items-center">
+                            <input id="catalog_style_normal" name="catalog_style" type="radio" class="radio" value="0" <?php echo $zbp->option['ZC_MODULE_CATALOG_STYLE'] == '0' ? 'checked="checked"' : ''; ?> />
+                            <label for="catalog_style_normal"><?php echo $lang['msg']['catalog_style_normal']; ?></label>
+                        </span>
+                        <span class="inline-flex items-center">
+                            <input id="catalog_style_tree" name="catalog_style" type="radio" class="radio" value="1" <?php echo $zbp->option['ZC_MODULE_CATALOG_STYLE'] == '1' ? 'checked="checked"' : ''; ?> />
+                            <label for="catalog_style_tree"><?php echo $lang['msg']['catalog_style_tree']; ?></label>
+                        </span>
+                        <span class="inline-flex items-center">
+                            <input id="catalog_style_ul" name="catalog_style" type="radio" class="radio" value="2" <?php echo $zbp->option['ZC_MODULE_CATALOG_STYLE'] == '2' ? 'checked="checked"' : ''; ?> />
+                            <label for="catalog_style_ul"><?php echo $lang['msg']['catalog_style_ul']; ?></label>
+                        </span>
+                    </div>
+                </div>
                 <?php
             }
             if ($mod->FileName == 'archives') {
                 if ($zbp->option['ZC_MODULE_ARCHIVES_STYLE'] == '1') {
                     ?>
-                    <label><input name="archives_style" type="checkbox" value="<?php echo $zbp->option['ZC_MODULE_ARCHIVES_STYLE']; ?>" checked="checked" /><?php echo $lang['msg']['archives_style_select']; ?></label></label>
+                    <div class="editmod text-sm">
+                        <label class="inline-flex items-center"><input name="archives_style" type="checkbox" value="<?php echo $zbp->option['ZC_MODULE_ARCHIVES_STYLE']; ?>" checked="checked" /><?php echo $lang['msg']['archives_style_select']; ?></label>
+                    </div>
                     <?php
                 } else {
                     ?>
-                    <label><input name="archives_style" type="checkbox" value="<?php echo $zbp->option['ZC_MODULE_ARCHIVES_STYLE']; ?>" /><?php echo $lang['msg']['archives_style_select']; ?></label></label>
+                    <div class="editmod text-sm">
+                        <label class="inline-flex items-center"><input name="archives_style" type="checkbox" value="<?php echo $zbp->option['ZC_MODULE_ARCHIVES_STYLE']; ?>" /><?php echo $lang['msg']['archives_style_select']; ?></label>
+                    </div>
                     <?php
                 }
             }
             ?>
-            <p>
-                <span class="title">
-                    <?php echo $lang['msg']['content']; ?>:</span>
-                <br />
+            <div class="editmod">
+                <label for="Content" class="editinputname">
+                    <span class="title"><?php echo $lang['msg']['content']; ?>:</span>
+                </label>
                 <textarea name="Content" id="Content" cols="80" rows="12"><?php echo htmlspecialchars($mod->Content); ?></textarea>
-            </p>
-            <p <?php echo $ishide; ?>>
-                <span class='title'>
-                    <?php echo $lang['msg']['no_refresh_content']; ?>:</span>
-                <input type="text" id="NoRefresh" name="NoRefresh" class="checkbox" value="<?php echo $mod->NoRefresh; ?>" /></p>
+            </div>
+            <div class="editmod" <?php echo $ishide; ?>>
+                <span class='title editinputname'><?php echo $lang['msg']['no_refresh_content']; ?>:</span>
+                <input type="text" id="NoRefresh" name="NoRefresh" class="checkbox" value="<?php echo $mod->NoRefresh; ?>" />
+            </div>
             <!-- 1号输出接口 -->
             <div id='response' class='editmod2'>
                 <?php
                 HookFilterPlugin('Filter_Plugin_Module_Edit_Response');
                 ?>
             </div>
-            <p>
-
-                <input type="submit" class="button" value="<?php echo $lang['msg']['submit']; ?>" id="btnPost" onclick="return checkInfo();" /></p>
+            <div class="editmod">
+                <input type="submit" class="button" value="<?php echo $lang['msg']['submit']; ?>" id="btnPost" onclick="return checkInfo();" />
+            </div>
         </form>
         <script>
             function checkInfo() {

@@ -94,11 +94,16 @@
   .editmod2 {
     @apply mb-4;
   }
+  /* editmod3 仅用于编辑页标签/文本域成对容器，间距由配对外层 editmod 控制（旧版 margin:0） */
   .editmod3 {
-    @apply mb-4 text-sm;
+    @apply text-sm;
   }
   .editinputname {
     @apply block mb-1 text-sm font-medium text-admin-text;
+  }
+  /* 旧版字段标题（category/tag/module/member_edit 的 span.title，契约保留） */
+  .title {
+    @apply font-medium text-admin-text;
   }
   .edit {
     @apply w-full rounded-admin border border-admin-border bg-admin-surface px-3 py-2 text-sm text-admin-text

@@ -110,8 +110,8 @@ require ZBP_PATH . 'zb_system/admin/admin_top.php';
         ?>
     </div>
     <div id="divMain2" class="edit post_edit">
-        <form id="edit" name="edit" method="post" action="#">
-            <div id="divEditLeft">
+        <form id="edit" name="edit" method="post" action="#" class="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start lg:gap-8">
+            <div id="divEditLeft" class="min-w-0">
                 <!-- 4号输出接口 -->
                 <div id="response4" class="editmod2">
                     <?php
@@ -124,9 +124,7 @@ require ZBP_PATH . 'zb_system/admin/admin_top.php';
                     <!-- title( -->
                     <div id="titleheader" class="editmod">
                         <label for="edtTitle" class="editinputname"><?php echo $lang['msg']['title']; ?></label>
-                        <div>
-                            <input type="text" name="Title" id="edtTitle" maxlength="<?php echo $zbp->option['ZC_ARTICLE_TITLE_MAX']; ?>" onBlur="if(this.value==='') this.value='<?php echo $lang['msg']['unnamed']; ?>'" onFocus="if(this.value==='<?php echo $lang['msg']['unnamed']; ?>') this.value=''" value="<?php echo $article->Title; ?>" />
-                        </div>
+                        <input type="text" name="Title" id="edtTitle" maxlength="<?php echo $zbp->option['ZC_ARTICLE_TITLE_MAX']; ?>" onBlur="if(this.value==='') this.value='<?php echo $lang['msg']['unnamed']; ?>'" onFocus="if(this.value==='<?php echo $lang['msg']['unnamed']; ?>') this.value=''" value="<?php echo $article->Title; ?>" />
                     </div>
                     <!-- )title -->
 
@@ -139,18 +137,17 @@ require ZBP_PATH . 'zb_system/admin/admin_top.php';
                     ?>
                 </div>
 
-                <div id="divContent" class="editmod2" style="clear:both;">
-                    <div id="cheader" class="editmod editmod3">
-                        <label for="editor_content" class="editinputname">
+                <div id="divContent" class="editmod2">
+                    <div id="cheader" class="editmod editmod3 flex flex-wrap items-center gap-x-3">
+                        <label for="editor_content" class="editinputname mb-0">
                             <?php echo $lang['msg']['content']; ?>
                         </label>
-                        &nbsp;&nbsp;
                         <span id="timemsg"></span>
                         <span id="msg2"></span>
                         <span id="msg"></span>
-                        <span class="editinputname"></span>
+                        <span class="editinputname mb-0"></span>
                     </div>
-                    <div id="carea" style="margin:5px 0 0 0" class="editmod editmod3">
+                    <div id="carea" class="editmod editmod3">
                         <textarea id="editor_content" name="Content"><?php echo FormatString($article->Content, '[html-format]'); ?></textarea>
                     </div>
                     <div id="contentready" style="display:none">
@@ -165,7 +162,6 @@ require ZBP_PATH . 'zb_system/admin/admin_top.php';
                     ?>
                 </div>
 
-                <br />
                 <!-- alias( -->
                 <div id="alias" class="editmod2">
                     <label for="edtAlias" class="editinputname">
@@ -184,35 +180,35 @@ require ZBP_PATH . 'zb_system/admin/admin_top.php';
                             <?php echo $lang['msg']['tags']; ?>
                         </label>
                         <input type="text" name="Tag" id="edtTag" value="<?php echo $article->TagsToNameString(); ?>" />
-                        (<?php echo $lang['msg']['use_commas_to_separate']; ?>)
-                        <a href="#" id="showtags"><?php echo $lang['msg']['show_common_tags']; ?></a>
+                        <span class="text-xs text-admin-muted">(<?php echo $lang['msg']['use_commas_to_separate']; ?>)</span>
+                        <a href="#" id="showtags" class="ml-1 text-sm"><?php echo $lang['msg']['show_common_tags']; ?></a>
                     </div>
                     <!-- Tags -->
-                    <div id="ulTag" class="editmod2" style="display:none;">
+                    <div id="ulTag" class="editmod2 rounded-admin border border-admin-border bg-admin-surface p-3 text-sm shadow-sm" style="display:none;">
                         <div id="ajaxtags">Waiting...</div>
                     </div>
                     <!-- )tags -->
 
-                    <div id="insertintro" class="editmod2" style="padding-top:0.5em;padding-bottom:0.5em;">
+                    <div id="insertintro" class="editmod2 text-sm text-admin-muted">
                         <span>* <?php echo $lang['msg']['help_generate_summary']; ?>
                             <a href="#" onClick="AutoIntro()">[<?php echo $lang['msg']['generate_summary']; ?>]</a></span></div>
                     <?php
                 }
                 ?>
 
-                <div id="divIntro" class="editmod2" 
+                <div id="divIntro" class="editmod2"
                 <?php
                 if (!$article->Intro) {
                     echo 'style="display:none;"';
                 }
                 ?>
-                                                    >
+                >
                     <div id="theader" class="editmod editmod3">
                         <label for="editor_intro" class="editinputname">
                             <?php echo $lang['msg']['intro']; ?>
                         </label>
                     </div>
-                    <div id="tarea" style="margin:5px 0 0 0" class="editmod editmod3">
+                    <div id="tarea" class="editmod editmod3">
                         <textarea id="editor_intro" name="Intro"><?php echo FormatString($article->Intro, '[html-format]'); ?></textarea>
                     </div>
                     <div id="introready" style="display:none">
@@ -231,22 +227,22 @@ require ZBP_PATH . 'zb_system/admin/admin_top.php';
             </div>
             <!-- divEditLeft -->
 
-            <div id="divEditRight">
-                <div id="divEditPost">
+            <div id="divEditRight" class="min-w-0 lg:sticky lg:top-20">
+                <div id="divEditPost" class="rounded-admin border border-admin-border bg-admin-surface p-4 shadow-sm">
                     <div id="divBox">
                         <div id="divFloat">
                             <div id='post' class="editmod">
-                                <input class="button" style="" type="submit" value="<?php echo $lang['msg']['submit']; ?>" id="btnPost" onclick='return checkArticleInfo();' />
+                                <input class="button w-full" type="submit" value="<?php echo $lang['msg']['submit']; ?>" id="btnPost" onclick='return checkArticleInfo();' />
                             </div>
                             <!-- cate -->
                             <?php
                             if (!$ispage) {
                                 ?>
                                 <div id="cate" class="editmod">
-                                    <label for="cmbCateID" class="editinputname" style="max-width:65px;text-overflow:ellipsis;">
+                                    <label for="cmbCateID" class="editinputname">
                                         <?php echo $lang['msg']['category']; ?>
                                     </label>
-                                    <select style="" class="edit" size="1" name="CateID" id="cmbCateID">
+                                    <select class="edit" size="1" name="CateID" id="cmbCateID">
                                         <?php echo OutputOptionItemsOfCategories($article->CateID, $article->Type); ?>
                                     </select>
                                 </div>
@@ -257,10 +253,10 @@ require ZBP_PATH . 'zb_system/admin/admin_top.php';
 
                             <!-- level -->
                             <div id='level' class="editmod">
-                                <label for="cmbPostStatus" class="editinputname" style="max-width:65px;text-overflow:ellipsis;">
+                                <label for="cmbPostStatus" class="editinputname">
                                     <?php echo $lang['msg']['status']; ?>
                                 </label>
-                                <select class="edit" style="" size="1" name="Status" id="cmbPostStatus" onChange="cmbPostStatus.value=this.options[this.selectedIndex].value">
+                                <select class="edit" size="1" name="Status" id="cmbPostStatus" onChange="cmbPostStatus.value=this.options[this.selectedIndex].value">
                                     <?php echo OutputOptionItemsOfPostStatus($article->Status); ?>
                                 </select>
                             </div>
@@ -268,10 +264,10 @@ require ZBP_PATH . 'zb_system/admin/admin_top.php';
 
                             <!-- template( -->
                             <div id='template' class="editmod">
-                                <label for="cmbTemplate" class="editinputname" style="max-width:65px;text-overflow:ellipsis;">
+                                <label for="cmbTemplate" class="editinputname">
                                     <?php echo $lang['msg']['template']; ?>
                                 </label>
-                                <select style="" class="edit" size="1" name="Template" id="cmbTemplate" onChange="cmbTemplate.value=this.options[this.selectedIndex].value">
+                                <select class="edit" size="1" name="Template" id="cmbTemplate" onChange="cmbTemplate.value=this.options[this.selectedIndex].value">
                                     <?php echo OutputOptionItemsOfTemplate($article->Template, array('index', '404', 'module', 'search', 'lm-'), array('single', $zbp->GetPostType($article->Type, 'name'))); ?>
                                 </select>
                             </div>
@@ -279,10 +275,10 @@ require ZBP_PATH . 'zb_system/admin/admin_top.php';
 
                             <!-- user( -->
                             <div id='user' class="editmod">
-                                <label for="cmbUser" class="editinputname" style="max-width:65px;text-overflow:ellipsis;">
+                                <label for="cmbUser" class="editinputname">
                                     <?php echo $lang['msg']['author']; ?>
                                 </label>
-                                <select style="" size="1" name="AuthorID" id="cmbUser" onChange="cmbUser.value=this.options[this.selectedIndex].value">
+                                <select size="1" name="AuthorID" id="cmbUser" onChange="cmbUser.value=this.options[this.selectedIndex].value">
                                     <?php echo OutputOptionItemsOfMember($article->AuthorID, $article->Type); ?>
                                 </select>
                             </div>
@@ -290,10 +286,10 @@ require ZBP_PATH . 'zb_system/admin/admin_top.php';
 
                             <!-- newdatetime( -->
                             <div id='newdatetime' class="editmod">
-                                <label for="edtDateTime" class="editinputname" style="max-width:65px;text-overflow:ellipsis;">
+                                <label for="edtDateTime" class="editinputname">
                                     <?php echo $lang['msg']['date']; ?>
                                 </label>
-                                <input type="text" name="PostTime" id="edtDateTime" value="<?php echo $article->Time(); ?>" style="" />
+                                <input type="text" name="PostTime" id="edtDateTime" value="<?php echo $article->Time(); ?>" />
                             </div>
 
                             <!-- )newdatetime -->
@@ -304,7 +300,7 @@ require ZBP_PATH . 'zb_system/admin/admin_top.php';
                                 ?>
                                 <div id='istop' class="editmod">
                                     <label for="edtIstop" class="editinputname"><?php echo $lang['msg']['top']; ?></label>
-                                    <select style="width:80px;" size="1" name="IsTop" id="edtIstopType" class="off-hide">
+                                    <select size="1" name="IsTop" id="edtIstopType" class="off-hide">
                                         <?php echo OutputOptionItemsOfIsTop($article->IsTop); ?>
                                     </select>
                                 </div>
@@ -318,7 +314,7 @@ require ZBP_PATH . 'zb_system/admin/admin_top.php';
 
                             <div id='islock' class="editmod">
                                 <label for="edtIslock" class='editinputname'><?php echo $lang['msg']['disable_comment']; ?></label>
-                                <input id="edtIslock" name="IsLock" style="" type="text" value="<?php echo (int) $article->IsLock; ?>" class="checkbox" />
+                                <input id="edtIslock" name="IsLock" type="text" value="<?php echo (int) $article->IsLock; ?>" class="checkbox" />
                             </div>
                             <!-- )IsLock -->
 

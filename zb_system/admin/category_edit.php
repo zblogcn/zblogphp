@@ -80,68 +80,71 @@ foreach ($zbp->categoriesbyorder_type[$cate->Type] as $k => $v) {
         ?>
     </div>
     <div id="divMain2" class="edit category_edit">
-        <form id="edit" name="edit" method="post" action="#">
+        <form id="edit" name="edit" method="post" action="#" class="max-w-3xl">
             <input id="edtID" name="ID" type="hidden" value="<?php echo $cate->ID; ?>" />
             <input id="edtType" name="Type" type="hidden" value="<?php echo $cate->Type; ?>" />
-            <p>
-                <span class="title">
-                    <?php echo $lang['msg']['name']; ?>:</span>
-                <span class="star">(*)</span>
-                <br />
-                <input id="edtName" class="edit" size="40" name="Name" maxlength="<?php echo $zbp->option['ZC_CATEGORY_NAME_MAX']; ?>" type="text" value="<?php echo $cate->Name; ?>" /></p>
-            <p>
-                <span class="title">
-                    <?php echo $lang['msg']['alias']; ?>:</span>
-                <br />
-                <input id="edtAlias" class="edit" size="40" name="Alias" type="text" value="<?php echo $cate->Alias; ?>" /></p>
-
-            <p>
-                <span class="title">
-                    <?php echo $lang['msg']['order']; ?>:</span>
-                <br />
-                <input id="edtOrder" class="edit" size="40" name="Order" type="text" value="<?php echo $cate->Order; ?>" /></p>
-            <p>
-                <span class="title">
-                    <?php echo $lang['msg']['parent_category']; ?>:</span>
-                <br />
+            <div class="editmod">
+                <label for="edtName" class="editinputname">
+                    <span class="title"><?php echo $lang['msg']['name']; ?>:</span>
+                    <span class="star">(*)</span>
+                </label>
+                <input id="edtName" class="edit" size="40" name="Name" maxlength="<?php echo $zbp->option['ZC_CATEGORY_NAME_MAX']; ?>" type="text" value="<?php echo $cate->Name; ?>" />
+            </div>
+            <div class="editmod">
+                <label for="edtAlias" class="editinputname">
+                    <span class="title"><?php echo $lang['msg']['alias']; ?>:</span>
+                </label>
+                <input id="edtAlias" class="edit" size="40" name="Alias" type="text" value="<?php echo $cate->Alias; ?>" />
+            </div>
+            <div class="editmod">
+                <label for="edtOrder" class="editinputname">
+                    <span class="title"><?php echo $lang['msg']['order']; ?>:</span>
+                </label>
+                <input id="edtOrder" class="edit" size="40" name="Order" type="text" value="<?php echo $cate->Order; ?>" />
+            </div>
+            <div class="editmod">
+                <label for="edtParentID" class="editinputname">
+                    <span class="title"><?php echo $lang['msg']['parent_category']; ?>:</span>
+                </label>
                 <select id="edtParentID" name="ParentID" class="edit" size="1">
                     <?php echo $p; ?></select>
-            </p>
-            <p>
-                <span class="title">
-                    <?php echo $lang['msg']['template']; ?>:</span>
-                <br />
+            </div>
+            <div class="editmod">
+                <label for="cmbTemplate" class="editinputname">
+                    <span class="title"><?php echo $lang['msg']['template']; ?>:</span>
+                </label>
                 <select class="edit" size="1" name="Template" id="cmbTemplate">
                     <?php echo OutputOptionItemsOfTemplate($cate->Template, array('single', '404', 'search', 'module', 'lm-'), array('list', 'category')); ?></select>
-                <input type="hidden" name="edtTemplate" id="edtTemplate" value="<?php echo $cate->Template; ?>" /></p>
-            <p>
-                <span class="title">
-                    <?php echo $lang['msg']['category_aritles_default_template']; ?>:</span>
-                <br />
+                <input type="hidden" name="edtTemplate" id="edtTemplate" value="<?php echo $cate->Template; ?>" />
+            </div>
+            <div class="editmod">
+                <label for="cmbLogTemplate" class="editinputname">
+                    <span class="title"><?php echo $lang['msg']['category_aritles_default_template']; ?>:</span>
+                </label>
                 <select class="edit" size="1" name="LogTemplate" id="cmbLogTemplate">
                     <?php echo OutputOptionItemsOfTemplate($cate->LogTemplate, array('index', '404', 'search', 'module', 'lm-'), array('single', $zbp->GetPostType($cate->Type, 'name'))); ?></select>
-            </p>
-            <p>
-                <span class='title'>
-                    <?php echo $lang['msg']['intro']; ?>:</span>
-                <br />
-                <textarea cols="3" rows="6" id="edtIntro" name="Intro" style="width:600px;"><?php echo htmlspecialchars($cate->Intro); ?></textarea>
-            </p>
-            <p>
-                <label>
-                    <span class="title">
-                        <?php echo $lang['msg']['add_to_navbar']; ?>:</span>
-                    <input type="text" name="AddNavbar" id="edtAddNavbar" value="<?php echo (int) $zbp->CheckItemToNavbar('category', $cate->ID); ?>" class="checkbox" />
+            </div>
+            <div class="editmod">
+                <label for="edtIntro" class="editinputname">
+                    <span class='title'><?php echo $lang['msg']['intro']; ?>:</span>
                 </label>
-            </p>
+                <textarea cols="3" rows="6" id="edtIntro" name="Intro"><?php echo htmlspecialchars($cate->Intro); ?></textarea>
+            </div>
+            <div class="editmod">
+                <label for="edtAddNavbar" class="editinputname">
+                    <span class="title"><?php echo $lang['msg']['add_to_navbar']; ?>:</span>
+                </label>
+                <input type="text" name="AddNavbar" id="edtAddNavbar" value="<?php echo (int) $zbp->CheckItemToNavbar('category', $cate->ID); ?>" class="checkbox" />
+            </div>
             <!-- 1号输出接口 -->
             <div id='response' class='editmod2'>
                 <?php
                 HookFilterPlugin('Filter_Plugin_Category_Edit_Response');
                 ?>
             </div>
-            <p>
-                <input type="submit" class="button" value="<?php echo $lang['msg']['submit']; ?>" id="btnPost" onclick="return checkInfo();" /></p>
+            <div class="editmod">
+                <input type="submit" class="button" value="<?php echo $lang['msg']['submit']; ?>" id="btnPost" onclick="return checkInfo();" />
+            </div>
         </form>
         <script >
             function checkInfo() {
