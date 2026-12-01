@@ -21,13 +21,14 @@ if ($zbp->option['ZC_ADDITIONAL_SECURITY']) {
 <meta name="csrfToken" content="<?php echo $zbp->GetCSRFToken(); ?>" />
 <meta name="csrfExpiration" content="<?php echo $zbp->csrfExpiration; ?>" />
 <title><?php echo $blogname . ' - ' . $blogtitle; ?></title>
-<link href="<?php echo $bloghost; ?>zb_system/css/admin2.css?<?php echo $blogversion; ?>" rel="stylesheet" type="text/css" />
+<link href="<?php echo $bloghost; ?>zb_system/css/admin-modern.css?<?php echo $blogversion; ?>" rel="stylesheet" type="text/css" />
 <link rel="stylesheet" type="text/css" href="<?php echo $bloghost; ?>zb_system/css/jquery-ui.custom.css?v=<?php echo $blogversion; ?>"/>
 <link rel="stylesheet" type="text/css" href="<?php echo $bloghost; ?>zb_system/image/icon/icon.css?v=<?php echo $blogversion; ?>"/>
 <script src="<?php echo $bloghost; ?>zb_system/script/jquery-latest.min.js?v=<?php echo $blogversion; ?>"></script>
 <script src="<?php echo $bloghost; ?>zb_system/script/zblogphp.js?v=<?php echo $blogversion; ?>"></script>
 <script src="<?php echo $bloghost; ?>zb_system/script/c_admin_js_add.php?hash=<?php echo $zbp->admin_js_hash; ?>&v=<?php echo $blogversion; ?>"></script>
 <script src="<?php echo $bloghost; ?>zb_system/script/jquery-ui.custom.min.js?v=<?php echo $blogversion; ?>"></script>
+<script src="<?php echo $bloghost; ?>zb_system/script/admin-modern.js?v=<?php echo $blogversion; ?>" defer></script>
 <script>if (!window.bloghost && window.confirm("<?php echo $lang['msg']['error_load_js']; ?>")) window.open('<?php echo str_replace('{%message%}', '', str_replace('{%id%}', 89, $lang['offical_urls']['more_help'])); ?>');</script>
 <?php
 HookFilterPlugin('Filter_Plugin_Admin_Header');

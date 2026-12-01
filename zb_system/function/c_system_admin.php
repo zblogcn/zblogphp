@@ -26,22 +26,8 @@ function Admin_SiteInfo()
 
     $echoStatistic = false;
 
-    echo '<div class="divHeader">' . $zbp->lang['msg']['info_intro'] . '</div>';
-    echo '<div class="SubMenu">';
-    foreach ($GLOBALS['hooks']['Filter_Plugin_Admin_SiteInfo_SubMenu'] as $fpname => &$fpsignal) {
-        $fpname();
-    }
-    echo '</div>';
-    echo '<div id="divMain2">';
-
-    echo '<table class="tableFull tableBorder table_striped table_hover" id="tbStatistic"><tr><th colspan="4"  scope="col"><i class="icon-info-circle-fill"></i>&nbsp;' . $zbp->lang['msg']['site_analyze'];
-    if ($zbp->CheckRights('root')) {
-        echo '&nbsp;&nbsp;<a href="javascript:statistic(\'' . BuildSafeCmdURL('act=misc&type=statistic&forced=1') . '\');" id="statistic"><i class="icon-arrow-repeat" style="font-size:small; margin-right: 0.2em;"  alt="' . $zbp->lang['msg']['refresh_cache'] . '" title="' . $zbp->lang['msg']['refresh_cache'] . '"></i><small>' . $zbp->lang['msg']['refresh_cache'] . '</small>' . '</a>';
-    }
-    echo ' </th></tr>';
-
     if ((time() - (int) $zbp->cache->reload_statistic_time) > (23 * 60 * 60)) {
-        echo '<script>$(document).ready(function(){ statistic(\'' . BuildSafeCmdURL('act=misc&type=statistic') . '\'); });</script>';
+        $statistic_html = '<script>$(document).ready(function(){ statistic(\'' . BuildSafeCmdURL('act=misc&type=statistic') . '\'); });</script>';
     } else {
         $echoStatistic = true;
         $r = $zbp->cache->reload_statistic;
@@ -67,26 +53,14 @@ function Admin_SiteInfo()
         if ($zbp->isdebug) {
             $r = str_replace('<!--debug_mode_note-->', "<tr><td colspan='4' style='text-align: center'>{$zbp->lang['msg']['debugging_warning']}</td></tr>", $r);
         }
-        echo $r;
+        $statistic_html = $r;
     }
-
-    echo '</table>';
-
-    echo '<table class="tableFull tableBorder table_striped table_hover" id="tbUpdateInfo"><tr><th><i class="icon-flower2"></i>&nbsp;' . $zbp->lang['msg']['latest_news'];
-    if ($zbp->CheckRights('root')) {
-        echo '&nbsp;&nbsp;<a href="javascript:updateinfo(\'' . BuildSafeCmdURL('act=misc&type=updateinfo') . '\');"><i class="icon-arrow-repeat" style="font-size:small; margin-right: 0.2em;" alt="' . $zbp->lang['msg']['refresh'] . '" title="' . $zbp->lang['msg']['refresh'] . '"></i><small>' . $zbp->lang['msg']['refresh'] . '</small></a>';
-    }
-    echo ' </th></tr>';
 
     if ((time() - (int) $zbp->cache->reload_updateinfo_time) > (47 * 60 * 60) && $zbp->CheckRights('root') && $echoStatistic == true) {
-        echo '<script>$(document).ready(function(){ updateinfo(\'' . BuildSafeCmdURL('act=misc&type=updateinfo') . '\'); });</script>';
+        $updateinfo_html = '<script>$(document).ready(function(){ updateinfo(\'' . BuildSafeCmdURL('act=misc&type=updateinfo') . '\'); });</script>';
     } else {
-        echo $zbp->cache->reload_updateinfo;
+        $updateinfo_html = $zbp->cache->reload_updateinfo;
     }
-
-    echo '</table>';
-
-    echo '</div>';
 
     $s = file_get_contents($zbp->path . "zb_system/defend/thanks.html");
     $s = str_replace('Z-BlogPHP网站和程序开发', $zbp->lang['msg']['develop_intro'], $s);
@@ -95,9 +69,9 @@ function Admin_SiteInfo()
     $s = str_replace('支持', $zbp->lang['msg']['support'], $s);
     $s = str_replace('感谢', $zbp->lang['msg']['thanks'], $s);
     $s = str_replace('相关链接', $zbp->lang['msg']['website'], $s);
-    echo $s;
-    echo '<script>ActiveTopMenu("topmenu1");</script>';
-    echo '<script>AddHeaderFontIcon("icon-house-door-fill");</script>';
+    $thanks_html = $s;
+
+    include ZBP_PATH . 'zb_system/admin/template/siteinfo.php';
 }
 
 //###############################################################################################################
@@ -108,24 +82,6 @@ function Admin_SiteInfo()
 function Admin_ArticleMng()
 {
     global $zbp;
-
-    echo '<div class="divHeader">' . $zbp->lang['msg']['article_manage'] . '</div>';
-    echo '<div class="SubMenu">';
-    foreach ($GLOBALS['hooks']['Filter_Plugin_Admin_ArticleMng_SubMenu'] as $fpname => &$fpsignal) {
-        $fpname();
-    }
-    echo '</div>';
-    echo '<div id="divMain2">';
-    echo '<form class="search" id="search" method="post" action="#">';
-
-    echo '<p>' . $zbp->lang['msg']['search'] . ':&nbsp;&nbsp;' . $zbp->lang['msg']['category'] . ' <select class="edit" size="1" name="category" style="width:140px;" ><option value="">' . $zbp->lang['msg']['any'] . '</option>';
-    foreach ($zbp->categoriesbyorder as $id => $cate) {
-        echo '<option value="' . $cate->ID . '">' . $cate->SymbolName . '</option>';
-    }
-    echo '</select>&nbsp;&nbsp;&nbsp;&nbsp;' . $zbp->lang['msg']['type'] . ' <select class="edit" size="1" name="status" style="width:100px;" ><option value="">' . $zbp->lang['msg']['any'] . '</option> <option value="0" >' . $zbp->lang['post_status_name']['0'] . '</option><option value="1" >' . $zbp->lang['post_status_name']['1'] . '</option><option value="2" >' . $zbp->lang['post_status_name']['2'] . '</option></select>&nbsp;&nbsp;&nbsp;&nbsp;
-    <label><input type="checkbox" name="istop" value="True"/>&nbsp;' . $zbp->lang['msg']['top'] . '</label>&nbsp;&nbsp;&nbsp;&nbsp;
-    <input name="search" style="width:250px;" type="text" value="" /> &nbsp;&nbsp;&nbsp;&nbsp;<input type="submit" class="button" value="' . $zbp->lang['msg']['submit'] . '"/></p>';
-    echo '</form>';
 
     $search = GetVars('search', '', '');
     $order_get = GetVars('order', 'GET');
@@ -210,9 +166,6 @@ function Admin_ArticleMng()
         $op
     );
 
-    echo '<form method="post" action="' . $zbp->host . 'zb_system/cmd.php?act=PostBat&type=' . ZC_POST_TYPE_ARTICLE . '">';
-    echo '<table border="1" class="tableFull tableBorder table_hover table_striped tableBorder-thcenter">';
-
     list($button_id_html) = MakeOrderButton('id', $p->UrlRule, $order_get);
     list($button_posttime_html) = MakeOrderButton('posttime', $p->UrlRule, $order_get);
     list($button_cateid_html) = MakeOrderButton('cateid', $p->UrlRule, $order_get);
@@ -262,26 +215,9 @@ function Admin_ArticleMng()
         $tables .= implode($tabletds);
     }
 
-    echo implode($tableths) . $tables;
-
-    echo '</table>';
-    echo '<hr/><p class="pagebar">';
-
     $p->UrlRule->Rules['{%order%}'] = GetVars('order', 'GET');
-    foreach ($p->Buttons as $key => $value) {
-        if ($p->PageNow == $key) {
-            echo '<span class="now-page">' . $key . '</span>&nbsp;&nbsp;';
-        } else {
-            echo '<a href="' . $value . '">' . $key . '</a>&nbsp;&nbsp;';
-        }
-    }
-    if ($zbp->CheckRights('PostBat') && $zbp->option['ZC_POST_BATCH_DELETE']) {
-        echo '<input  style="float:right;" type="submit" name="all_del" onclick="return window.confirm(\'' . str_replace(array('"', '\''), '', $zbp->lang['msg']['confirm_operating']) . '\');" value="' . $zbp->lang['msg']['all_del'] . '">';
-    }
-    echo '</p></form></div>';
-    echo '<script>ActiveLeftMenu("aArticleMng");</script>';
-    echo '<script>AddHeaderFontIcon("icon-stickies");</script>';
-    echo '<script>$(\'a.order_button\').parent().bind(\'mouseenter mouseleave\', function() {$(this).find(\'a.order_button\').toggleClass(\'element-visibility-hidden\');});</script>';
+
+    include ZBP_PATH . 'zb_system/admin/template/article_mng.php';
 }
 
 //###############################################################################################################

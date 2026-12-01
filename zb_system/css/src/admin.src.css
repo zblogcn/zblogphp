@@ -45,14 +45,19 @@
   .divHeader2 {
     @apply px-6 pb-3 text-base font-medium text-admin-muted;
   }
+  /* SubMenu 与旧版一致默认隐藏，由 c_admin_js_add.php 在有子项时 .show() 展开
+     （jQuery show() 会写入内联 display:block，因此子项按行内布局兼容设计） */
   .SubMenu {
-    @apply flex flex-wrap items-center gap-1 px-6 py-2 text-sm;
+    @apply hidden px-6 py-2 text-sm leading-6;
   }
   .SubMenu span.m-left {
     @apply inline-flex items-center gap-1.5 rounded-admin px-3 py-1.5 text-admin-muted hover:bg-admin-bg hover:text-admin-text transition-colors cursor-pointer;
   }
   .SubMenu span.m-right {
     @apply inline-flex items-center gap-1.5 rounded-admin px-3 py-1.5 text-admin-muted hover:bg-admin-bg hover:text-admin-text transition-colors cursor-pointer ml-auto;
+  }
+  .SubMenu span.m-now {
+    @apply bg-admin-primary text-white hover:bg-admin-primary hover:text-white;
   }
 
   /* 表格 */
@@ -141,7 +146,7 @@
   .content-box-header { @apply border-b border-admin-border; }
   .content-box-tabs { @apply flex gap-1 border-b border-admin-border px-3 pt-2; }
   .content-box-tabs a { @apply rounded-t-admin px-3.5 py-2 text-sm text-admin-muted hover:text-admin-text transition-colors; }
-  .content-box-tabs a.default-tab { @apply bg-admin-surface text-admin-text font-medium border border-b-0 border-admin-border -mb-px; }
+  .content-box-tabs a.default-tab, .content-box-tabs a.current { @apply bg-admin-surface text-admin-text font-medium border border-b-0 border-admin-border -mb-px; }
   .content-box-content { @apply p-4; }
   .tab-content { @apply p-0; }
 
@@ -167,11 +172,395 @@
   .off-hide { @apply hidden; }
   .search { @apply rounded-admin border border-admin-border px-3 py-2 text-sm focus:border-admin-primary focus:outline-none focus:ring-2 focus:ring-admin-primary/20; }
   .js-tip { @apply text-xs text-admin-muted; }
+
+  /* 排序按钮可见性（MakeOrderButton 输出，管理列表脚本 mouseenter/mouseleave 切换） */
+  .element-visibility-visible { @apply visible; }
+  .element-visibility-hidden { @apply invisible; }
+  .element-visibility-visible-always { @apply visible; }
+  .element-visibility-hidden-always { @apply invisible; }
 }
 
-/* ---------- 工具扩展：滚动容器（表格窄屏横滑的统一方案） ---------- */
+/* ============================================================
+ * 框架层：admin_header / admin_top / admin_left / admin_footer
+ * 语义类名保留（header/logo/user/menu/left/main/body-admin），
+ * id（#topmenu #avatar #leftmenu 等）原位保留，样式全面现代化。
+ * 断点约定：lg(1024px) 以上为桌面双栏，以下为移动端 + off-canvas 抽屉，
+ * 与 zb_system/script/admin-modern.js 的 matchMedia 保持一致。
+ * ============================================================ */
+@layer components {
+  body.body-admin {
+    @apply min-h-screen bg-admin-bg text-admin-text font-sans antialiased;
+  }
+  body.body-admin.admin-drawer-lock {
+    @apply overflow-hidden;
+  }
+  @media (min-width: 64rem) {
+    body.body-admin.admin-drawer-lock {
+      @apply overflow-auto;
+    }
+  }
+
+  /* 顶栏 */
+  .header {
+    @apply sticky top-0 z-30 flex h-14 items-center gap-3 bg-admin-sidebar
+           px-3 text-white shadow-sm lg:h-16 lg:px-5;
+  }
+  .header .logo {
+    @apply flex shrink-0 items-center;
+  }
+  .header .logo img {
+    width: 8.5rem;
+    height: 2.25rem;
+    background: url("../image/admin/logo_white.svg") left center no-repeat;
+    background-size: contain;
+  }
+  .header .user {
+    @apply ml-auto flex shrink-0 items-center gap-2.5 text-white;
+  }
+  .header .user #avatar {
+    @apply h-9 w-9 rounded-full ring-2 ring-white/25;
+  }
+  .header .username {
+    @apply hidden text-xs text-white/75 xl:block;
+  }
+  .header .userbtn {
+    @apply hidden items-center gap-1 sm:flex;
+  }
+  .header .userbtn a {
+    @apply inline-flex items-center gap-1 rounded-admin px-2 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white transition-colors;
+  }
+  .header .userbtn a i {
+    @apply text-sm;
+  }
+
+  /* 顶部菜单（MakeTopMenu 输出 li > a > i + span） */
+  .header .menu {
+    @apply min-w-0 flex-1 overflow-x-auto;
+  }
+  .header .menu #topmenu {
+    @apply flex items-center justify-end gap-1;
+  }
+  .header .menu #topmenu li a {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-admin px-3 py-1.5 text-sm text-white/75 hover:bg-white/10 hover:text-white transition-colors;
+  }
+  .header .menu #topmenu li.on a {
+    @apply bg-white/10 font-medium text-white;
+  }
+  .header .menu #topmenu li i {
+    @apply text-base;
+  }
+
+  /* 移动端汉堡按钮（仅 <lg 显示，原生 JS 切换抽屉） */
+  .admin-sidebar-toggle {
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-admin text-lg text-white/85
+           hover:bg-white/10 hover:text-white transition-colors lg:hidden;
+  }
+
+  /* 左侧菜单：桌面常驻，移动端 off-canvas 抽屉 */
+  .left {
+    @apply fixed inset-y-0 left-0 z-50 w-56 -translate-x-full overflow-y-auto overflow-x-hidden
+           bg-admin-sidebar pt-4 pb-8 text-white shadow-none
+           transition-transform duration-200 ease-out lg:translate-x-0 lg:shadow-sm;
+  }
+  .left.admin-drawer-open {
+    @apply translate-x-0 shadow-2xl;
+  }
+  .left #leftmenu {
+    @apply flex flex-col px-2;
+  }
+  .left #leftmenu li a {
+    @apply flex items-center rounded-admin px-3 py-2 text-sm text-white/75 hover:bg-white/10 hover:text-white transition-colors;
+  }
+  .left #leftmenu li a span {
+    @apply flex min-w-0 items-center gap-2.5 truncate;
+  }
+  .left #leftmenu li a span i {
+    @apply w-5 shrink-0 text-center text-base;
+  }
+  /* 插件可传图片 URL，输出 span.bgicon（契约保留） */
+  .left #leftmenu li a span.bgicon {
+    background-repeat: no-repeat;
+    background-size: 1rem;
+    background-position: left center;
+    padding-left: 1.5rem;
+  }
+  .left #leftmenu li.on a {
+    @apply bg-admin-primary font-medium text-white;
+  }
+  .left #leftmenu li.split {
+    @apply my-2 h-0 border-t border-white/10;
+  }
+  .left #leftmenu li.split hr {
+    @apply hidden;
+  }
+  .left #leftmenu li.sub {
+    @apply pl-6;
+  }
+  .left #leftmenu li.sub a {
+    @apply py-1.5 text-xs;
+  }
+  .left #leftmenu li.sub span.m-now {
+    @apply font-medium text-white;
+  }
+
+  /* 抽屉遮罩（移动端） */
+  .admin-drawer-backdrop {
+    @apply fixed inset-0 z-40 hidden bg-black/50 lg:hidden!;
+  }
+  .admin-drawer-backdrop.admin-drawer-open {
+    @apply block lg:hidden!;
+  }
+
+  /* 主内容区 */
+  .main {
+    @apply px-3 py-4 lg:px-6 lg:py-5 lg:pl-60;
+  }
+  .main #divMain,
+  .main #divMain2 {
+    @apply min-w-0;
+  }
+  .main #divMain a,
+  .main #divMain2 a {
+    @apply text-admin-primary hover:text-admin-danger transition-colors;
+  }
+  .divHeader i,
+  .divHeader2 i {
+    @apply mr-1.5 inline-block align-middle text-xl;
+  }
+  .divHeader span,
+  .divHeader2 span {
+    @apply align-middle;
+  }
+
+  /* 提示条（$zbp->GetHint() 在 admin_top.php 输出，框架层渲染） */
+  .hint {
+    @apply mx-0 mb-2 w-full;
+  }
+  .hint p {
+    @apply rounded-admin border px-3.5 py-2.5 text-sm leading-relaxed;
+  }
+  .hint p a {
+    @apply underline;
+  }
+  .hint p.hint_good, .hint p.hint_succeed {
+    border-color: oklch(80% 0.12 145);
+    background: oklch(96% 0.05 145);
+    color: oklch(40% 0.14 145);
+  }
+  .hint p.hint_bad, .hint p.hint_failed {
+    border-color: oklch(78% 0.13 27);
+    background: oklch(96% 0.04 27);
+    color: oklch(45% 0.19 27);
+  }
+  .hint p.hint_tips {
+    border-color: oklch(82% 0.07 260);
+    background: oklch(96% 0.025 260);
+    color: oklch(42% 0.09 260);
+  }
+  .hint p::before {
+    font-family: "zblog" !important;
+    speak: never;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+  }
+  .hint p.hint_good::before, .hint p.hint_succeed::before { content: "\ea62"; }
+  .hint p.hint_bad::before, .hint p.hint_failed::before { content: "\ed79"; }
+  .hint p.hint_tips::before { content: "\eaf9"; }
+
+  /* 全局加载遮罩 */
+  #loading {
+    @apply fixed inset-0 z-[1000] hidden;
+    background: rgb(170 170 170 / 0.3) url("../image/admin/loading-big.gif") 50% 50% no-repeat;
+  }
+
+  /* 美化单选框和复选框（admin2.css 原有规则平移，类名契约保留） */
+  .radio, .checkbox, .toggle {
+    position: absolute;
+    display: none;
+  }
+  .radio[disabled], .checkbox[disabled] { cursor: not-allowed; }
+  .radio + label, .checkbox + label {
+    position: relative;
+    padding-left: 25px;
+    cursor: pointer;
+    vertical-align: middle;
+    user-select: none;
+    display: inline-block;
+  }
+  .radio + label::before, .checkbox + label::before {
+    margin: auto 0;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    content: "";
+    border: 1px solid var(--color-admin-border);
+    border-radius: 2px;
+    background: #fff;
+  }
+  .radio + label::after, .checkbox + label::after {
+    position: absolute;
+    display: none;
+    content: "";
+  }
+  .radio + label:hover::before, .checkbox + label:hover::before { border-color: var(--color-admin-primary); }
+  .radio + label::before { border-radius: 50%; }
+  .radio + label::after {
+    margin: auto 0;
+    top: 0;
+    bottom: 0;
+    left: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-admin-primary);
+  }
+  .radio:checked + label::before { border-color: var(--color-admin-primary); }
+  .checkbox + label::after {
+    margin: auto 0;
+    top: -3px;
+    bottom: 0;
+    left: 7px;
+    box-sizing: border-box;
+    width: 6px;
+    height: 12px;
+    transform: rotate(45deg);
+    border-width: 2px;
+    border-style: solid;
+    border-color: #fff;
+    border-top: 0;
+    border-left: 0;
+  }
+  .checkbox:checked + label::before {
+    border-color: var(--color-admin-primary);
+    background: var(--color-admin-primary);
+  }
+  .toggle + label {
+    display: inline-block;
+    position: relative;
+    width: 40px;
+    height: 16px;
+    max-height: 1em;
+    cursor: pointer;
+    margin-right: 10px;
+    padding-left: 40px;
+    line-height: 16px;
+  }
+  .toggle + label::before {
+    position: absolute;
+    display: inline-block;
+    left: 0;
+    content: "";
+    border-style: solid;
+    width: 40px;
+    height: 22px;
+    border-width: 0;
+    border-color: transparent;
+    background: #d8d8d8;
+    border-radius: 20px;
+    transition: all 0.3s;
+  }
+  .toggle + label::after {
+    color: #ffffff;
+    position: absolute;
+    content: "";
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    top: 1px;
+    left: 1px;
+    text-align: center;
+    background: #ffffff;
+    box-shadow: 0 2px 5px 0 rgb(51 51 51 / 0.25);
+    border-radius: 10px;
+    transition: left 0.3s, right 0.3s;
+  }
+  .toggle:checked + label::before {
+    background: var(--color-admin-primary);
+    transition: all 0.3s;
+  }
+  .toggle:checked + label::after {
+    left: 19px;
+    transition: left 0.3s, right 0.3s;
+    background: #ffffff;
+  }
+  .toggle:disabled + label { cursor: no-drop; }
+  .toggle:disabled + label::before { opacity: 0.3; }
+
+  /* imgcheck 开关（c_admin_js_add.php 动态生成 span.imgcheck） */
+  .imgcheck {
+    background: none !important;
+    display: inline-block !important;
+    position: relative;
+    width: 40px;
+    height: 16px;
+    max-height: 1em;
+    cursor: pointer;
+    margin-right: 10px;
+    padding-left: 30px;
+    line-height: 16px;
+  }
+  .imgcheck::before {
+    position: absolute;
+    display: inline-block;
+    left: 0;
+    content: "";
+    border-style: solid;
+    width: 40px;
+    height: 22px;
+    border-width: 0;
+    border-color: transparent;
+    background: #d8d8d8;
+    border-radius: 20px;
+    transition: all 0.3s;
+    margin-top: -2px;
+  }
+  .imgcheck::after {
+    color: #ffffff;
+    position: absolute;
+    content: "";
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    top: 1px;
+    left: 1px;
+    text-align: center;
+    background: #ffffff;
+    box-shadow: 0 2px 5px 0 rgb(51 51 51 / 0.25);
+    border-radius: 10px;
+    transition: left 0.3s, right 0.3s;
+    margin-top: -2px;
+  }
+  .imgcheck-on::before { background: var(--color-admin-primary); transition: all 0.3s; }
+  .imgcheck-on::after { left: 19px; transition: left 0.3s, right 0.3s; background: #ffffff; }
+  .imgcheck-disabled { opacity: 0.3; cursor: not-allowed; }
+
+  /* 表格行配色（插件与列表页使用，契约保留） */
+  tr.color1 { @apply bg-admin-bg; }
+  tr.color2 { background: oklch(96% 0.004 260); }
+  tr.color3 { @apply bg-white; }
+  tr.color4 { background: oklch(97% 0.04 100); }
+  .ui-sortable tr.color4 { @apply cursor-move; }
+}
+
+/* ---------- 工具扩展：JS/插件依赖的显隐工具类（admin2.css 平移） ---------- */
 @layer utilities {
   .table-scroll-x {
     @apply w-full overflow-x-auto;
   }
+  .element-display-block { display: block; }
+  .element-display-none { display: none; }
+  .element-display-block-always { display: block; }
+  .element-display-none-always { display: none; }
+  .element-visibility-visible { visibility: visible; }
+  .element-visibility-hidden { visibility: hidden; }
+  .element-visibility-visible-always { visibility: visible; }
+  .element-visibility-hidden-always { visibility: hidden; }
 }
