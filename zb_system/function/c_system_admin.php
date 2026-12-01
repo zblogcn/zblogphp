@@ -229,15 +229,6 @@ function Admin_PageMng()
 {
     global $zbp;
 
-    echo '<div class="divHeader">' . $zbp->lang['msg']['page_manage'] . '</div>';
-    echo '<div class="SubMenu">';
-    foreach ($GLOBALS['hooks']['Filter_Plugin_Admin_PageMng_SubMenu'] as $fpname => &$fpsignal) {
-        $fpname();
-    }
-    echo '</div>';
-    echo '<div id="divMain2">';
-    echo '<!--<form class="search" id="search" method="post" action="#"></form>-->';
-
     $order_get = GetVars('order', 'GET');
 
     $p = new Pagebar('{%host%}zb_system/cmd.php?act=PageMng{&order=%order%}{&page=%page%}', false);
@@ -293,9 +284,6 @@ function Admin_PageMng()
         $op
     );
 
-    echo '<form method="post" action="' . $zbp->host . 'zb_system/cmd.php?act=PostBat&type=' . ZC_POST_TYPE_PAGE . '">';
-    echo '<table border="1" class="tableFull tableBorder tableBorder-thcenter table_hover table_striped">';
-
     list($button_id_html) = MakeOrderButton('id', $p->UrlRule, $order_get);
     list($button_posttime_html) = MakeOrderButton('posttime', $p->UrlRule, $order_get);
     list($button_cateid_html) = MakeOrderButton('cateid', $p->UrlRule, $order_get);
@@ -342,25 +330,10 @@ function Admin_PageMng()
 
         $tables .= implode($tabletds);
     }
-    echo implode($tableths) . $tables;
 
-    echo '</table>';
-    echo '<hr/><p class="pagebar">';
     $p->UrlRule->Rules['{%order%}'] = $order_get;
-    foreach ($p->Buttons as $key => $value) {
-        if ($p->PageNow == $key) {
-            echo '<span class="now-page">' . $key . '</span>&nbsp;&nbsp;';
-        } else {
-            echo '<a href="' . $value . '">' . $key . '</a>&nbsp;&nbsp;';
-        }
-    }
-    if ($zbp->CheckRights('PostBat') && $zbp->option['ZC_POST_BATCH_DELETE']) {
-        echo '<input  style="float:right;" type="submit" name="all_del" onclick="return window.confirm(\'' . str_replace(array('"', '\''), '', $zbp->lang['msg']['confirm_operating']) . '\');" value="' . $zbp->lang['msg']['all_del'] . '">';
-    }
-    echo '</p><form></div>';
-    echo '<script>ActiveLeftMenu("aPageMng");</script>';
-    echo '<script>AddHeaderFontIcon("icon-stickies-fill");</script>';
-    echo '<script>$(\'a.order_button\').parent().bind(\'mouseenter mouseleave\', function() {$(this).find(\'a.order_button\').toggleClass(\'element-visibility-hidden\');});</script>';
+
+    include ZBP_PATH . 'zb_system/admin/template/page_mng.php';
 }
 
 //###############################################################################################################
@@ -374,21 +347,6 @@ function Admin_CategoryMng()
 
     $posttype = (int) GetVars('type');
     $typetitle = $posttype > 0 ? (ucfirst($zbp->GetPostType($posttype, 'name')) . '-') : '';
-    echo '<div class="divHeader">' . $typetitle . $zbp->lang['msg']['category_manage'] . '</div>';
-    echo '<div class="SubMenu">';
-    foreach ($GLOBALS['hooks']['Filter_Plugin_Admin_CategoryMng_SubMenu'] as $fpname => &$fpsignal) {
-        $fpname();
-    }
-    echo '</div>';
-    echo '<div id="divMain2">';
-    if (!$zbp->option['ZC_CATEGORY_MANAGE_LEGACY_DISPLAY']) {
-        echo '<form class="search" id="edit" method="post" action="#">';
-        echo '<p>' . $zbp->lang['msg']['search'] . ':&nbsp;&nbsp;
-        <input name="search" style="width:250px;" type="text" value="" /> &nbsp;&nbsp;&nbsp;&nbsp;<input type="submit" class="button" value="' . $zbp->lang['msg']['submit'] . '"/></p>';
-        echo '</form>';
-    }
-
-    echo '<table border="1" class="tableFull tableBorder tableBorder-thcenter table_hover table_striped">';
 
     $search = GetVars('search', '', '');
     $order_get = GetVars('order', 'GET');
@@ -488,24 +446,7 @@ function Admin_CategoryMng()
         $tables .= implode($tabletds);
     }
 
-    echo implode($tableths) . $tables;
-
-    echo '</table>';
-    if (!$zbp->option['ZC_CATEGORY_MANAGE_LEGACY_DISPLAY']) {
-        echo '<hr/><p class="pagebar">';
-        foreach ($p->Buttons as $key => $value) {
-            if ($p->PageNow == $key) {
-                echo '<span class="now-page">' . $key . '</span>&nbsp;&nbsp;';
-            } else {
-                echo '<a href="' . $value . '">' . $key . '</a>&nbsp;&nbsp;';
-            }
-        }
-        echo '</p>';
-    }
-    echo '</div>';
-    echo '<script>ActiveLeftMenu("aCategoryMng");</script>';
-    echo '<script>AddHeaderFontIcon("icon-folder-fill");</script>';
-    echo '<script>$(\'a.order_button\').parent().bind(\'mouseenter mouseleave\', function() {$(this).find(\'a.order_button\').toggleClass(\'element-visibility-hidden\');});</script>';
+    include ZBP_PATH . 'zb_system/admin/template/category_mng.php';
 }
 
 //###############################################################################################################
@@ -517,19 +458,7 @@ function Admin_CommentMng()
 {
     global $zbp;
 
-    echo '<div class="divHeader">' . $zbp->lang['msg']['comment_manage'] . '</div>';
-    echo '<div class="SubMenu">';
-    foreach ($GLOBALS['hooks']['Filter_Plugin_Admin_CommentMng_SubMenu'] as $fpname => &$fpsignal) {
-        $fpname();
-    }
-    echo '</div>';
-    echo '<div id="divMain2">';
-
-    echo '<form class="search" id="search" method="post" action="#">';
-    echo '<p>' . $zbp->lang['msg']['search'] . '&nbsp;&nbsp;&nbsp;&nbsp;<input name="search" style="width:450px;" type="text" value="" /> &nbsp;&nbsp;&nbsp;&nbsp;<input type="submit" class="button" value="' . $zbp->lang['msg']['submit'] . '"/></p>';
-    echo '</form>';
-    echo '<form method="post" action="' . $zbp->host . 'zb_system/cmd.php?act=CommentBat">';
-    echo '<input type="hidden" name="csrfToken" value="' . $zbp->GetCSRFToken() . '">';
+    $ischecking = (bool) GetVars('ischecking');
 
     $order_get = GetVars('order', 'GET');
 
@@ -610,7 +539,6 @@ function Admin_CommentMng()
     list($button_authorid_html) = MakeOrderButton('authorid', $p->UrlRule, $order_get);
     list($button_parentid_html) = MakeOrderButton('parentid', $p->UrlRule, $order_get);
 
-    echo '<table border="1" class="tableFull tableBorder tableBorder-thcenter table_hover table_striped">';
     $tables = '';
     $tableths = array();
     $tableths[] = '<tr>';
@@ -662,40 +590,7 @@ function Admin_CommentMng()
         $tables .= implode($tabletds);
     }
 
-    echo implode($tableths) . $tables;
-    echo '</table>';
-    echo '<hr/>';
-
-    echo '<p style="float:right;">';
-
-    if ((bool) GetVars('ischecking')) {
-        echo '<input type="submit" name="all_del" onclick="return window.confirm(\'' . str_replace(array('"', '\''), '', $zbp->lang['msg']['confirm_operating']) . '\');"  value="' . $zbp->lang['msg']['all_del'] . '"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
-        echo '<input type="submit" name="all_pass"  value="' . $zbp->lang['msg']['all_pass'] . '"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
-    } else {
-        echo '<input type="submit" name="all_del" onclick="return window.confirm(\'' . str_replace(array('"', '\''), '', $zbp->lang['msg']['confirm_operating']) . '\');"  value="' . $zbp->lang['msg']['all_del'] . '"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
-        echo '<input type="submit" name="all_audit"  value="' . $zbp->lang['msg']['all_audit'] . '"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
-    }
-
-    echo '</p>';
-
-    echo '<p class="pagebar">';
-
-    foreach ($p->Buttons as $key => $value) {
-        if ($p->PageNow == $key) {
-            echo '<span class="now-page">' . $key . '</span>&nbsp;&nbsp;';
-        } else {
-            echo '<a href="' . $value . '">' . $key . '</a>&nbsp;&nbsp;';
-        }
-    }
-
-    echo '</p>';
-
-    echo '<hr/></form>';
-
-    echo '</div>';
-    echo '<script>ActiveLeftMenu("aCommentMng");</script>';
-    echo '<script>AddHeaderFontIcon("icon-chat-text-fill"); $(".cmt-note").tooltip();</script>';
-    echo '<script>$(\'a.order_button\').parent().bind(\'mouseenter mouseleave\', function() {$(this).find(\'a.order_button\').toggleClass(\'element-visibility-hidden\');});</script>';
+    include ZBP_PATH . 'zb_system/admin/template/comment_mng.php';
 }
 
 //###############################################################################################################
@@ -986,19 +881,6 @@ function Admin_TagMng()
     $posttype = (int) GetVars('type');
     $typetitle = $posttype > 0 ? (ucfirst($zbp->GetPostType($posttype, 'name')) . '-') : '';
 
-    echo '<div class="divHeader">' . $typetitle . $zbp->lang['msg']['tag_manage'] . '</div>';
-    echo '<div class="SubMenu">';
-    foreach ($GLOBALS['hooks']['Filter_Plugin_Admin_TagMng_SubMenu'] as $fpname => &$fpsignal) {
-        $fpname();
-    }
-    echo '</div>';
-
-    echo '<div id="divMain2">';
-    echo '<form class="search" id="edit" method="post" action="#">';
-    echo '<p>' . $zbp->lang['msg']['search'] . ':&nbsp;&nbsp;
-    <input name="search" style="width:250px;" type="text" value="" /> &nbsp;&nbsp;&nbsp;&nbsp;<input type="submit" class="button" value="' . $zbp->lang['msg']['submit'] . '"/></p>';
-    echo '</form>';
-
     $p = new Pagebar('{%host%}zb_system/cmd.php?act=TagMng{&type=%type%}{&search=%search%}{&order=%order%}{&page=%page%}', false);
     $p->PageCount = $zbp->managecount;
     $p->PageNow = (int) GetVars('page', 'GET') == 0 ? 1 : (int) GetVars('page', 'GET');
@@ -1051,7 +933,6 @@ function Admin_TagMng()
     list($button_name_html) = MakeOrderButton('name', $p->UrlRule, $order_get);
     list($button_alias_html) = MakeOrderButton('alias', $p->UrlRule, $order_get);
 
-    echo '<table border="1" class="tableFull tableBorder tableBorder-thcenter table_hover table_striped">';
     $tables = '';
     $tableths = array();
     $tableths[] = '<tr>';
@@ -1085,21 +966,7 @@ function Admin_TagMng()
         $tables .= implode($tabletds);
     }
 
-    echo implode($tableths) . $tables;
-    echo '</table>';
-    echo '<hr/><p class="pagebar">';
-    foreach ($p->Buttons as $key => $value) {
-        if ($p->PageNow == $key) {
-            echo '<span class="now-page">' . $key . '</span>&nbsp;&nbsp;';
-        } else {
-            echo '<a href="' . $value . '">' . $key . '</a>&nbsp;&nbsp;';
-        }
-    }
-    echo '</p></div>';
-
-    echo '<script>ActiveLeftMenu("aTagMng");</script>';
-    echo '<script>AddHeaderFontIcon("icon-tags-fill");</script>';
-    echo '<script>$(\'a.order_button\').parent().bind(\'mouseenter mouseleave\', function() {$(this).find(\'a.order_button\').toggleClass(\'element-visibility-hidden\');});</script>';
+    include ZBP_PATH . 'zb_system/admin/template/tag_mng.php';
 }
 
 //###############################################################################################################
