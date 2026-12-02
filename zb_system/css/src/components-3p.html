@@ -11,478 +11,3270 @@
 <body>
 
 <!-- ====================================================================
-     鏉ユ簮: https://hyperui.dev/components/application/app-shells/#component-1
-     缁勪欢: Sidebar with page header (light)
+     来源: https://hyperui.dev/components/application/side-menu/#component-1
+     组件: Logo, links with accordion menu and profile details (light)
      ==================================================================== -->
-<div
-  data-sidebar-overlay
-  aria-hidden="true"
-  class="fixed inset-0 z-30 hidden bg-gray-900/50 max-lg:group-data-[sidebar=open]:block"
-></div>
-
-<div
-  id="app-sidebar"
-  class="fixed inset-y-0 start-0 z-40 flex w-64 -translate-x-full flex-col justify-between overflow-y-auto border-e border-gray-200 bg-white transition-[transform,visibility] duration-300 group-data-[sidebar=open]:translate-x-0 max-lg:invisible max-lg:group-data-[sidebar=open]:visible lg:static lg:shrink-0 lg:translate-x-0 max-lg:rtl:translate-x-full max-lg:rtl:group-data-[sidebar=open]:translate-x-0"
->
+<div class="flex h-screen flex-col justify-between border-e border-gray-100 bg-white">
   <div class="p-4">
     <span
       class="grid h-12 w-32 place-content-center rounded-lg bg-gray-100 text-sm text-gray-600"
-      >Logo</span
     >
+      Logo
+    </span>
 
-    <nav aria-label="Main" class="mt-4">
-      <ul class="space-y-1">
-        <li>
-          <a
-            href="#"
-            aria-current="page"
-            class="block rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-900"
-            >Overview</a
+    <ul class="mt-4 space-y-1">
+      <li>
+        <a
+          href="#"
+          class="block rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-900"
+        >
+          General
+        </a>
+      </li>
+
+      <li>
+        <details class="group [&_summary::-webkit-details-marker]:hidden">
+          <summary
+            class="flex items-center justify-between rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
           >
-        </li>
-        <li>
-          <a
-            href="#"
-            class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-            >Customers</a
+            Teams
+
+            <span class="shrink-0 transition duration-300 group-open:-rotate-180">
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                class="size-5"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </span>
+          </summary>
+
+          <ul class="mt-2 space-y-1 px-4">
+            <li>
+              <a
+                href="#"
+                class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
+              >
+                Banned Users
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="#"
+                class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
+              >
+                Calendar
+              </a>
+            </li>
+          </ul>
+        </details>
+      </li>
+
+      <li>
+        <a
+          href="#"
+          class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
+        >
+          Billing
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="#"
+          class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
+        >
+          Invoices
+        </a>
+      </li>
+
+      <li>
+        <details class="group [&_summary::-webkit-details-marker]:hidden">
+          <summary
+            class="flex items-center justify-between rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
           >
-        </li>
-        <li>
-          <a
-            href="#"
-            class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-            >Orders</a
-          >
-        </li>
-        <li>
-          <a
-            href="#"
-            class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-            >Billing</a
-          >
-        </li>
-        <li>
-          <a
-            href="#"
-            class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-            >Settings</a
-          >
-        </li>
-      </ul>
-    </nav>
+            Account
+
+            <span class="shrink-0 transition duration-300 group-open:-rotate-180">
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                class="size-5"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </span>
+          </summary>
+
+          <ul class="mt-2 space-y-1 px-4">
+            <li>
+              <a
+                href="#"
+                class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
+              >
+                Details
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="#"
+                class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
+              >
+                Security
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="#"
+                class="w-full rounded-lg px-4 py-2 [text-align:inherit] text-sm font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+              >
+                Logout
+              </a>
+            </li>
+          </ul>
+        </details>
+      </li>
+    </ul>
   </div>
 
-  <div class="sticky inset-x-0 bottom-0 border-t border-gray-200">
-    <a href="#" class="flex items-center gap-2 bg-white p-4 transition-colors hover:bg-gray-50">
+  <div class="sticky inset-x-0 bottom-0 border-t border-gray-100">
+    <a
+      href="#"
+      class="flex items-center gap-2 bg-white p-4 hover:bg-gray-50 hover:transition-colors"
+    >
       <img
         alt=""
-        src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=160&h=160"
+        src="https://images.unsplash.com/photo-1600486913747-55e5470d6f40?auto=format&fit=crop&q=80&w=1160"
         class="size-10 rounded-full object-cover"
       />
 
       <p class="text-xs text-gray-900">
-        <strong class="block font-medium">Priya Natarajan</strong>
+        <strong class="block font-medium">Eric Frusciante</strong>
 
-        <span class="text-gray-600">{{EMAIL_ofef2iul}}</span>
+        <span> eric@frusciante.com </span>
       </p>
     </a>
   </div>
 </div>
 
-<div class="flex flex-1 flex-col overflow-y-auto">
-  <header
-    class="flex items-center justify-between gap-4 border-b border-gray-200 bg-white px-6 py-4"
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/button-groups/#component-1
+     组件: Button groups — Base (light)
+     ==================================================================== -->
+<div class="inline-flex">
+  <button
+    class="rounded-s-sm border border-gray-200 px-3 py-2 font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50"
   >
-    <div class="flex items-center gap-4">
+    View
+  </button>
+
+  <button
+    class="-ms-px border border-gray-200 px-3 py-2 font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50"
+  >
+    Edit
+  </button>
+
+  <button
+    class="-ms-px rounded-e-sm border border-gray-200 px-3 py-2 font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50"
+  >
+    Delete
+  </button>
+</div>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/button-groups/#component-2
+     组件: Button groups — Icons (light)
+     ==================================================================== -->
+<div class="inline-flex">
+  <button
+    class="rounded-s-sm border border-gray-200 px-3 py-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50"
+    aria-label="View"
+  >
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      class="size-5"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"
+      />
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+      />
+    </svg>
+  </button>
+
+  <button
+    class="-ms-px border border-gray-200 px-3 py-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50"
+    aria-label="Edit"
+  >
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      class="size-5"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125"
+      />
+    </svg>
+  </button>
+
+  <button
+    class="-ms-px rounded-e-sm border border-gray-200 px-3 py-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50"
+    aria-label="Delete"
+  >
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      class="size-5"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"
+      />
+    </svg>
+  </button>
+</div>
+
+Joined button group where each action is shown as an icon with a label
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/button-groups/#component-3
+     组件: Button groups — Main and secondary (light)
+     ==================================================================== -->
+<div class="inline-flex">
+  <button
+    class="rounded-s-sm border border-gray-200 px-4 py-2 font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50"
+  >
+    Edit
+  </button>
+
+  <button
+    class="-ms-px rounded-e-sm border border-gray-200 px-3 py-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50"
+    aria-label="View"
+  >
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      class="size-5"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"
+      />
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+      />
+    </svg>
+  </button>
+</div>
+
+Button group with a primary action next to a secondary action
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/button-groups/#component-4
+     组件: Button groups — Layouts (light)
+     ==================================================================== -->
+<div class="inline-flex gap-2">
+  <button
+    class="rounded-sm border border-gray-200 p-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50"
+    aria-label="Grid view"
+  >
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      class="size-5"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"
+      />
+    </svg>
+  </button>
+
+  <button
+    class="rounded-sm border border-gray-200 p-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50"
+    aria-label="List view"
+  >
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      class="size-5"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+      />
+    </svg>
+  </button>
+</div>
+
+Icon-only toggle pair for switching between grid and list layouts
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/dropdown/#component-1
+     组件: Dropdown — Base (light)
+     ==================================================================== -->
+<div class="relative inline-flex">
+  <span
+    class="inline-flex divide-x divide-gray-300 overflow-hidden rounded border border-gray-300 bg-white shadow-sm"
+  >
+    <button
+      type="button"
+      class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:relative"
+    >
+      Product
+    </button>
+
+    <button
+      type="button"
+      class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:relative"
+      aria-label="Menu"
+    >
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-4"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+      </svg>
+    </button>
+  </span>
+
+  <div
+    role="menu"
+    class="absolute end-0 top-12 z-auto w-56 overflow-hidden rounded border border-gray-300 bg-white shadow-sm"
+  >
+    <a
+      href="#"
+      class="block px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900"
+      role="menuitem"
+    >
+      Storefront
+    </a>
+
+    <a
+      href="#"
+      class="block px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900"
+      role="menuitem"
+    >
+      Warehouse
+    </a>
+
+    <a
+      href="#"
+      class="block px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900"
+      role="menuitem"
+    >
+      Stock
+    </a>
+
+    <button
+      type="button"
+      role="menuitem"
+      class="block w-full px-3 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 ltr:text-left rtl:text-right"
+    >
+      Delete
+    </button>
+  </div>
+</div>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/dropdown/#component-2
+     组件: Dropdown — Divided (light)
+     ==================================================================== -->
+<div class="relative inline-flex">
+  <span
+    class="inline-flex divide-x divide-gray-300 overflow-hidden rounded border border-gray-300 bg-white shadow-sm"
+  >
+    <button
+      type="button"
+      class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:relative"
+    >
+      Product
+    </button>
+
+    <button
+      type="button"
+      class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:relative"
+      aria-label="Menu"
+    >
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-4"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+      </svg>
+    </button>
+  </span>
+
+  <div
+    role="menu"
+    class="absolute end-0 top-12 z-auto w-56 divide-y divide-gray-200 overflow-hidden rounded border border-gray-300 bg-white shadow-sm"
+  >
+    <div>
+      <a
+        href="#"
+        class="block px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900"
+        role="menuitem"
+      >
+        Storefront
+      </a>
+
+      <a
+        href="#"
+        class="block px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900"
+        role="menuitem"
+      >
+        Warehouse
+      </a>
+
+      <a
+        href="#"
+        class="block px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900"
+        role="menuitem"
+      >
+        Stock
+      </a>
+    </div>
+    <button
+      type="button"
+      role="menuitem"
+      class="block w-full px-3 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 ltr:text-left rtl:text-right"
+    >
+      Delete
+    </button>
+  </div>
+</div>
+
+Dropdown menu with a divider setting the destructive action apart
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/dropdown/#component-3
+     组件: Dropdown — Grouped (light)
+     ==================================================================== -->
+<div class="relative inline-flex">
+  <span
+    class="inline-flex divide-x divide-gray-300 overflow-hidden rounded border border-gray-300 bg-white shadow-sm"
+  >
+    <button
+      type="button"
+      class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:relative"
+    >
+      Product
+    </button>
+
+    <button
+      type="button"
+      class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:relative"
+      aria-label="Menu"
+    >
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-4"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+      </svg>
+    </button>
+  </span>
+
+  <div
+    role="menu"
+    class="absolute end-0 top-12 z-auto w-56 divide-y divide-gray-200 overflow-hidden rounded border border-gray-300 bg-white shadow-sm"
+  >
+    <div>
+      <p class="block px-3 py-2 text-sm text-gray-500">General</p>
+
+      <a
+        href="#"
+        class="block px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900"
+        role="menuitem"
+      >
+        Storefront
+      </a>
+
+      <a
+        href="#"
+        class="block px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900"
+        role="menuitem"
+      >
+        Warehouse
+      </a>
+
+      <a
+        href="#"
+        class="block px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900"
+        role="menuitem"
+      >
+        Stock
+      </a>
+    </div>
+
+    <div>
+      <p class="block px-3 py-2 text-sm text-gray-500">Actions</p>
+
       <button
         type="button"
-        id="sidebar-toggle"
-        aria-expanded="false"
-        aria-controls="app-sidebar"
-        class="rounded-md p-2 text-gray-600 transition-colors hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 lg:hidden"
+        role="menuitem"
+        class="block w-full px-3 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 ltr:text-left rtl:text-right"
       >
-        <span class="sr-only">Toggle menu</span>
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
 
+Dropdown menu with actions arranged into labelled groups
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/templates/analytics-dashboard/#overview
+     组件: Analytics dashboard — Overview 主区（stats 卡 + recent orders 表格区，已去侧栏与顶部 header）
+     ==================================================================== -->
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <article class="flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-6">
+        <div class="inline-flex gap-2 self-end rounded-sm bg-green-100 p-1 text-green-800">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            class="size-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
+            />
+          </svg>
+          <span class="sr-only">Increase: </span>
+          <span class="text-xs font-medium">12.4%</span>
+        </div>
+        <div>
+          <strong class="block text-sm font-medium text-gray-600">Monthly revenue</strong>
+          <p>
+            <span class="text-2xl font-medium text-gray-900">$48,204</span>
+            <span class="text-xs text-gray-600">from $42,910</span>
+          </p>
+        </div>
+        <div class="h-10">
+          <canvas
+            id="revenue-sparkline"
+            role="img"
+            aria-label="Monthly revenue over the last six months, rising from $28,000 to $48,204"
+          ></canvas>
+        </div>
+      </article>
+      <article class="flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-6">
+        <div class="inline-flex gap-2 self-end rounded-sm bg-green-100 p-1 text-green-800">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            class="size-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
+            />
+          </svg>
+          <span class="sr-only">Increase: </span>
+          <span class="text-xs font-medium">4.1%</span>
+        </div>
+        <div>
+          <strong class="block text-sm font-medium text-gray-600">Active customers</strong>
+          <p>
+            <span class="text-2xl font-medium text-gray-900">2,318</span>
+            <span class="text-xs text-gray-600">from 2,227</span>
+          </p>
+        </div>
+        <div class="h-10">
+          <canvas
+            id="customers-sparkline"
+            role="img"
+            aria-label="Active customers over the last six months, rising from 2,050 to 2,318"
+          ></canvas>
+        </div>
+      </article>
+      <article class="flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-6">
+        <div class="inline-flex gap-2 self-end rounded-sm bg-red-100 p-1 text-red-700">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            class="size-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"
+            />
+          </svg>
+          <span class="sr-only">Decrease: </span>
+          <span class="text-xs font-medium">2.6%</span>
+        </div>
+        <div>
+          <strong class="block text-sm font-medium text-gray-600">Churn rate</strong>
+          <p>
+            <span class="text-2xl font-medium text-gray-900">1.8%</span>
+            <span class="text-xs text-gray-600">from 2.1%</span>
+          </p>
+        </div>
+        <div class="h-10">
+          <canvas
+            id="churn-sparkline"
+            role="img"
+            aria-label="Churn rate over the last six months, falling from 2.9% to 1.8%"
+          ></canvas>
+        </div>
+      </article>
+    </div>
+
+<div class="rounded-lg border border-gray-200 bg-white p-6">
+      <h2 id="recent-orders-title" class="text-sm font-medium text-gray-900">Recent orders</h2>
+
+      <div
+        role="region"
+        aria-labelledby="recent-orders-title"
+        tabindex="0"
+        class="mt-4 overflow-x-auto rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2"
+      >
+        <table class="min-w-full divide-y-2 divide-gray-200">
+          <thead class="ltr:text-left rtl:text-right">
+            <tr class="*:font-medium *:text-gray-900">
+              <th class="px-3 py-2 whitespace-nowrap">Customer</th>
+              <th class="px-3 py-2 whitespace-nowrap">Order</th>
+              <th class="px-3 py-2 whitespace-nowrap">Status</th>
+              <th class="px-3 py-2 whitespace-nowrap">Amount</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-gray-200">
+            <tr class="*:text-gray-900 *:first:font-medium">
+              <td class="px-3 py-2 whitespace-nowrap">Nandor the Relentless</td>
+              <td class="px-3 py-2 whitespace-nowrap">#3921</td>
+              <td class="px-3 py-2 whitespace-nowrap">
+                <span class="rounded-full bg-green-100 px-2.5 py-0.5 text-xs text-green-700">
+                  Paid
+                </span>
+              </td>
+              <td class="px-3 py-2 whitespace-nowrap">$412.00</td>
+            </tr>
+
+            <tr class="*:text-gray-900 *:first:font-medium">
+              <td class="px-3 py-2 whitespace-nowrap">Laszlo Cravensworth</td>
+              <td class="px-3 py-2 whitespace-nowrap">#3920</td>
+              <td class="px-3 py-2 whitespace-nowrap">
+                <span class="rounded-full bg-yellow-100 px-2.5 py-0.5 text-xs text-yellow-700">
+                  Pending
+                </span>
+              </td>
+              <td class="px-3 py-2 whitespace-nowrap">$128.50</td>
+            </tr>
+
+            <tr class="*:text-gray-900 *:first:font-medium">
+              <td class="px-3 py-2 whitespace-nowrap">Nadja</td>
+              <td class="px-3 py-2 whitespace-nowrap">#3919</td>
+              <td class="px-3 py-2 whitespace-nowrap">
+                <span class="rounded-full bg-green-100 px-2.5 py-0.5 text-xs text-green-700">
+                  Paid
+                </span>
+              </td>
+              <td class="px-3 py-2 whitespace-nowrap">$894.20</td>
+            </tr>
+
+            <tr class="*:text-gray-900 *:first:font-medium">
+              <td class="px-3 py-2 whitespace-nowrap">Guillermo de la Cruz</td>
+              <td class="px-3 py-2 whitespace-nowrap">#3918</td>
+              <td class="px-3 py-2 whitespace-nowrap">
+                <span class="rounded-full bg-red-100 px-2.5 py-0.5 text-xs text-red-700">
+                  Refunded
+                </span>
+              </td>
+              <td class="px-3 py-2 whitespace-nowrap">$56.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/accordions/#component-1
+     组件: accordions — Base (light)
+     ==================================================================== -->
+<div class="space-y-2">
+  <details
+    class="group rounded-lg border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden"
+  >
+    <summary
+      class="flex cursor-pointer items-center justify-between gap-4 rounded-lg px-4 py-3 font-medium text-gray-900 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+    >
+      <span class="flex items-center gap-3"><span>Can I change plans later?</span></span>
+      <svg
+        aria-hidden="true"
+        class="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M19 9l-7 7-7-7"
+        />
+      </svg>
+    </summary>
+    <div class="px-4 pb-4">
+      <p class="text-pretty text-gray-700">
+        Yes. Upgrade or downgrade at any time from Billing. We prorate the difference on your
+        next invoice.
+      </p>
+    </div>
+  </details>
+  <details
+    class="group rounded-lg border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden"
+  >
+    <summary
+      class="flex cursor-pointer items-center justify-between gap-4 rounded-lg px-4 py-3 font-medium text-gray-900 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+    >
+      <span class="flex items-center gap-3"><span>Do you offer refunds?</span></span>
+      <svg
+        aria-hidden="true"
+        class="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M19 9l-7 7-7-7"
+        />
+      </svg>
+    </summary>
+    <div class="px-4 pb-4">
+      <p class="text-pretty text-gray-700">
+        We refund any plan within 30 days of purchase, no questions asked. Email support and we
+        will process it the same day.
+      </p>
+    </div>
+  </details>
+  <details
+    class="group rounded-lg border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden"
+  >
+    <summary
+      class="flex cursor-pointer items-center justify-between gap-4 rounded-lg px-4 py-3 font-medium text-gray-900 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+    >
+      <span class="flex items-center gap-3"><span>How do I add teammates?</span></span>
+      <svg
+        aria-hidden="true"
+        class="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M19 9l-7 7-7-7"
+        />
+      </svg>
+    </summary>
+    <div class="px-4 pb-4">
+      <p class="text-pretty text-gray-700">
+        Open Settings, choose Members and send an invite by email. Seats are added to your plan
+        automatically.
+      </p>
+    </div>
+  </details>
+</div>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/accordions/#component-2
+     组件: accordions — With category icons (light)
+     ==================================================================== -->
+<div class="space-y-2">
+  <details
+    class="group rounded-lg border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden"
+  >
+    <summary
+      class="flex cursor-pointer items-center justify-between gap-4 rounded-lg px-4 py-3 font-medium text-gray-900 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+    >
+      <span class="flex items-center gap-3"
+        ><svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="size-5 shrink-0 text-indigo-600"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+          /></svg
+        ><span>Getting started</span></span
+      >
+      <svg
+        aria-hidden="true"
+        class="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M19 9l-7 7-7-7"
+        />
+      </svg>
+    </summary>
+    <div class="px-4 ps-12 pb-4">
+      <p class="text-pretty text-gray-700">
+        Create a workspace, invite your team and import your first project. Most teams are set
+        up in under ten minutes.
+      </p>
+    </div>
+  </details>
+  <details
+    class="group rounded-lg border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden"
+  >
+    <summary
+      class="flex cursor-pointer items-center justify-between gap-4 rounded-lg px-4 py-3 font-medium text-gray-900 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+    >
+      <span class="flex items-center gap-3"
+        ><svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="size-5 shrink-0 text-indigo-600"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+          /></svg
+        ><span>Account settings</span></span
+      >
+      <svg
+        aria-hidden="true"
+        class="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M19 9l-7 7-7-7"
+        />
+      </svg>
+    </summary>
+    <div class="px-4 ps-12 pb-4">
+      <p class="text-pretty text-gray-700">
+        Change your name, password and sign-in methods, or switch on two-step sign-in for extra
+        protection.
+      </p>
+    </div>
+  </details>
+  <details
+    class="group rounded-lg border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden"
+  >
+    <summary
+      class="flex cursor-pointer items-center justify-between gap-4 rounded-lg px-4 py-3 font-medium text-gray-900 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+    >
+      <span class="flex items-center gap-3"
+        ><svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="size-5 shrink-0 text-indigo-600"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M8.625 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 0 1 .778-.332 48.294 48.294 0 0 0 5.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"
+          /></svg
+        ><span>Contact support</span></span
+      >
+      <svg
+        aria-hidden="true"
+        class="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M19 9l-7 7-7-7"
+        />
+      </svg>
+    </summary>
+    <div class="px-4 ps-12 pb-4">
+      <p class="text-pretty text-gray-700">
+        Chat with us from the corner of any page. We reply within one working day, and within
+        four hours on priority plans.
+      </p>
+    </div>
+  </details>
+</div>
+
+Accordion items with a leading icon for each section
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/avatars/#component-1
+     组件: avatars — Base (light)
+     ==================================================================== -->
+<img
+  alt="Priya Natarajan"
+  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=160&h=160"
+  class="size-8 rounded-full object-cover"
+/>
+
+<img
+  alt="Marcus Boyle"
+  src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=160&h=160"
+  class="size-10 rounded-full object-cover"
+/>
+
+<img
+  alt="Freya Lindqvist"
+  src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=160&h=160"
+  class="size-12 rounded-full object-cover"
+/>
+
+<img
+  alt="Owen Baptiste"
+  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=160&h=160"
+  class="size-14 rounded-full object-cover"
+/>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/avatars/#component-2
+     组件: avatars — Initials (light)
+     ==================================================================== -->
+<span
+  class="inline-flex size-8 items-center justify-center rounded-full bg-indigo-100 text-xs font-medium text-indigo-700"
+>
+  <span aria-hidden="true">PN</span>
+  <span class="sr-only">Priya Natarajan</span>
+</span>
+
+<span
+  class="inline-flex size-10 items-center justify-center rounded-full bg-emerald-100 text-sm font-medium text-emerald-700"
+>
+  <span aria-hidden="true">MB</span>
+  <span class="sr-only">Marcus Boyle</span>
+</span>
+
+<span
+  class="inline-flex size-12 items-center justify-center rounded-full bg-amber-100 text-base font-medium text-amber-800"
+>
+  <span aria-hidden="true">FL</span>
+  <span class="sr-only">Freya Lindqvist</span>
+</span>
+
+<span
+  class="inline-flex size-14 items-center justify-center rounded-full bg-rose-100 text-lg font-medium text-rose-700"
+>
+  <span aria-hidden="true">OB</span>
+  <span class="sr-only">Owen Baptiste</span>
+</span>
+
+Initials on a coloured background for people without a photo, with the full name for screen readers
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/badges/#component-1
+     组件: badges — Base (light)
+     ==================================================================== -->
+<span
+  class="rounded-full bg-purple-100 px-2.5 py-0.5 text-sm whitespace-nowrap text-purple-700"
+>
+  Live
+</span>
+
+<span
+  class="rounded-full border border-purple-500 px-2.5 py-0.5 text-sm whitespace-nowrap text-purple-700"
+>
+  Live
+</span>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/badges/#component-2
+     组件: badges — Base with icon (light)
+     ==================================================================== -->
+<span
+  class="inline-flex items-center justify-center rounded-full bg-purple-100 px-2.5 py-0.5 text-purple-700"
+>
+  <svg
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke-width="1.5"
+    stroke="currentColor"
+    class="-ms-1 me-1.5 size-4"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M14.25 7.756a4.5 4.5 0 100 8.488M7.5 10.5h5.25m-5.25 3h5.25M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+    />
+  </svg>
+
+  <p class="text-sm whitespace-nowrap">Euro</p>
+</span>
+
+<span
+  class="inline-flex items-center justify-center rounded-full border border-purple-500 px-2.5 py-0.5 text-purple-700"
+>
+  <svg
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke-width="1.5"
+    stroke="currentColor"
+    class="-ms-1 me-1.5 size-4"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M14.25 7.756a4.5 4.5 0 100 8.488M7.5 10.5h5.25m-5.25 3h5.25M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+    />
+  </svg>
+
+  <p class="text-sm whitespace-nowrap">Euro</p>
+</span>
+
+Badges with icons positioned on the left side
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/breadcrumbs/#component-1
+     组件: breadcrumbs — Base (light)
+     ==================================================================== -->
+<nav aria-label="Breadcrumb">
+  <ol class="flex items-center gap-1 text-sm text-gray-700">
+    <li>
+      <a href="#" class="block transition-colors hover:text-gray-900"> Home </a>
+    </li>
+
+    <li class="rtl:rotate-180">
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-4"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </li>
+
+    <li>
+      <a href="#" class="block transition-colors hover:text-gray-900"> Category </a>
+    </li>
+
+    <li class="rtl:rotate-180">
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-4"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </li>
+
+    <li>
+      <a href="#" class="block transition-colors hover:text-gray-900"> Product </a>
+    </li>
+  </ol>
+</nav>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/breadcrumbs/#component-2
+     组件: breadcrumbs — Base with home icon (light)
+     ==================================================================== -->
+<nav aria-label="Breadcrumb">
+  <ol class="flex items-center gap-1 text-sm text-gray-700">
+    <li>
+      <a href="#" class="block transition-colors hover:text-gray-900" aria-label="Home">
         <svg
           aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
-          class="size-5"
+          class="size-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+          />
+        </svg>
+      </a>
+    </li>
+
+    <li class="rtl:rotate-180">
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-4"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </li>
+
+    <li>
+      <a href="#" class="block transition-colors hover:text-gray-900"> Category </a>
+    </li>
+
+    <li class="rtl:rotate-180">
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-4"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </li>
+
+    <li>
+      <a href="#" class="block transition-colors hover:text-gray-900"> Product </a>
+    </li>
+  </ol>
+</nav>
+
+Breadcrumb trail that starts with a home icon in place of the first link
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/checkboxes/#component-1
+     组件: checkboxes — Base (light)
+     ==================================================================== -->
+<fieldset>
+  <legend class="sr-only">Checkboxes</legend>
+
+  <div class="flex flex-col items-start gap-3">
+    <label for="Option1" class="inline-flex items-center gap-3">
+      <input type="checkbox" class="size-5 rounded border-gray-300 shadow-sm" id="Option1" />
+
+      <span class="font-medium text-gray-700"> Option 1 </span>
+    </label>
+
+    <label for="Option2" class="inline-flex items-center gap-3">
+      <input type="checkbox" class="size-5 rounded border-gray-300 shadow-sm" id="Option2" />
+
+      <span class="font-medium text-gray-700"> Option 2 </span>
+    </label>
+
+    <label for="Option3" class="inline-flex items-center gap-3">
+      <input type="checkbox" class="size-5 rounded border-gray-300 shadow-sm" id="Option3" />
+
+      <span class="font-medium text-gray-700"> Option 3 </span>
+    </label>
+  </div>
+</fieldset>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/checkboxes/#component-2
+     组件: checkboxes — Described (light)
+     ==================================================================== -->
+<fieldset>
+  <legend class="sr-only">Checkboxes</legend>
+
+  <div class="flex flex-col items-start gap-3">
+    <label for="Option1" class="inline-flex items-start gap-3">
+      <input
+        type="checkbox"
+        class="my-0.5 size-5 rounded border-gray-300 shadow-sm"
+        id="Option1"
+      />
+
+      <div>
+        <span class="font-medium text-gray-700"> Option 1 </span>
+
+        <p class="mt-0.5 text-sm text-gray-700">
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.
+        </p>
+      </div>
+    </label>
+
+    <label for="Option2" class="inline-flex items-start gap-3">
+      <input
+        type="checkbox"
+        class="my-0.5 size-5 rounded border-gray-300 shadow-sm"
+        id="Option2"
+      />
+
+      <div>
+        <span class="font-medium text-gray-700"> Option 2 </span>
+
+        <p class="mt-0.5 text-sm text-gray-700">
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.
+        </p>
+      </div>
+    </label>
+
+    <label for="Option3" class="inline-flex items-start gap-3">
+      <input
+        type="checkbox"
+        class="my-0.5 size-5 rounded border-gray-300 shadow-sm"
+        id="Option3"
+      />
+
+      <div>
+        <span class="font-medium text-gray-700"> Option 3 </span>
+
+        <p class="mt-0.5 text-sm text-gray-700">
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.
+        </p>
+      </div>
+    </label>
+  </div>
+</fieldset>
+
+Checkbox options that each include a short description below the label
+
+Plugins: [@tailwindcss/forms](https://www.npmjs.com/package/@tailwindcss/forms)
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/details-list/#component-1
+     组件: details-list — Base (light)
+     ==================================================================== -->
+<h2 class="text-base font-semibold text-gray-900">Order summary</h2>
+<div class="mt-4 flow-root">
+  <dl class="-my-3 divide-y divide-gray-200 text-sm">
+    <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
+      <dt class="font-medium text-gray-900">Order number</dt>
+      <dd class="text-gray-700 sm:col-span-2">#10482</dd>
+    </div>
+    <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
+      <dt class="font-medium text-gray-900">Placed on</dt>
+      <dd class="text-gray-700 sm:col-span-2">12 February 2026</dd>
+    </div>
+    <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
+      <dt class="font-medium text-gray-900">Status</dt>
+      <dd class="text-gray-700 sm:col-span-2">
+        <span class="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800"
+          >Delivered</span
+        >
+      </dd>
+    </div>
+    <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
+      <dt class="font-medium text-gray-900">Total</dt>
+      <dd class="text-gray-700 sm:col-span-2">$248.00, paid by Visa ending 4242</dd>
+    </div>
+    <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
+      <dt class="font-medium text-gray-900">Ship to</dt>
+      <dd class="text-gray-700 sm:col-span-2">
+        Amara Okafor, 14 Harbour Street, Bristol BS1 4RB
+      </dd>
+    </div>
+  </dl>
+</div>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/details-list/#component-2
+     组件: details-list — Striped (light)
+     ==================================================================== -->
+<div class="flow-root">
+  <dl class="-my-3 text-sm [&>div:nth-child(odd)]:bg-gray-50">
+    <div class="grid grid-cols-1 gap-1 px-3 py-3 sm:grid-cols-3 sm:gap-4">
+      <dt class="font-medium text-gray-900">Full name</dt>
+      <dd class="text-gray-700 sm:col-span-2">Amara Okafor</dd>
+    </div>
+    <div class="grid grid-cols-1 gap-1 px-3 py-3 sm:grid-cols-3 sm:gap-4">
+      <dt class="font-medium text-gray-900">Role</dt>
+      <dd class="text-gray-700 sm:col-span-2">Product designer</dd>
+    </div>
+    <div class="grid grid-cols-1 gap-1 px-3 py-3 sm:grid-cols-3 sm:gap-4">
+      <dt class="font-medium text-gray-900">Email</dt>
+      <dd class="text-gray-700 sm:col-span-2">amara@northwind.co</dd>
+    </div>
+    <div class="grid grid-cols-1 gap-1 px-3 py-3 sm:grid-cols-3 sm:gap-4">
+      <dt class="font-medium text-gray-900">Location</dt>
+      <dd class="text-gray-700 sm:col-span-2">Bristol, United Kingdom</dd>
+    </div>
+    <div class="grid grid-cols-1 gap-1 px-3 py-3 sm:grid-cols-3 sm:gap-4">
+      <dt class="font-medium text-gray-900">About</dt>
+      <dd class="text-gray-700 sm:col-span-2">
+        Leads the checkout and onboarding work. Previously designed mobile banking at Monzo.
+      </dd>
+    </div>
+  </dl>
+</div>
+
+Description list with alternating striped rows for a person profile
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/dividers/#component-1
+     组件: dividers — Base (light)
+     ==================================================================== -->
+<span class="flex items-center">
+  <span class="h-px flex-1 bg-gray-300"></span>
+
+  <span class="shrink-0 px-4 text-gray-900">Title goes here</span>
+
+  <span class="h-px flex-1 bg-gray-300"></span>
+</span>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/dividers/#component-2
+     组件: dividers — Gradient (light)
+     ==================================================================== -->
+<span class="flex items-center">
+  <span class="h-px flex-1 bg-linear-to-r from-transparent to-gray-300"></span>
+
+  <span class="shrink-0 px-4 text-gray-900">Title goes here</span>
+
+  <span class="h-px flex-1 bg-linear-to-l from-transparent to-gray-300"></span>
+</span>
+
+Centered-title divider with the lines fading out in a gradient
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/empty-states/#component-1
+     组件: empty-states — Create first item (light)
+     ==================================================================== -->
+<div class="max-w-md text-center">
+  <h2 class="text-lg font-semibold text-gray-900">No projects yet</h2>
+  <p class="mt-2 text-pretty text-gray-600">
+    Projects keep your tasks, files and teammates in one place. Create one to get started.
+  </p>
+  <div class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
+    <button
+      type="button"
+      class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+    >
+      New project
+    </button>
+    <a
+      href="#"
+      class="text-sm font-medium text-indigo-600 underline underline-offset-4 hover:text-indigo-700"
+      >See a sample project</a
+    >
+  </div>
+</div>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/empty-states/#component-2
+     组件: empty-states — Import or create (light)
+     ==================================================================== -->
+<div class="w-full max-w-xl text-center">
+  <h2 class="text-lg font-semibold text-gray-900">Add your first customers</h2>
+  <p class="mt-2 text-pretty text-gray-600">
+    Bring in the list you already have, or start from a blank record.
+  </p>
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    <button
+      type="button"
+      class="group rounded-xl p-5 text-start ring-1 ring-gray-200 hover:ring-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+    >
+      <span class="block font-medium text-gray-900">Import a CSV</span>
+      <span class="mt-1 block text-sm text-gray-600"
+        >Map columns to fields. Up to 10,000 rows.</span
+      >
+    </button>
+    <button
+      type="button"
+      class="group rounded-xl p-5 text-start ring-1 ring-gray-200 hover:ring-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+    >
+      <span class="block font-medium text-gray-900">Add a customer</span>
+      <span class="mt-1 block text-sm text-gray-600">Enter one customer by hand.</span>
+    </button>
+  </div>
+</div>
+
+Empty state with two action cards, one to import a CSV and one to add a record by hand
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/form-layouts/#component-1
+     组件: form-layouts — Sectioned (light)
+     ==================================================================== -->
+<form action="#" class="divide-y divide-gray-200">
+  <section
+    aria-labelledby="profile-heading"
+    class="grid grid-cols-1 gap-6 py-8 first:pt-0 md:grid-cols-3"
+  >
+    <div>
+      <h2 id="profile-heading" class="text-base font-semibold text-gray-900">Profile</h2>
+      <p class="mt-1 text-sm text-gray-600">This is shown to the rest of your team.</p>
+    </div>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-2">
+      <div>
+        <label for="full-name" class="block text-sm font-medium text-gray-700">Full name</label>
+        <input
+          type="text"
+          id="full-name"
+          autocomplete="name"
+          value="Priya Natarajan"
+          class="mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs"
+        />
+      </div>
+      <div>
+        <label for="email-address" class="block text-sm font-medium text-gray-700"
+          >Email address</label
+        >
+        <input
+          type="email"
+          id="email-address"
+          autocomplete="email"
+          value="priya@orbitly.com"
+          class="mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs"
+        />
+      </div>
+      <div class="sm:col-span-2">
+        <label for="bio" class="block text-sm font-medium text-gray-700">Bio</label>
+        <textarea
+          id="bio"
+          rows="3"
+          aria-describedby="bio-hint"
+          class="mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs"
+        >
+Head of operations at Orbitly.</textarea>
+        <p id="bio-hint" class="mt-1 text-xs text-gray-600">
+          A short line about your role. Up to 160 characters.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section
+    aria-labelledby="regional-heading"
+    class="grid grid-cols-1 gap-6 py-8 md:grid-cols-3"
+  >
+    <div>
+      <h2 id="regional-heading" class="text-base font-semibold text-gray-900">Regional</h2>
+      <p class="mt-1 text-sm text-gray-600">Dates, times and currency use these settings.</p>
+    </div>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-2">
+      <div>
+        <label for="language" class="block text-sm font-medium text-gray-700">Language</label>
+        <select
+          id="language"
+          class="mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs"
+        >
+          <option selected>English</option>
+          <option>Deutsch</option>
+          <option>Français</option>
+        </select>
+      </div>
+      <div>
+        <label for="timezone" class="block text-sm font-medium text-gray-700">Time zone</label>
+        <select
+          id="timezone"
+          class="mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs"
+        >
+          <option selected>London (GMT)</option>
+          <option>New York (EST)</option>
+          <option>Tokyo (JST)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+  <div class="flex justify-end gap-3 pt-6">
+    <button
+      type="button"
+      class="rounded-md border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2"
+    >
+      Cancel
+    </button>
+    <button
+      type="submit"
+      class="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2"
+    >
+      Save changes
+    </button>
+  </div>
+</form>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/inputs/#component-1
+     组件: inputs — Base (light)
+     ==================================================================== -->
+<label for="Email">
+  <span class="text-sm font-medium text-gray-700"> Email </span>
+
+  <input
+    type="email"
+    autocomplete="email"
+    id="Email"
+    class="mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm"
+  />
+</label>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/inputs/#component-2
+     组件: inputs — Base with icon (light)
+     ==================================================================== -->
+<label for="Email">
+  <span class="text-sm font-medium text-gray-700"> Email </span>
+
+  <div class="relative">
+    <input
+      type="email"
+      autocomplete="email"
+      id="Email"
+      class="mt-0.5 w-full rounded border-gray-300 pe-8 shadow-sm sm:text-sm"
+    />
+
+    <span class="absolute inset-y-0 end-0 grid w-8 place-content-center text-gray-700">
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-4"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25"
+        />
+      </svg>
+    </span>
+  </div>
+</label>
+
+Input field with an icon positioned on the right side
+
+Plugins: [@tailwindcss/forms](https://www.npmjs.com/package/@tailwindcss/forms)
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/loaders/#component-1
+     组件: loaders — Spinner (light)
+     ==================================================================== -->
+<div role="status" aria-label="Loading">
+  <svg
+    class="mx-auto size-8 animate-spin text-indigo-600"
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <circle
+      class="opacity-25"
+      cx="12"
+      cy="12"
+      r="10"
+      stroke="currentColor"
+      stroke-width="4"
+    ></circle>
+
+    <path
+      class="opacity-75"
+      fill="currentColor"
+      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+    ></path>
+  </svg>
+</div>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/loaders/#component-2
+     组件: loaders — Spinner with text (light)
+     ==================================================================== -->
+<div class="text-center" role="status">
+  <svg
+    class="mx-auto size-8 animate-spin text-indigo-600"
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <circle
+      class="opacity-25"
+      cx="12"
+      cy="12"
+      r="10"
+      stroke="currentColor"
+      stroke-width="4"
+    ></circle>
+
+    <path
+      class="opacity-75"
+      fill="currentColor"
+      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+    ></path>
+  </svg>
+
+  <p class="mt-4 font-medium text-gray-700">Loading...</p>
+</div>
+
+Centered spinner with loading message displayed below
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/pagination/#component-1
+     组件: pagination — Navigation (light)
+     ==================================================================== -->
+<nav aria-label="Pagination">
+  <ul class="flex justify-center gap-1 text-gray-900">
+    <li>
+      <a
+        href="#"
+        class="grid size-8 place-content-center rounded border border-gray-200 transition-colors hover:bg-gray-50 rtl:rotate-180"
+        aria-label="Previous page"
+      >
+        <svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          class="size-4"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="#"
+        class="block size-8 rounded border border-gray-200 text-center text-sm/8 font-medium transition-colors hover:bg-gray-50"
+      >
+        1
+      </a>
+    </li>
+
+    <li
+      class="block size-8 rounded border border-indigo-600 bg-indigo-600 text-center text-sm/8 font-medium text-white"
+      aria-current="page"
+    >
+      2
+    </li>
+
+    <li>
+      <a
+        href="#"
+        class="block size-8 rounded border border-gray-200 text-center text-sm/8 font-medium transition-colors hover:bg-gray-50"
+      >
+        3
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="#"
+        class="block size-8 rounded border border-gray-200 text-center text-sm/8 font-medium transition-colors hover:bg-gray-50"
+      >
+        4
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="#"
+        class="grid size-8 place-content-center rounded border border-gray-200 transition-colors hover:bg-gray-50 rtl:rotate-180"
+        aria-label="Next page"
+      >
+        <svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          class="size-4"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/pagination/#component-2
+     组件: pagination — Input (light)
+     ==================================================================== -->
+<nav aria-label="Pagination">
+  <ul class="flex justify-center gap-1 text-gray-900">
+    <li>
+      <a
+        href="#"
+        class="grid size-8 place-content-center rounded border border-gray-200 transition-colors hover:bg-gray-50 rtl:rotate-180"
+        aria-label="Previous page"
+      >
+        <svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          class="size-4"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </a>
+    </li>
+
+    <li>
+      <label for="Page">
+        <span class="sr-only"> Page </span>
+
+        <input
+          type="number"
+          id="Page"
+          value="2"
+          class="h-8 w-16 rounded border-gray-300 sm:text-sm"
+        />
+      </label>
+    </li>
+
+    <li>
+      <a
+        href="#"
+        class="grid size-8 place-content-center rounded border border-gray-200 transition-colors hover:bg-gray-50 rtl:rotate-180"
+        aria-label="Next page"
+      >
+        <svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          class="size-4"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+Pagination with a number input for jumping to a page, between previous and next
+
+Plugins: [@tailwindcss/forms](https://www.npmjs.com/package/@tailwindcss/forms)
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/progress-bars/#component-1
+     组件: progress-bars — Basic (light)
+     ==================================================================== -->
+<div
+  role="progressbar"
+  aria-valuenow="25"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-label="Progress"
+>
+  <p class="text-sm font-medium text-gray-900">25%</p>
+
+  <div class="mt-2 h-2 w-full rounded-full bg-gray-200">
+    <div class="h-full rounded-full bg-blue-600" style="width: 25%"></div>
+  </div>
+</div>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/progress-bars/#component-2
+     组件: progress-bars — With labels and status colors (light)
+     ==================================================================== -->
+<div
+  role="progressbar"
+  aria-valuenow="25"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-labelledby="UpdatingLabel"
+>
+  <div class="flex justify-between gap-4">
+    <span id="UpdatingLabel" class="text-sm font-medium text-gray-900">Updating</span>
+
+    <span class="text-sm font-medium text-gray-900">25%</span>
+  </div>
+
+  <div class="mt-2 h-2 w-full rounded-full bg-gray-200">
+    <div class="h-full rounded-full bg-blue-600" style="width: 25%"></div>
+  </div>
+</div>
+
+<div
+  role="progressbar"
+  aria-valuenow="100"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-labelledby="DownloadingLabel"
+>
+  <div class="flex justify-between gap-4">
+    <span id="DownloadingLabel" class="text-sm font-medium text-gray-900">Downloading</span>
+
+    <span class="text-sm font-medium text-gray-900">100%</span>
+  </div>
+
+  <div class="mt-2 h-2 w-full rounded-full bg-gray-200">
+    <div class="h-full rounded-full bg-green-600" style="width: 100%"></div>
+  </div>
+</div>
+
+<div
+  role="progressbar"
+  aria-valuenow="50"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-labelledby="LoadingLabel"
+>
+  <div class="flex justify-between gap-4">
+    <span id="LoadingLabel" class="text-sm font-medium text-gray-900">Loading</span>
+
+    <span class="text-sm font-medium text-gray-900">50%</span>
+  </div>
+
+  <div class="mt-2 h-2 w-full rounded-full bg-gray-200">
+    <div class="h-full rounded-full bg-gray-600" style="width: 50%"></div>
+  </div>
+</div>
+
+Progress bars with labels and colors for updating, completed and loading states
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/radio-groups/#component-1
+     组件: radio-groups — Base (light)
+     ==================================================================== -->
+<fieldset class="space-y-3">
+  <legend class="sr-only">Delivery</legend>
+
+  <div>
+    <label
+      for="DeliveryStandard"
+      class="flex items-center justify-between gap-4 rounded border border-gray-300 bg-white p-3 text-sm font-medium shadow-sm transition-colors hover:bg-gray-50 has-checked:border-blue-600 has-checked:ring-1 has-checked:ring-blue-600"
+    >
+      <p class="text-gray-700">Standard</p>
+
+      <p class="text-gray-900">Free</p>
+
+      <input
+        type="radio"
+        name="DeliveryOption"
+        value="DeliveryStandard"
+        id="DeliveryStandard"
+        class="sr-only"
+        checked
+      />
+    </label>
+  </div>
+
+  <div>
+    <label
+      for="DeliveryPriority"
+      class="flex items-center justify-between gap-4 rounded border border-gray-300 bg-white p-3 text-sm font-medium shadow-sm transition-colors hover:bg-gray-50 has-checked:border-blue-600 has-checked:ring-1 has-checked:ring-blue-600"
+    >
+      <p class="text-gray-700">Next Day</p>
+
+      <p class="text-gray-900">£9.99</p>
+
+      <input
+        type="radio"
+        name="DeliveryOption"
+        value="DeliveryPriority"
+        id="DeliveryPriority"
+        class="sr-only"
+      />
+    </label>
+  </div>
+</fieldset>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/radio-groups/#component-2
+     组件: radio-groups — Base with input (light)
+     ==================================================================== -->
+<fieldset class="space-y-3">
+  <legend class="sr-only">Delivery</legend>
+
+  <div>
+    <label
+      for="DeliveryStandard"
+      class="flex items-center justify-between gap-4 rounded border border-gray-300 bg-white p-3 text-sm font-medium shadow-sm transition-colors hover:bg-gray-50 has-checked:border-blue-600 has-checked:ring-1 has-checked:ring-blue-600"
+    >
+      <div>
+        <p class="text-gray-700">Standard</p>
+
+        <p class="text-gray-900">Free</p>
+      </div>
+
+      <input
+        type="radio"
+        name="DeliveryOption"
+        value="DeliveryStandard"
+        id="DeliveryStandard"
+        class="size-5 border-gray-300"
+        checked
+      />
+    </label>
+  </div>
+
+  <div>
+    <label
+      for="DeliveryPriority"
+      class="flex items-center justify-between gap-4 rounded border border-gray-300 bg-white p-3 text-sm font-medium shadow-sm transition-colors hover:bg-gray-50 has-checked:border-blue-600 has-checked:ring-1 has-checked:ring-blue-600"
+    >
+      <div>
+        <p class="text-gray-700">Next Day</p>
+
+        <p class="text-gray-900">£9.99</p>
+      </div>
+
+      <input
+        type="radio"
+        name="DeliveryOption"
+        value="DeliveryPriority"
+        id="DeliveryPriority"
+        class="size-5 border-gray-300"
+      />
+    </label>
+  </div>
+</fieldset>
+
+Radio cards with a visible radio input next to each option
+
+Plugins: [@tailwindcss/forms](https://www.npmjs.com/package/@tailwindcss/forms)
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/selects/#component-1
+     组件: selects — Base (light)
+     ==================================================================== -->
+<label for="Headline">
+  <span class="text-sm font-medium text-gray-700"> Headliner </span>
+
+  <select
+    name="Headline"
+    id="Headline"
+    class="mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm"
+  >
+    <option value="">Please select</option>
+    <option value="JM">John Mayer</option>
+    <option value="SRV">Stevie Ray Vaughn</option>
+    <option value="JH">Jimi Hendrix</option>
+    <option value="BBK">B.B King</option>
+    <option value="AK">Albert King</option>
+    <option value="BG">Buddy Guy</option>
+    <option value="EC">Eric Clapton</option>
+  </select>
+</label>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/selects/#component-2
+     组件: selects — Option groups (light)
+     ==================================================================== -->
+<label for="Headline">
+  <span class="text-sm font-medium text-gray-700"> Headliner </span>
+
+  <select
+    name="Headline"
+    id="Headline"
+    class="mt-0.5 w-full rounded-lg border-gray-300 sm:text-sm"
+  >
+    <option value="">Please select</option>
+
+    <optgroup label="A">
+      <option value="AK">Albert King</option>
+    </optgroup>
+
+    <optgroup label="B">
+      <option value="BBK">B.B King</option>
+      <option value="BG">Buddy Guy</option>
+    </optgroup>
+
+    <optgroup label="E">
+      <option value="EC">Eric Clapton</option>
+    </optgroup>
+
+    <optgroup label="J">
+      <option value="JM">John Mayer</option>
+      <option value="JH">Jimi Hendrix</option>
+    </optgroup>
+
+    <optgroup label="S">
+      <option value="SRV">Stevie Ray Vaughn</option>
+    </optgroup>
+  </select>
+</label>
+
+Select menu with the options arranged into labelled groups
+
+Plugins: [@tailwindcss/forms](https://www.npmjs.com/package/@tailwindcss/forms)
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/stats/#component-1
+     组件: stats — Title, value, from value and themed growth stat (light)
+     ==================================================================== -->
+<article class="flex flex-col gap-4 rounded-lg border border-gray-100 bg-white p-6">
+  <div class="inline-flex gap-2 self-end rounded-sm bg-green-100 p-1 text-green-700">
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      class="size-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
+      />
+    </svg>
+
+    <span class="sr-only">Increase: </span>
+
+    <span class="text-xs font-medium"> 67.81% </span>
+  </div>
+
+  <div>
+    <strong class="block text-sm font-medium text-gray-500"> Profit </strong>
+
+    <p>
+      <span class="text-2xl font-medium text-gray-900"> $404.32 </span>
+
+      <span class="text-xs text-gray-500"> from $240.94 </span>
+    </p>
+  </div>
+</article>
+
+<article class="flex flex-col gap-4 rounded-lg border border-gray-100 bg-white p-6">
+  <div class="inline-flex gap-2 self-end rounded-sm bg-red-100 p-1 text-red-700">
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      class="size-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"
+      />
+    </svg>
+
+    <span class="sr-only">Decrease: </span>
+
+    <span class="text-xs font-medium"> 67.81% </span>
+  </div>
+
+  <div>
+    <strong class="block text-sm font-medium text-gray-500"> Profit </strong>
+
+    <p>
+      <span class="text-2xl font-medium text-gray-900"> $240.94 </span>
+
+      <span class="text-xs text-gray-500"> from $404.32 </span>
+    </p>
+  </div>
+</article>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/stats/#component-2
+     组件: stats — Title, value, icon and themed growth stat (light)
+     ==================================================================== -->
+<article class="flex items-end justify-between rounded-lg border border-gray-100 bg-white p-6">
+  <div class="flex items-center gap-4">
+    <span class="hidden rounded-full bg-gray-100 p-2 text-gray-600 sm:block">
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"
+        />
+      </svg>
+    </span>
+
+    <div>
+      <p class="text-sm text-gray-500">Profit</p>
+
+      <p class="text-2xl font-medium text-gray-900">$240.94</p>
+    </div>
+  </div>
+
+  <div class="inline-flex gap-2 rounded-sm bg-green-100 p-1 text-green-700">
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      class="size-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
+      />
+    </svg>
+
+    <span class="sr-only">Increase: </span>
+
+    <span class="text-xs font-medium"> 67.81% </span>
+  </div>
+</article>
+
+<article class="flex items-end justify-between rounded-lg border border-gray-100 bg-white p-6">
+  <div class="flex items-center gap-4">
+    <span class="hidden rounded-full bg-gray-100 p-2 text-gray-600 sm:block">
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"
+        />
+      </svg>
+    </span>
+
+    <div>
+      <p class="text-sm text-gray-500">Profit</p>
+
+      <p class="text-2xl font-medium text-gray-900">$240.94</p>
+    </div>
+  </div>
+
+  <div class="inline-flex gap-2 rounded-sm bg-red-100 p-1 text-red-700">
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      class="size-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"
+      />
+    </svg>
+
+    <span class="sr-only">Decrease: </span>
+
+    <span class="text-xs font-medium"> 67.81% </span>
+  </div>
+</article>
+
+Stat card with an icon, a title, a value and a colored growth badge
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/steps/#component-1
+     组件: steps — Title, icon and progress bar (light)
+     ==================================================================== -->
+<div>
+  <h2 class="sr-only">Steps</h2>
+
+  <div>
+    <div class="overflow-hidden rounded-full bg-gray-200">
+      <div class="h-2 w-1/2 rounded-full bg-blue-500"></div>
+    </div>
+
+    <ol class="mt-4 grid grid-cols-3 text-sm font-medium text-gray-600">
+      <li class="flex items-center justify-start text-blue-600 sm:gap-1.5">
+        <span class="sr-only sm:not-sr-only sm:inline"> Details </span>
+
+        <svg
+          aria-hidden="true"
+          class="size-6 sm:size-5"
+          xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
           stroke-width="2"
         >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"
+          />
         </svg>
-      </button>
+      </li>
 
-      <h1 class="text-lg font-semibold text-gray-900">Overview</h1>
+      <li class="flex items-center justify-center text-blue-600 sm:gap-1.5">
+        <span class="sr-only sm:not-sr-only sm:inline"> Address </span>
+
+        <svg
+          aria-hidden="true"
+          class="size-6 sm:size-5"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+          />
+        </svg>
+      </li>
+
+      <li class="flex items-center justify-end sm:gap-1.5">
+        <span class="sr-only sm:not-sr-only sm:inline"> Payment </span>
+
+        <svg
+          aria-hidden="true"
+          class="size-6 sm:size-5"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+          />
+        </svg>
+      </li>
+    </ol>
+  </div>
+</div>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/steps/#component-2
+     组件: steps — Title, step/total and progress bar (light)
+     ==================================================================== -->
+<div>
+  <h2 class="sr-only">Steps</h2>
+
+  <div>
+    <p class="text-xs font-medium text-gray-600">2/3 - Address</p>
+
+    <div class="mt-2 overflow-hidden rounded-full bg-gray-200">
+      <div class="h-2 w-2/3 rounded-full bg-blue-500"></div>
+    </div>
+  </div>
+</div>
+
+Step indicator showing the current step out of the total, with a progress bar
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/tables/#component-1
+     组件: tables — Base (light)
+     ==================================================================== -->
+<div
+  role="region"
+  aria-label="Scrollable table"
+  tabindex="0"
+  class="overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+>
+  <table class="min-w-full divide-y-2 divide-gray-200">
+    <thead class="ltr:text-left rtl:text-right">
+      <tr class="*:font-medium *:text-gray-900">
+        <th class="px-3 py-2 whitespace-nowrap">Name</th>
+        <th class="px-3 py-2 whitespace-nowrap">DoB</th>
+        <th class="px-3 py-2 whitespace-nowrap">Role</th>
+        <th class="px-3 py-2 whitespace-nowrap">Salary</th>
+      </tr>
+    </thead>
+
+    <tbody class="divide-y divide-gray-200">
+      <tr class="*:text-gray-900 *:first:font-medium">
+        <td class="px-3 py-2 whitespace-nowrap">Nandor the Relentless</td>
+        <td class="px-3 py-2 whitespace-nowrap">04/06/1262</td>
+        <td class="px-3 py-2 whitespace-nowrap">Vampire Warrior</td>
+        <td class="px-3 py-2 whitespace-nowrap">$0</td>
+      </tr>
+
+      <tr class="*:text-gray-900 *:first:font-medium">
+        <td class="px-3 py-2 whitespace-nowrap">Laszlo Cravensworth</td>
+        <td class="px-3 py-2 whitespace-nowrap">19/10/1678</td>
+        <td class="px-3 py-2 whitespace-nowrap">Vampire Gentleman</td>
+        <td class="px-3 py-2 whitespace-nowrap">$0</td>
+      </tr>
+
+      <tr class="*:text-gray-900 *:first:font-medium">
+        <td class="px-3 py-2 whitespace-nowrap">Nadja</td>
+        <td class="px-3 py-2 whitespace-nowrap">15/03/1593</td>
+        <td class="px-3 py-2 whitespace-nowrap">Vampire Seductress</td>
+        <td class="px-3 py-2 whitespace-nowrap">$0</td>
+      </tr>
+
+      <tr class="*:text-gray-900 *:first:font-medium">
+        <td class="px-3 py-2 whitespace-nowrap">Colin Robinson</td>
+        <td class="px-3 py-2 whitespace-nowrap">01/09/1971</td>
+        <td class="px-3 py-2 whitespace-nowrap">Energy Vampire</td>
+        <td class="px-3 py-2 whitespace-nowrap">$53,000</td>
+      </tr>
+
+      <tr class="*:text-gray-900 *:first:font-medium">
+        <td class="px-3 py-2 whitespace-nowrap">Guillermo de la Cruz</td>
+        <td class="px-3 py-2 whitespace-nowrap">18/11/1991</td>
+        <td class="px-3 py-2 whitespace-nowrap">Familiar/Vampire Hunter</td>
+        <td class="px-3 py-2 whitespace-nowrap">$0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/tables/#component-2
+     组件: tables — Bordered (light)
+     ==================================================================== -->
+<div
+  role="region"
+  aria-label="Scrollable table"
+  tabindex="0"
+  class="overflow-x-auto rounded border border-gray-300 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+>
+  <table class="min-w-full divide-y-2 divide-gray-200">
+    <thead class="ltr:text-left rtl:text-right">
+      <tr class="*:font-medium *:text-gray-900">
+        <th class="px-3 py-2 whitespace-nowrap">Name</th>
+        <th class="px-3 py-2 whitespace-nowrap">DoB</th>
+        <th class="px-3 py-2 whitespace-nowrap">Role</th>
+        <th class="px-3 py-2 whitespace-nowrap">Salary</th>
+      </tr>
+    </thead>
+
+    <tbody class="divide-y divide-gray-200">
+      <tr class="*:text-gray-900 *:first:font-medium">
+        <td class="px-3 py-2 whitespace-nowrap">Nandor the Relentless</td>
+        <td class="px-3 py-2 whitespace-nowrap">04/06/1262</td>
+        <td class="px-3 py-2 whitespace-nowrap">Vampire Warrior</td>
+        <td class="px-3 py-2 whitespace-nowrap">$0</td>
+      </tr>
+
+      <tr class="*:text-gray-900 *:first:font-medium">
+        <td class="px-3 py-2 whitespace-nowrap">Laszlo Cravensworth</td>
+        <td class="px-3 py-2 whitespace-nowrap">19/10/1678</td>
+        <td class="px-3 py-2 whitespace-nowrap">Vampire Gentleman</td>
+        <td class="px-3 py-2 whitespace-nowrap">$0</td>
+      </tr>
+
+      <tr class="*:text-gray-900 *:first:font-medium">
+        <td class="px-3 py-2 whitespace-nowrap">Nadja</td>
+        <td class="px-3 py-2 whitespace-nowrap">15/03/1593</td>
+        <td class="px-3 py-2 whitespace-nowrap">Vampire Seductress</td>
+        <td class="px-3 py-2 whitespace-nowrap">$0</td>
+      </tr>
+
+      <tr class="*:text-gray-900 *:first:font-medium">
+        <td class="px-3 py-2 whitespace-nowrap">Colin Robinson</td>
+        <td class="px-3 py-2 whitespace-nowrap">01/09/1971</td>
+        <td class="px-3 py-2 whitespace-nowrap">Energy Vampire</td>
+        <td class="px-3 py-2 whitespace-nowrap">$53,000</td>
+      </tr>
+
+      <tr class="*:text-gray-900 *:first:font-medium">
+        <td class="px-3 py-2 whitespace-nowrap">Guillermo de la Cruz</td>
+        <td class="px-3 py-2 whitespace-nowrap">18/11/1991</td>
+        <td class="px-3 py-2 whitespace-nowrap">Familiar/Vampire Hunter</td>
+        <td class="px-3 py-2 whitespace-nowrap">$0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Table with a border and dividers between rows
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/tabs/#component-1
+     组件: tabs — Base (light)
+     ==================================================================== -->
+<div class="overflow-x-auto">
+  <div role="tablist" aria-label="Project" class="flex w-max gap-1">
+    <button
+      type="button"
+      role="tab"
+      id="base-tab-0"
+      aria-controls="base-panel-0"
+      aria-selected="true"
+      tabindex="0"
+      class="shrink-0 rounded-md px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 aria-selected:bg-gray-100 aria-selected:text-gray-900"
+    >
+      Overview
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="base-tab-1"
+      aria-controls="base-panel-1"
+      aria-selected="false"
+      tabindex="-1"
+      class="shrink-0 rounded-md px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 aria-selected:bg-gray-100 aria-selected:text-gray-900"
+    >
+      Activity
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="base-tab-2"
+      aria-controls="base-panel-2"
+      aria-selected="false"
+      tabindex="-1"
+      class="shrink-0 rounded-md px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 aria-selected:bg-gray-100 aria-selected:text-gray-900"
+    >
+      Files
+    </button>
+  </div>
+</div>
+<div
+  role="tabpanel"
+  id="base-panel-0"
+  aria-labelledby="base-tab-0"
+  tabindex="0"
+  class="mt-6 text-pretty text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+>
+  <h2 class="font-medium text-gray-900">Northwind redesign</h2>
+  <p class="mt-1">
+    Due 14 March. 18 of 24 tasks are done and the team is on track for the first review.
+  </p>
+</div>
+<div
+  role="tabpanel"
+  id="base-panel-1"
+  aria-labelledby="base-tab-1"
+  tabindex="0"
+  hidden
+  class="mt-6 text-pretty text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+>
+  <p>
+    Priya moved "Checkout flow" to review 2 hours ago. Tom commented on "Pricing page"
+    yesterday.
+  </p>
+</div>
+<div
+  role="tabpanel"
+  id="base-panel-2"
+  aria-labelledby="base-tab-2"
+  tabindex="0"
+  hidden
+  class="mt-6 text-pretty text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+>
+  <p>
+    12 files, 48 MB. The latest upload is
+    <span class="font-medium text-gray-900">brand-kit.zip</span>, added by Amara on Monday.
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll('[role="tablist"]').forEach((tabListEl) => {
+    const tabEls = [...tabListEl.querySelectorAll('[role="tab"]')]
+    const isVertical = tabListEl.getAttribute('aria-orientation') === 'vertical'
+
+    function selectTab(selectedEl) {
+      tabEls.forEach((tabEl) => {
+        const isSelected = tabEl === selectedEl
+
+        tabEl.setAttribute('aria-selected', isSelected)
+        tabEl.tabIndex = isSelected ? 0 : -1
+        document.getElementById(tabEl.getAttribute('aria-controls')).hidden = !isSelected
+      })
+    }
+
+    tabEls.forEach((tabEl, index) => {
+      tabEl.addEventListener('click', () => selectTab(tabEl))
+
+      tabEl.addEventListener('keydown', (event) => {
+        const keys = isVertical ? ['ArrowUp', 'ArrowDown'] : ['ArrowLeft', 'ArrowRight']
+
+        // In a right-to-left page the first tab is on the right, so the arrows swap.
+        if (!isVertical && getComputedStyle(tabListEl).direction === 'rtl') keys.reverse()
+
+        const [prevKey, nextKey] = keys
+        let nextIndex
+
+        if (event.key === nextKey) nextIndex = (index + 1) % tabEls.length
+        else if (event.key === prevKey) nextIndex = (index - 1 + tabEls.length) % tabEls.length
+        else if (event.key === 'Home') nextIndex = 0
+        else if (event.key === 'End') nextIndex = tabEls.length - 1
+        else return
+
+        event.preventDefault()
+        tabEls[nextIndex].focus()
+        selectTab(tabEls[nextIndex])
+      })
+    })
+  })
+</script>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/tabs/#component-2
+     组件: tabs — With icons (light)
+     ==================================================================== -->
+<div class="overflow-x-auto border-b border-gray-200">
+  <div role="tablist" aria-label="Account" class="flex w-max gap-2">
+    <button
+      type="button"
+      role="tab"
+      id="icons-tab-0"
+      aria-controls="icons-panel-0"
+      aria-selected="true"
+      tabindex="0"
+      class="group -mb-px flex shrink-0 items-center gap-2 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 aria-selected:border-indigo-600 aria-selected:text-indigo-600"
+    >
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-4"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 1114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+        /></svg
+      >Profile
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="icons-tab-1"
+      aria-controls="icons-panel-1"
+      aria-selected="false"
+      tabindex="-1"
+      class="group -mb-px flex shrink-0 items-center gap-2 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 aria-selected:border-indigo-600 aria-selected:text-indigo-600"
+    >
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-4"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.041.147.083.22.127.324.196.72.257 1.076.124l1.217-.456a1.125 1.125 0 011.37.49l.772 1.341a1.125 1.125 0 01-.12 1.386l-.949.823c-.254.243-.373.645-.206 1.008.084.258.116.52.116.785 0 .26-.032.52-.116.785-.167.363-.048.765.206 1.008l.949.823a1.125 1.125 0 01.12 1.386l-.772 1.341a1.125 1.125 0 01-1.37.49l-1.217-.456c-.356-.133-.75-.072-1.076.124a6.47 6.47 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-.772-1.341a1.125 1.125 0 01.12-1.386l.949-.823c.253-.243.373-.645.206-1.008a6.591 6.591 0 01-.116-.785c0-.26.032-.52.116-.785.167-.363.048-.765-.206-1.008l-.949-.823a1.125 1.125 0 01-.12-1.386l.772-1.341a1.125 1.125 0 011.37-.49l1.217.456c.356.133.751.072 1.076-.124.072-.044.145-.087.22-.128.332-.183.582-.495.644-.869l.213-1.281z"
+        />
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+        /></svg
+      >Settings
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="icons-tab-2"
+      aria-controls="icons-panel-2"
+      aria-selected="false"
+      tabindex="-1"
+      class="group -mb-px flex shrink-0 items-center gap-2 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 aria-selected:border-indigo-600 aria-selected:text-indigo-600"
+    >
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-4"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+        /></svg
+      >Notifications
+    </button>
+  </div>
+</div>
+<div
+  role="tabpanel"
+  id="icons-panel-0"
+  aria-labelledby="icons-tab-0"
+  tabindex="0"
+  class="mt-6 text-pretty text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+>
+  <p>Your name, photo and job title are visible to everyone in your workspace.</p>
+</div>
+<div
+  role="tabpanel"
+  id="icons-panel-1"
+  aria-labelledby="icons-tab-1"
+  tabindex="0"
+  hidden
+  class="mt-6 text-pretty text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+>
+  <p>Choose your language, time zone and the first day of your week.</p>
+</div>
+<div
+  role="tabpanel"
+  id="icons-panel-2"
+  aria-labelledby="icons-tab-2"
+  tabindex="0"
+  hidden
+  class="mt-6 text-pretty text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+>
+  <p>Get an email when someone mentions you, and a daily summary at 8:00 am.</p>
+</div>
+
+<script>
+  document.querySelectorAll('[role="tablist"]').forEach((tabListEl) => {
+    const tabEls = [...tabListEl.querySelectorAll('[role="tab"]')]
+    const isVertical = tabListEl.getAttribute('aria-orientation') === 'vertical'
+
+    function selectTab(selectedEl) {
+      tabEls.forEach((tabEl) => {
+        const isSelected = tabEl === selectedEl
+
+        tabEl.setAttribute('aria-selected', isSelected)
+        tabEl.tabIndex = isSelected ? 0 : -1
+        document.getElementById(tabEl.getAttribute('aria-controls')).hidden = !isSelected
+      })
+    }
+
+    tabEls.forEach((tabEl, index) => {
+      tabEl.addEventListener('click', () => selectTab(tabEl))
+
+      tabEl.addEventListener('keydown', (event) => {
+        const keys = isVertical ? ['ArrowUp', 'ArrowDown'] : ['ArrowLeft', 'ArrowRight']
+
+        // In a right-to-left page the first tab is on the right, so the arrows swap.
+        if (!isVertical && getComputedStyle(tabListEl).direction === 'rtl') keys.reverse()
+
+        const [prevKey, nextKey] = keys
+        let nextIndex
+
+        if (event.key === nextKey) nextIndex = (index + 1) % tabEls.length
+        else if (event.key === prevKey) nextIndex = (index - 1 + tabEls.length) % tabEls.length
+        else if (event.key === 'Home') nextIndex = 0
+        else if (event.key === 'End') nextIndex = tabEls.length - 1
+        else return
+
+        event.preventDefault()
+        tabEls[nextIndex].focus()
+        selectTab(tabEls[nextIndex])
+      })
+    })
+  })
+</script>
+
+Underline tabs with an icon beside each label
+
+[
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/timelines/#component-1
+     组件: timelines — Vertical (light)
+     ==================================================================== -->
+<ol
+  class="relative space-y-8 before:absolute before:-ms-px before:h-full before:w-0.5 before:rounded-full before:bg-gray-200"
+>
+  <li class="relative -ms-1.5 flex items-start gap-4">
+    <span class="size-3 shrink-0 rounded-full bg-blue-600"></span>
+
+    <div class="-mt-2">
+      <time class="text-xs/none font-medium text-gray-700">12/02/2025</time>
+
+      <h3 class="text-lg font-bold text-gray-900">Kickoff</h3>
+
+      <p class="mt-0.5 text-sm text-gray-700">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga officiis tempora ipsum
+        adipisci tenetur sunt quae exercitationem sed pariatur porro!
+      </p>
+    </div>
+  </li>
+
+  <li class="relative -ms-1.5 flex items-start gap-4">
+    <span class="size-3 shrink-0 rounded-full bg-blue-600"></span>
+
+    <div class="-mt-2">
+      <time class="text-xs/none font-medium text-gray-700">15/03/2025</time>
+
+      <h3 class="text-lg font-bold text-gray-900">First Milestone</h3>
+
+      <p class="mt-0.5 text-sm text-gray-700">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga officiis tempora ipsum
+        adipisci tenetur sunt quae exercitationem sed pariatur porro!
+      </p>
+    </div>
+  </li>
+
+  <li class="relative -ms-1.5 flex items-start gap-4">
+    <span class="size-3 shrink-0 rounded-full bg-blue-600"></span>
+
+    <div class="-mt-2">
+      <time class="text-xs/none font-medium text-gray-700">24/04/2025</time>
+
+      <h3 class="text-lg font-bold text-gray-900">Launch</h3>
+
+      <p class="mt-0.5 text-sm text-gray-700">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga officiis tempora ipsum
+        adipisci tenetur sunt quae exercitationem sed pariatur porro!
+      </p>
+    </div>
+  </li>
+</ol>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/timelines/#component-2
+     组件: timelines — Vertical with middle line (light)
+     ==================================================================== -->
+<ol
+  class="relative space-y-8 before:absolute before:top-0 before:left-1/2 before:h-full before:w-0.5 before:-translate-x-1/2 before:rounded-full before:bg-gray-200"
+>
+  <li class="group relative grid grid-cols-2 odd:-me-3 even:-ms-3">
+    <div
+      class="relative flex items-start gap-4 group-odd:flex-row-reverse group-odd:text-right group-even:order-last"
+    >
+      <span class="size-3 shrink-0 rounded-full bg-blue-600"></span>
+
+      <div class="-mt-2">
+        <time class="text-xs/none font-medium text-gray-700">12/02/2025</time>
+
+        <h3 class="text-lg font-bold text-gray-900">Kickoff</h3>
+
+        <p class="mt-0.5 text-sm text-gray-700">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga officiis tempora ipsum
+          adipisci tenetur sunt quae exercitationem sed pariatur porro!
+        </p>
+      </div>
     </div>
 
-    <a
-      href="#"
-      class="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2"
-      >New report</a
+    <div aria-hidden="true"></div>
+  </li>
+
+  <li class="group relative grid grid-cols-2 odd:-me-3 even:-ms-3">
+    <div
+      class="relative flex items-start gap-4 group-odd:flex-row-reverse group-odd:text-right group-even:order-last"
     >
-  </header>
+      <span class="size-3 shrink-0 rounded-full bg-blue-600"></span>
 
-  <main class="flex-1 p-6">
-    <div class="h-full min-h-48 rounded-lg border-2 border-dashed border-gray-200"></div>
-  </main>
-</div>
+      <div class="-mt-2">
+        <time class="text-xs/none font-medium text-gray-700">5/03/2025</time>
 
-<script>
-  const sidebarToggle = document.getElementById('sidebar-toggle')
-  const sidebarPanel = document.getElementById('app-sidebar')
-  const sidebarOverlay = document.querySelector('[data-sidebar-overlay]')
+        <h3 class="text-lg font-bold text-gray-900">First Milestone</h3>
 
-  function setSidebarOpen(isOpen) {
-    document.body.dataset.sidebar = isOpen ? 'open' : 'closed'
-    sidebarToggle.setAttribute('aria-expanded', String(isOpen))
+        <p class="mt-0.5 text-sm text-gray-700">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga officiis tempora ipsum
+          adipisci tenetur sunt quae exercitationem sed pariatur porro!
+        </p>
+      </div>
+    </div>
 
-    if (isOpen) {
-      // The panel turns visible one frame into the transition, so focus after that
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => sidebarPanel.querySelector('a')?.focus()),
-      )
-    }
-  }
+    <div aria-hidden="true"></div>
+  </li>
 
-  sidebarToggle.addEventListener('click', () => {
-    setSidebarOpen(sidebarToggle.getAttribute('aria-expanded') !== 'true')
-  })
+  <li class="group relative grid grid-cols-2 odd:-me-3 even:-ms-3">
+    <div
+      class="relative flex items-start gap-4 group-odd:flex-row-reverse group-odd:text-right group-even:order-last"
+    >
+      <span class="size-3 shrink-0 rounded-full bg-blue-600"></span>
 
-  sidebarOverlay.addEventListener('click', () => setSidebarOpen(false))
-  // The sidebar only slides in below lg, so close it if the window grows past that.
-  globalThis.matchMedia('(min-width: 64rem)').addEventListener('change', (mediaEvent) => {
-    if (mediaEvent.matches) {
-      setSidebarOpen(false)
-    }
-  })
+      <div class="-mt-2">
+        <time class="text-xs/none font-medium text-gray-700">24/04/2025</time>
 
-  document.addEventListener('keydown', (keyboardEvent) => {
-    if (keyboardEvent.key === 'Escape' && document.body.dataset.sidebar === 'open') {
-      setSidebarOpen(false)
-      sidebarToggle.focus()
-    }
-  })
-</script>
+        <h3 class="text-lg font-bold text-gray-900">Launch</h3>
+
+        <p class="mt-0.5 text-sm text-gray-700">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga officiis tempora ipsum
+          adipisci tenetur sunt quae exercitationem sed pariatur porro!
+        </p>
+      </div>
+    </div>
+
+    <div aria-hidden="true"></div>
+  </li>
+</ol>
+
+Vertical timeline with the line in the middle and entries alternating either side
+
+[
+
 
 <!-- ====================================================================
-     鏉ユ簮: https://hyperui.dev/components/application/app-shells/#component-2
-     缁勪欢: Sidebar with grouped links (light)
+     来源: https://hyperui.dev/components/application/toggles/#component-1
+     组件: toggles — Base (light)
+     ==================================================================== -->
+<label
+  for="AcceptConditions"
+  class="relative block h-8 w-14 rounded-full bg-gray-300 transition-colors [-webkit-tap-highlight-color:transparent] has-checked:bg-green-500"
+>
+  <input
+    type="checkbox"
+    id="AcceptConditions"
+    aria-label="Accept conditions"
+    class="peer sr-only"
+  />
+
+  <span
+    class="absolute inset-y-0 start-0 m-1 size-6 rounded-full bg-white transition-[inset-inline-start] peer-checked:start-6"
+  ></span>
+</label>
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/toggles/#component-2
+     组件: toggles — Base with icon (light)
+     ==================================================================== -->
+<label
+  for="AcceptConditions"
+  class="group relative block h-8 w-14 rounded-full bg-gray-300 transition-colors [-webkit-tap-highlight-color:transparent] has-checked:bg-green-500"
+>
+  <input
+    type="checkbox"
+    id="AcceptConditions"
+    aria-label="Accept conditions"
+    class="peer sr-only"
+  />
+
+  <span
+    class="absolute inset-y-0 start-0 m-1 grid size-6 place-content-center rounded-full bg-white text-gray-700 transition-[inset-inline-start] peer-checked:start-6 peer-checked:*:first:hidden *:last:hidden peer-checked:*:last:block"
+  >
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      class="size-4"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+    </svg>
+
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      class="size-4"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+    </svg>
+  </span>
+</label>
+
+Switch toggle with an icon inside the thumb
+
+Plugins: [@tailwindcss/forms](https://www.npmjs.com/package/@tailwindcss/forms)
+
+[
+
+
+
+<!-- ====================================================================
+     来源: https://hyperui.dev/components/application/toasts/#component-1
+     组件: toasts — Base (light)
      ==================================================================== -->
 <div
-  data-sidebar-overlay
-  aria-hidden="true"
-  class="fixed inset-0 z-30 hidden bg-gray-900/50 max-lg:group-data-[sidebar=open]:block"
-></div>
-
-<div
-  id="app-sidebar"
-  class="fixed inset-y-0 start-0 z-40 flex w-64 -translate-x-full flex-col justify-between overflow-y-auto border-e border-gray-200 bg-white transition-[transform,visibility] duration-300 group-data-[sidebar=open]:translate-x-0 max-lg:invisible max-lg:group-data-[sidebar=open]:visible lg:static lg:shrink-0 lg:translate-x-0 max-lg:rtl:translate-x-full max-lg:rtl:group-data-[sidebar=open]:translate-x-0"
+  data-toast
+  role="status"
+  class="overflow-hidden rounded-xl bg-white p-4 shadow-xl ring-1 ring-gray-950/10"
 >
-  <div class="p-4">
+  <div class="flex items-start gap-3">
     <span
-      class="grid h-12 w-32 place-content-center rounded-lg bg-gray-100 text-sm text-gray-600"
-      >Logo</span
-    >
-
-    <nav aria-label="Main" class="mt-4 space-y-6">
-      <div>
-        <p class="mb-2 px-4 text-xs font-semibold tracking-wide text-gray-600 uppercase">
-          Workspace
-        </p>
-
-        <ul class="space-y-1">
-          <li>
-            <a
-              href="#"
-              aria-current="page"
-              class="block rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-900"
-              >Overview</a
-            >
-          </li>
-          <li>
-            <a
-              href="#"
-              class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-              >Projects</a
-            >
-          </li>
-          <li>
-            <a
-              href="#"
-              class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-              >Reports</a
-            >
-          </li>
-        </ul>
-      </div>
-
-      <div>
-        <p class="mb-2 px-4 text-xs font-semibold tracking-wide text-gray-600 uppercase">
-          Account
-        </p>
-
-        <ul class="space-y-1">
-          <li>
-            <a
-              href="#"
-              class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-              >Team</a
-            >
-          </li>
-          <li>
-            <a
-              href="#"
-              class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-              >Billing</a
-            >
-          </li>
-          <li>
-            <a
-              href="#"
-              class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-              >Settings</a
-            >
-          </li>
-        </ul>
-      </div>
-    </nav>
-  </div>
-
-  <div class="sticky inset-x-0 bottom-0 space-y-1 border-t border-gray-200 bg-white p-4">
-    <a
-      href="#"
-      class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-      >Help and support</a
-    >
-
-    <form action="#">
-      <button
-        type="submit"
-        class="w-full rounded-lg px-4 py-2 text-start text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+      class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-green-50 text-green-600 ring-1 ring-green-600/20 ring-inset"
+      ><svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-5"
       >
-        Sign out
-      </button>
-    </form>
-  </div>
-</div>
-
-<div class="flex flex-1 flex-col overflow-y-auto">
-  <div class="border-b border-gray-200 bg-white px-6 py-4 lg:hidden">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg
+    ></span>
+    <div class="min-w-0 flex-1">
+      <p class="text-sm font-semibold text-gray-900">Invoice sent</p>
+      <p class="mt-1 text-sm text-gray-600">INV-0142 was emailed to accounts@northwind.co.</p>
+      <a
+        href="#"
+        class="mt-2 inline-block rounded-sm text-sm font-medium text-green-700 underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+        >View invoice</a
+      >
+    </div>
     <button
       type="button"
-      id="sidebar-toggle"
-      aria-expanded="false"
-      aria-controls="app-sidebar"
-      class="rounded-md p-2 text-gray-600 transition-colors hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 lg:hidden"
+      data-dismiss
+      class="-m-1 shrink-0 rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
     >
-      <span class="sr-only">Toggle menu</span>
-
+      <span class="sr-only">Dismiss</span>
       <svg
         aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
-        class="size-5"
         fill="none"
         viewBox="0 0 24 24"
+        stroke-width="1.5"
         stroke="currentColor"
-        stroke-width="2"
+        class="size-5"
       >
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
       </svg>
     </button>
   </div>
-
-  <main class="flex-1 p-6">
-    <div class="h-full min-h-48 rounded-lg border-2 border-dashed border-gray-200"></div>
-  </main>
 </div>
-
 <script>
-  const sidebarToggle = document.getElementById('sidebar-toggle')
-  const sidebarPanel = document.getElementById('app-sidebar')
-  const sidebarOverlay = document.querySelector('[data-sidebar-overlay]')
+  const toastEl = document.querySelector('[data-toast]')
 
-  function setSidebarOpen(isOpen) {
-    document.body.dataset.sidebar = isOpen ? 'open' : 'closed'
-    sidebarToggle.setAttribute('aria-expanded', String(isOpen))
-
-    if (isOpen) {
-      // The panel turns visible one frame into the transition, so focus after that
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => sidebarPanel.querySelector('a')?.focus()),
-      )
-    }
+  function dismissToast() {
+    toastEl.remove()
   }
 
-  sidebarToggle.addEventListener('click', () => {
-    setSidebarOpen(sidebarToggle.getAttribute('aria-expanded') !== 'true')
-  })
-
-  sidebarOverlay.addEventListener('click', () => setSidebarOpen(false))
-  // The sidebar only slides in below lg, so close it if the window grows past that.
-  globalThis.matchMedia('(min-width: 64rem)').addEventListener('change', (mediaEvent) => {
-    if (mediaEvent.matches) {
-      setSidebarOpen(false)
-    }
-  })
-
-  document.addEventListener('keydown', (keyboardEvent) => {
-    if (keyboardEvent.key === 'Escape' && document.body.dataset.sidebar === 'open') {
-      setSidebarOpen(false)
-      sidebarToggle.focus()
-    }
+  document.querySelectorAll('[data-dismiss]').forEach((buttonEl) => {
+    buttonEl.addEventListener('click', dismissToast)
   })
 </script>
 
+
 <!-- ====================================================================
-     鏉ユ簮: https://hyperui.dev/components/application/app-shells/#component-3
-     缁勪欢: Top bar with sidebar (light) 鈥斺€?Z-BlogPHP 鍚庡彴澹抽噰鐢ㄧ殑鏈綋
+     来源: https://hyperui.dev/components/application/toasts/#component-2
+     组件: toasts — Base with icon (light)
      ==================================================================== -->
-<header
-  class="relative z-50 flex items-center justify-between gap-4 border-b border-gray-200 bg-white px-6 py-3"
+<div
+  data-toast
+  role="alert"
+  class="overflow-hidden rounded-xl bg-white p-4 shadow-xl ring-1 ring-gray-950/10"
 >
-  <div class="flex items-center gap-4">
+  <div class="flex items-start gap-3">
+    <span
+      class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600 ring-1 ring-red-600/20 ring-inset"
+      ><svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-5"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 9v3.75m0 3.75h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+        /></svg
+    ></span>
+    <div class="min-w-0 flex-1">
+      <p class="text-sm font-semibold text-gray-900">Payment failed</p>
+      <p class="mt-1 text-sm text-gray-600">
+        Your card was declined. Try again or use a different card.
+      </p>
+      <div class="mt-3 flex gap-2">
+        <button
+          type="button"
+          data-retry
+          class="inline-flex items-center gap-1.5 rounded-md bg-red-600 px-2.5 py-1.5 text-sm/none font-medium text-white hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:cursor-wait disabled:opacity-70"
+        >
+          <span data-retry-spinner hidden
+            ><svg
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+              class="size-4 animate-spin motion-reduce:animate-none"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 3a9 9 0 1 0 9 9"
+              /></svg
+          ></span>
+          <span data-retry-label>Try again</span>
+        </button>
+        <button
+          type="button"
+          class="rounded-md px-2.5 py-1.5 text-sm/none font-medium text-gray-700 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+        >
+          Change card
+        </button>
+      </div>
+    </div>
     <button
       type="button"
-      id="sidebar-toggle"
-      aria-expanded="false"
-      aria-controls="app-sidebar"
-      class="rounded-md p-2 text-gray-600 transition-colors hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 lg:hidden"
+      data-dismiss
+      class="-m-1 shrink-0 rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
     >
-      <span class="sr-only">Toggle menu</span>
-
+      <span class="sr-only">Dismiss</span>
       <svg
         aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
-        class="size-5"
         fill="none"
         viewBox="0 0 24 24"
+        stroke-width="1.5"
         stroke="currentColor"
-        stroke-width="2"
+        class="size-5"
       >
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
       </svg>
     </button>
-
-    <span
-      class="grid h-12 w-32 place-content-center rounded-lg bg-gray-100 text-sm text-gray-600"
-      >Logo</span
-    >
-  </div>
-
-  <a
-    href="#"
-    class="flex items-center gap-2 rounded-full focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2"
-  >
-    <span class="sr-only">Priya Natarajan, account</span>
-
-    <img
-      alt=""
-      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=160&h=160"
-      class="size-9 rounded-full object-cover"
-    />
-  </a>
-</header>
-
-<div class="relative flex flex-1 overflow-hidden">
-  <div
-    data-sidebar-overlay
-    aria-hidden="true"
-    class="absolute inset-0 z-30 hidden bg-gray-900/50 max-lg:group-data-[sidebar=open]:block"
-  ></div>
-
-  <div
-    id="app-sidebar"
-    class="absolute inset-y-0 start-0 z-40 w-64 -translate-x-full overflow-y-auto border-e border-gray-200 bg-white p-4 transition-[transform,visibility] duration-300 group-data-[sidebar=open]:translate-x-0 max-lg:invisible max-lg:group-data-[sidebar=open]:visible lg:static lg:shrink-0 lg:translate-x-0 max-lg:rtl:translate-x-full max-lg:rtl:group-data-[sidebar=open]:translate-x-0"
-  >
-    <nav aria-label="Main">
-      <ul class="space-y-1">
-        <li>
-          <a
-            href="#"
-            aria-current="page"
-            class="block rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-900"
-            >Overview</a
-          >
-        </li>
-        <li>
-          <a
-            href="#"
-            class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-            >Customers</a
-          >
-        </li>
-        <li>
-          <a
-            href="#"
-            class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-            >Orders</a
-          >
-        </li>
-        <li>
-          <a
-            href="#"
-            class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-            >Billing</a
-          >
-        </li>
-        <li>
-          <a
-            href="#"
-            class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-            >Settings</a
-          >
-        </li>
-      </ul>
-    </nav>
-  </div>
-
-  <div class="flex flex-1 flex-col overflow-y-auto">
-    <main class="flex-1 p-6">
-      <div class="h-full min-h-48 rounded-lg border-2 border-dashed border-gray-200"></div>
-    </main>
   </div>
 </div>
-
 <script>
-  const sidebarToggle = document.getElementById('sidebar-toggle')
-  const sidebarPanel = document.getElementById('app-sidebar')
-  const sidebarOverlay = document.querySelector('[data-sidebar-overlay]')
+  const toastEl = document.querySelector('[data-toast]')
 
-  function setSidebarOpen(isOpen) {
-    document.body.dataset.sidebar = isOpen ? 'open' : 'closed'
-    sidebarToggle.setAttribute('aria-expanded', String(isOpen))
-
-    if (isOpen) {
-      // The panel turns visible one frame into the transition, so focus after that
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => sidebarPanel.querySelector('a')?.focus()),
-      )
-    }
+  function dismissToast() {
+    toastEl.remove()
   }
 
-  sidebarToggle.addEventListener('click', () => {
-    setSidebarOpen(sidebarToggle.getAttribute('aria-expanded') !== 'true')
+  document.querySelectorAll('[data-dismiss]').forEach((buttonEl) => {
+    buttonEl.addEventListener('click', dismissToast)
   })
 
-  sidebarOverlay.addEventListener('click', () => setSidebarOpen(false))
-  // The sidebar only slides in below lg, so close it if the window grows past that.
-  globalThis.matchMedia('(min-width: 64rem)').addEventListener('change', (mediaEvent) => {
-    if (mediaEvent.matches) {
-      setSidebarOpen(false)
-    }
-  })
+  const retryEl = document.querySelector('[data-retry]')
 
-  document.addEventListener('keydown', (keyboardEvent) => {
-    if (keyboardEvent.key === 'Escape' && document.body.dataset.sidebar === 'open') {
-      setSidebarOpen(false)
-      sidebarToggle.focus()
-    }
+  retryEl.addEventListener('click', () => {
+    retryEl.disabled = true
+    retryEl.querySelector('[data-retry-spinner]').hidden = false
+    retryEl.querySelector('[data-retry-label]').textContent = 'Trying again…'
+
+    setTimeout(dismissToast, 1500)
   })
 </script>
+
+Error toast announced as an alert, with a retry button that shows its progress and a secondary action
+
+[
 
 </body>
 </html>

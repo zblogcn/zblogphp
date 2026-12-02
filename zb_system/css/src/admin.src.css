@@ -49,6 +49,11 @@
    组件片段时也能有编译好的类名。片段为静态标记，不会被任何页面加载。 */
 @source "./components-3p.html";
 
+/* UI 演示插件页（alma_adminui_demo/main.php）：该页大量引用采样库片段并做了
+   文本替换，直接把它加入扫描源，避免逐个维护 safelist。
+   其他插件仍按文档约定使用 @source inline safelist。 */
+@source "../../../zb_users/plugin/alma_adminui_demo/main.php";
+
 /* ============================================================
  * 兼容桥：旧类名 → 新样式
  * 插件输出的 HTML 使用历史类名，全部在此重定义。
@@ -308,23 +313,14 @@
     background: url("../image/admin/logo_white.svg") left center no-repeat;
     background-size: contain;
   }
+  /* 右上角用户区：HyperUI dropdown「Base」模式 —— 触发器/面板类名直接写在
+     admin_top.php（Tailwind 扫描范围内），展开/收起逻辑见 admin-modern.js。
+     .user 仅保留容器定位职责；.username / #avatar 契约类名保留在模板上 */
   .header .user {
-    @apply ml-auto flex shrink-0 items-center gap-2.5 text-white;
+    @apply ml-auto flex shrink-0 items-center text-white;
   }
-  .header .user #avatar {
-    @apply h-9 w-9 rounded-full ring-2 ring-white/25;
-  }
-  .header .username {
-    @apply hidden text-xs text-white/75 xl:block;
-  }
-  .header .userbtn {
-    @apply hidden items-center gap-1 sm:flex;
-  }
-  .header .userbtn a {
-    @apply inline-flex items-center gap-1 rounded-admin px-2 py-1.5 text-xs text-white/80 hover:bg-white/10 hover:text-white transition-colors;
-  }
-  .header .userbtn a i {
-    @apply text-sm;
+  .header .user i {
+    @apply mr-1.5 text-sm;
   }
 
   /* 顶部菜单（MakeTopMenu 输出 li > a > i + span） */
@@ -355,12 +351,16 @@
     @apply relative flex min-h-[calc(100vh-3.5rem)] lg:min-h-[calc(100vh-4rem)];
   }
 
-  /* 左侧菜单（HyperUI 壳侧栏）：桌面 lg 起常驻（sticky，顶栏之下），
-     移动端 off-canvas 抽屉，由 body[data-sidebar=open] + group 变体驱动 */
+  /* 左侧菜单：HyperUI side-menu「Logo, links with accordion menu and profile details」
+     light 视觉 —— aside 白色背景 + gray-100 右边框；MakeLeftMenu 输出的 li>a 结构不可改，
+     通过下方兼容桥选择器呈现 side-menu 菜单项视觉（block rounded-lg px-4 py-2 text-sm
+     font-medium，激活 bg-gray-100 text-gray-900，悬停 hover:bg-gray-100）。
+     桌面 lg 起常驻（sticky，顶栏之下）；移动端 off-canvas 抽屉机制
+     （body[data-sidebar=open] + group 变体，见 admin-modern.js）保持不变。 */
   .left {
     @apply absolute inset-y-0 start-0 z-40 flex w-64 -translate-x-full flex-col
-           overflow-y-auto overflow-x-hidden border-e border-black/20 bg-admin-sidebar
-           pt-4 pb-8 text-white transition-[transform,visibility] duration-300
+           overflow-y-auto overflow-x-hidden border-e border-gray-100 bg-white
+           pt-4 pb-8 text-gray-600 transition-[transform,visibility] duration-300
            group-data-[sidebar=open]:translate-x-0
            max-lg:fixed max-lg:top-14 max-lg:invisible max-lg:group-data-[sidebar=open]:visible
            lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:shrink-0 lg:translate-x-0;
@@ -369,7 +369,7 @@
     @apply flex flex-col px-2;
   }
   .left #leftmenu li a {
-    @apply flex items-center rounded-admin px-3 py-2 text-sm text-white/75 hover:bg-white/10 hover:text-white transition-colors;
+    @apply flex items-center rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900;
   }
   .left #leftmenu li a span {
     @apply flex min-w-0 items-center gap-2.5 truncate;
@@ -385,10 +385,10 @@
     padding-left: 1.5rem;
   }
   .left #leftmenu li.on a {
-    @apply bg-admin-primary font-medium text-white;
+    @apply bg-gray-100 text-gray-900;
   }
   .left #leftmenu li.split {
-    @apply my-2 h-0 border-t border-white/10;
+    @apply my-2 h-0 border-t border-gray-100;
   }
   .left #leftmenu li.split hr {
     @apply hidden;
@@ -400,7 +400,7 @@
     @apply py-1.5 text-xs;
   }
   .left #leftmenu li.sub span.m-now {
-    @apply font-medium text-white;
+    @apply font-medium text-gray-900;
   }
 
   /* 抽屉遮罩（移动端，HyperUI 壳的 data-sidebar-overlay 模式） */

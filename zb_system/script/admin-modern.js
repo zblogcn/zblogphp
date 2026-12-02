@@ -94,5 +94,49 @@
 				setSidebarOpen(false);
 			}
 		});
+
+		// 右上角用户区下拉（HyperUI dropdown「Base」模式，标记见 admin_top.php）：
+		// 头像触发器切换面板，点击面板外区域或 Esc 关闭
+		var userMenuRoot = document.querySelector('[data-user-menu]');
+		var userMenuTrigger = document.querySelector('[data-user-menu-trigger]');
+		var userMenuPanel = document.getElementById('userMenuPanel');
+
+		function isUserMenuOpen() {
+			return userMenuTrigger && userMenuTrigger.getAttribute('aria-expanded') === 'true';
+		}
+
+		function setUserMenuOpen(isOpen) {
+			if (!userMenuTrigger || !userMenuPanel) {
+				return;
+			}
+			userMenuPanel.classList.toggle('hidden', !isOpen);
+			userMenuTrigger.setAttribute('aria-expanded', String(isOpen));
+		}
+
+		if (userMenuRoot && userMenuTrigger && userMenuPanel) {
+			userMenuTrigger.addEventListener('click', function () {
+				setUserMenuOpen(!isUserMenuOpen());
+			});
+
+			// 点击面板外区域关闭（面板内部点击不拦，保证菜单链接正常跳转）
+			document.addEventListener('click', function (event) {
+				if (!isUserMenuOpen()) {
+					return;
+				}
+				if (typeof event.target.closest === 'function' &&
+					(userMenuPanel.contains(event.target) || userMenuTrigger.contains(event.target))) {
+					return;
+				}
+				setUserMenuOpen(false);
+			});
+
+			// Esc 关闭并把焦点归还触发器
+			document.addEventListener('keydown', function (keyboardEvent) {
+				if (keyboardEvent.key === 'Escape' && isUserMenuOpen()) {
+					setUserMenuOpen(false);
+					userMenuTrigger.focus();
+				}
+			});
+		}
 	});
 })();
