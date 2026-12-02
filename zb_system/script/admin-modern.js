@@ -110,6 +110,7 @@
 				return;
 			}
 			userMenuPanel.classList.toggle('hidden', !isOpen);
+    userMenuRoot.classList.toggle('open', isOpen);
 			userMenuTrigger.setAttribute('aria-expanded', String(isOpen));
 		}
 

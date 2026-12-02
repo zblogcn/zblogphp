@@ -32,7 +32,7 @@ unset($post_data['addinfo']);
     <meta name="renderer" content="webkit" />
     <meta name="viewport" content="width=device-width,viewport-fit=cover" />
     <title><?php echo $GLOBALS['blogname'] . '-' . $GLOBALS['lang']['msg']['error']; ?></title>
-    <link rel="stylesheet" href="<?php echo $GLOBALS['bloghost']; ?>zb_system/css/admin-modern.css?<?php echo $GLOBALS['blogversion']; ?>" type="text/css" media="screen"/>
+    <link rel="stylesheet" href="<?php echo $GLOBALS['bloghost']; ?>zb_system/css/admin-modern.css?v=<?php echo filemtime(ZBP_PATH . "zb_system/css/admin-modern.css"); ?>" type="text/css" media="screen"/>
     <script src="<?php echo $GLOBALS['bloghost']; ?>zb_system/script/common.js?<?php echo $GLOBALS['blogversion']; ?>"></script>
     <?php
     foreach ($GLOBALS['hooks']['Filter_Plugin_Other_Header'] as $fpname => &$fpsignal) {

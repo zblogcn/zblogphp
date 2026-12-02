@@ -21,7 +21,7 @@ if ($zbp->CheckRights('admin')) {
     <meta name="viewport" content="width=device-width,viewport-fit=cover" />
     <meta name="generator" content="<?php echo $option['ZC_BLOG_PRODUCT_FULL']; ?>" />
     <meta name="renderer" content="webkit" />
-    <link rel="stylesheet" href="css/admin-modern.css?<?php echo $blogversion; ?>" type="text/css" media="screen" />
+    <link rel="stylesheet" href="css/admin-modern.css?v=<?php echo filemtime(ZBP_PATH . "zb_system/css/admin-modern.css"); ?>" type="text/css" media="screen" />
     <script src="script/jquery-latest.min.js?<?php echo $blogversion; ?>"></script>
     <script src="script/zblogphp.js?<?php echo $blogversion; ?>"></script>
     <script src="script/md5.js?<?php echo $blogversion; ?>"></script>

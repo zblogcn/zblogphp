@@ -114,6 +114,8 @@
 
 ## 四、已知问题与注意事项
 
+> **2026-12-02 更新：已去除 HyperUI 依赖。** 布局参考 TailAdmin（CSS 完全自实现），核心页面统一使用自研组件类：`.card` / `.card-hd` / `.card-bd` / `.page-title` / `.form-grid` / `.form-field-label` / `.dropdown` / `.dropdown-panel` / `.dropdown-item` / `.dropdown-divider`（定义于 admin.src.css @layer components）。侧栏 active 项为 TailAdmin 风格：`bg-admin-primary/10` + 主色文字 + `box-shadow: inset 3px 0 0` 左侧主色指示条；`#leftmenu` 支持嵌套 ul（应用多层导航）。此前 HyperUI 采样库（components-3p.html）已删除；第三方组件若需使用由插件自行携带样式。图标库集成 remixicon 为待定项。
+
 1. **登录失败表现为 HTTP 500（更正）**：ZBP 的 `ShowError()` 抛异常渲染错误页，状态码即 500。登录密码错误时 `cmd.php?act=verify` 返回 500 + 「登录失败」错误页，master 分支同样如此——这是 ZBP 自身的错误页行为，不是服务器故障，也非本次改造引入。（2026-12-02 复核：修正此前"环境既有问题"的误判。）
 2. **浏览器缓存**：CSS 引用 `?v={blogversion}` 只在版本发布时变化，开发期热更新需手动清缓存。生产发布时随 blogversion 更新自动失效。
 3. **插件视觉交互风险（静态审计发现，未实测）**：`AdminColor`（折叠菜单样式覆写）与 `app_zblogcn_admin_css`（left-logo 注入）两个插件的自带 CSS 假设旧版几何，启用时建议人工过一遍与新框架的组合表现。

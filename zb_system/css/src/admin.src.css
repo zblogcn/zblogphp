@@ -45,12 +45,8 @@
 @source "../../login.php";
 @source "../../defend/*.php";
 
-/* HyperUI 第三方组件采样库（components-3p.html）：插件直接复制 HyperUI
-   组件片段时也能有编译好的类名。片段为静态标记，不会被任何页面加载。 */
-@source "./components-3p.html";
-
-/* UI 演示插件页（alma_adminui_demo/main.php）：该页大量引用采样库片段并做了
-   文本替换，直接把它加入扫描源，避免逐个维护 safelist。
+/* UI 演示插件页（alma_adminui_demo/main.php）：该页使用自研组件类，
+   直接加入扫描源以保证类名编译。。
    其他插件仍按文档约定使用 @source inline safelist。 */
 @source "../../../zb_users/plugin/alma_adminui_demo/main.php";
 
@@ -352,15 +348,15 @@
   }
 
   /* 左侧菜单：HyperUI side-menu「Logo, links with accordion menu and profile details」
-     light 视觉 —— aside 白色背景 + gray-100 右边框；MakeLeftMenu 输出的 li>a 结构不可改，
+     自研视觉 —— aside 白色背景 + admin-border 右边框；MakeLeftMenu 输出的 li>a 结构不可改，
      通过下方兼容桥选择器呈现 side-menu 菜单项视觉（block rounded-lg px-4 py-2 text-sm
-     font-medium，激活 bg-gray-100 text-gray-900，悬停 hover:bg-gray-100）。
+     font-medium，激活 bg-admin-primary/10 + 主色指示条，悬停 hover:bg-admin-bg）。
      桌面 lg 起常驻（sticky，顶栏之下）；移动端 off-canvas 抽屉机制
      （body[data-sidebar=open] + group 变体，见 admin-modern.js）保持不变。 */
   .left {
     @apply absolute inset-y-0 start-0 z-40 flex w-64 -translate-x-full flex-col
-           overflow-y-auto overflow-x-hidden border-e border-gray-100 bg-white
-           pt-4 pb-8 text-gray-600 transition-[transform,visibility] duration-300
+           overflow-y-auto overflow-x-hidden border-e border-admin-border bg-admin-surface
+           pt-4 pb-8 text-admin-muted transition-[transform,visibility] duration-300
            group-data-[sidebar=open]:translate-x-0
            max-lg:fixed max-lg:top-14 max-lg:invisible max-lg:group-data-[sidebar=open]:visible
            lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:shrink-0 lg:translate-x-0;
@@ -369,7 +365,7 @@
     @apply flex flex-col px-2;
   }
   .left #leftmenu li a {
-    @apply flex items-center rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900;
+    @apply flex items-center rounded-admin px-4 py-2 text-sm font-medium text-admin-muted transition-colors hover:bg-admin-bg hover:text-admin-text;
   }
   .left #leftmenu li a span {
     @apply flex min-w-0 items-center gap-2.5 truncate;
@@ -384,11 +380,13 @@
     background-position: left center;
     padding-left: 1.5rem;
   }
+  /* TailAdmin 式 active：浅主色底 + 主色文字 + 左侧主色指示条 */
   .left #leftmenu li.on a {
-    @apply bg-gray-100 text-gray-900;
+    @apply bg-admin-primary/10 font-semibold text-admin-primary;
+    box-shadow: inset 3px 0 0 var(--color-admin-primary);
   }
   .left #leftmenu li.split {
-    @apply my-2 h-0 border-t border-gray-100;
+    @apply my-2 h-0 border-t border-admin-border;
   }
   .left #leftmenu li.split hr {
     @apply hidden;
@@ -399,8 +397,12 @@
   .left #leftmenu li.sub a {
     @apply py-1.5 text-xs;
   }
+  /* 多层导航预留：应用可在 #leftmenu 下挂嵌套 ul（系统页为单层） */
+  .left #leftmenu ul ul {
+    @apply mt-1 space-y-1 pl-4;
+  }
   .left #leftmenu li.sub span.m-now {
-    @apply font-medium text-gray-900;
+    @apply font-semibold text-admin-primary;
   }
 
   /* 抽屉遮罩（移动端，HyperUI 壳的 data-sidebar-overlay 模式） */
@@ -782,4 +784,46 @@
   .bg-lightcolor { @apply bg-admin-bg; }
   .bg-highcolor { @apply bg-admin-primary/20; }
   .bg-anticolor { @apply bg-admin-danger; }
+  /* ---------- 自研组件类体系（系统页面统一使用；布局参考 TailAdmin，CSS 自实现） ---------- */
+  .card {
+    @apply rounded-admin border border-admin-border bg-admin-surface shadow-sm;
+  }
+  .card-hd {
+    @apply flex items-center justify-between gap-3 border-b border-admin-border px-5 py-3.5 font-semibold text-admin-text;
+  }
+  .card-bd {
+    @apply p-5;
+  }
+  .page-title {
+    @apply text-xl font-semibold text-admin-text;
+  }
+  .form-grid {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
+  }
+  .form-grid > .form-span-2 {
+    @apply sm:col-span-2;
+  }
+  .form-field-label {
+    @apply mb-1 block text-sm font-medium text-admin-text;
+  }  .form-field label {
+    @apply mb-1 block text-sm font-medium text-admin-text;
+  }
+  .form-field .form-tip {
+    @apply mt-1 block text-xs text-admin-muted;
+  }
+  .dropdown {
+    @apply relative inline-block;
+  }
+  .dropdown-panel {
+    @apply absolute end-0 top-full z-50 mt-2 hidden w-56 rounded-admin border border-admin-border bg-admin-surface py-1 shadow-md;
+  }
+  .dropdown.open .dropdown-panel {
+    @apply block;
+  }
+  .dropdown-item {
+    @apply block px-3 py-2 text-sm text-admin-text no-underline transition-colors hover:bg-admin-bg;
+  }
+  .dropdown-divider {
+    @apply my-1 border-t border-admin-border;
+  }
 }
