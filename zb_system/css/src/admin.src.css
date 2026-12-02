@@ -10,6 +10,7 @@
 @theme {
   --color-admin-bg: oklch(97.6% 0.006 255);        /* 页面底色 */
   --color-admin-surface: white;                     /* 卡片/内容面板 */
+  --color-admin-header: #3a6ea5;                    /* 顶部通栏经典蓝（用户指定） */
   --color-admin-sidebar: oklch(23% 0.025 262);      /* 左侧菜单深色 */
   --color-admin-sidebar-hover: oklch(30% 0.03 262);
   --color-admin-primary: oklch(55% 0.17 255);       /* 主操作色 */
@@ -43,6 +44,10 @@
 /* 边缘页面：login.php、defend/error.php 的类名也参与扫描 */
 @source "../../login.php";
 @source "../../defend/*.php";
+
+/* HyperUI 第三方组件采样库（components-3p.html）：插件直接复制 HyperUI
+   组件片段时也能有编译好的类名。片段为静态标记，不会被任何页面加载。 */
+@source "./components-3p.html";
 
 /* ============================================================
  * 兼容桥：旧类名 → 新样式
@@ -273,28 +278,26 @@
 
 /* ============================================================
  * 框架层：admin_header / admin_top / admin_left / admin_footer
+ * 壳结构：HyperUI「Top bar with sidebar」（顶部通栏 + 左侧栏 + 内容区）。
  * 语义类名保留（header/logo/user/menu/left/main/body-admin），
  * id（#topmenu #avatar #leftmenu 等）原位保留，样式全面现代化。
- * 断点约定：lg(1024px) 以上为桌面双栏，以下为移动端 + off-canvas 抽屉，
- * 与 zb_system/script/admin-modern.js 的 matchMedia 保持一致。
+ * 断点约定：lg(1024px) 以上侧栏常驻（sticky），以下为移动端 + off-canvas
+ * 抽屉，状态由 body[data-sidebar=open] 驱动，与 admin-modern.js 一致。
  * ============================================================ */
 @layer components {
   body.body-admin {
     @apply min-h-screen bg-admin-bg text-admin-text font-sans antialiased;
   }
-  body.body-admin.admin-drawer-lock {
-    @apply overflow-hidden;
-  }
-  @media (min-width: 64rem) {
-    body.body-admin.admin-drawer-lock {
-      @apply overflow-auto;
-    }
-  }
+  /* 抽屉状态挂在 body[data-sidebar=open]（admin-modern.js 维护），
+     body 同时挂 .group，供下方 group-data-[sidebar=open]:* 变体命中 */
 
-  /* 顶栏 */
+  /* 顶栏（HyperUI「Top bar with sidebar」：顶部通栏，左 logo + 右用户导航） */
   .header {
-    @apply sticky top-0 z-30 flex h-14 items-center gap-3 bg-admin-sidebar
+    @apply sticky top-0 z-50 flex h-14 items-center gap-3 bg-admin-header
            px-3 text-white shadow-sm lg:h-16 lg:px-5;
+  }
+  .header .header-start {
+    @apply flex shrink-0 items-center gap-2;
   }
   .header .logo {
     @apply flex shrink-0 items-center;
@@ -347,14 +350,20 @@
            hover:bg-white/10 hover:text-white transition-colors lg:hidden;
   }
 
-  /* 左侧菜单：桌面常驻，移动端 off-canvas 抽屉 */
-  .left {
-    @apply fixed inset-y-0 left-0 z-50 w-56 -translate-x-full overflow-y-auto overflow-x-hidden
-           bg-admin-sidebar pt-4 pb-8 text-white shadow-none
-           transition-transform duration-200 ease-out lg:translate-x-0 lg:shadow-sm;
+  /* 壳容器：顶栏之下、侧栏 + 内容区的 flex 行（HyperUI 壳的 flex 容器） */
+  .admin-shell {
+    @apply relative flex min-h-[calc(100vh-3.5rem)] lg:min-h-[calc(100vh-4rem)];
   }
-  .left.admin-drawer-open {
-    @apply translate-x-0 shadow-2xl;
+
+  /* 左侧菜单（HyperUI 壳侧栏）：桌面 lg 起常驻（sticky，顶栏之下），
+     移动端 off-canvas 抽屉，由 body[data-sidebar=open] + group 变体驱动 */
+  .left {
+    @apply absolute inset-y-0 start-0 z-40 flex w-64 -translate-x-full flex-col
+           overflow-y-auto overflow-x-hidden border-e border-black/20 bg-admin-sidebar
+           pt-4 pb-8 text-white transition-[transform,visibility] duration-300
+           group-data-[sidebar=open]:translate-x-0
+           max-lg:fixed max-lg:top-14 max-lg:invisible max-lg:group-data-[sidebar=open]:visible
+           lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:shrink-0 lg:translate-x-0;
   }
   .left #leftmenu {
     @apply flex flex-col px-2;
@@ -394,17 +403,14 @@
     @apply font-medium text-white;
   }
 
-  /* 抽屉遮罩（移动端） */
+  /* 抽屉遮罩（移动端，HyperUI 壳的 data-sidebar-overlay 模式） */
   .admin-drawer-backdrop {
-    @apply fixed inset-0 z-40 hidden bg-black/50 lg:hidden!;
-  }
-  .admin-drawer-backdrop.admin-drawer-open {
-    @apply block lg:hidden!;
+    @apply fixed inset-0 z-30 hidden bg-black/50 max-lg:group-data-[sidebar=open]:block;
   }
 
   /* 主内容区 */
   .main {
-    @apply px-3 py-4 lg:px-6 lg:py-5 lg:pl-60;
+    @apply min-w-0 flex-1 px-3 py-4 lg:px-6 lg:py-5;
   }
   .main #divMain,
   .main #divMain2 {

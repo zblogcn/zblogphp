@@ -1,14 +1,18 @@
 /**
- * Z-BlogPHP 后台框架层脚本（Tailwind 现代化改造）
+ * Z-BlogPHP 后台框架层脚本（Tailwind 现代化改造 · HyperUI app-shell 模式）
  *
- * 职责：移动端左侧菜单 off-canvas（抽屉式侧栏）。
- * 原生 JS，无任何依赖；不使用内联脚本，兼容后台 CSP。
+ * 职责：移动端（<lg）左侧菜单 off-canvas 抽屉，采用 HyperUI
+ * 「Top bar with sidebar」壳自带的 vanilla JS 模式：
+ *   - 状态写在 <body data-sidebar="open|closed">，样式由
+ *     group-data-[sidebar=open]:* 变体类响应（body 同时挂 .group）；
+ *   - 含遮罩点击关闭、Esc 关闭并归还焦点、lg 断点自动复位、开抽屉焦点管理。
+ * 原生 JS，无任何依赖；外链非内联脚本，兼容后台 CSP。
  *
  * 依赖的 DOM（见 docs/admin-modernization.md DOM 契约）：
  *   #adminSidebar         —— 左侧菜单容器（zb_system/admin/admin_left.php）
  *   #adminSidebarToggle   —— 移动端汉堡按钮（zb_system/admin/admin_top.php）
  *   #adminSidebarBackdrop —— 抽屉打开时的遮罩层（zb_system/admin/admin_left.php）
- *   #leftmenu             —— 左菜单列表（既有契约，点击导航后自动收起抽屉）
+ *   #leftmenu             —— 左菜单列表（既有契约，移动端点击导航后自动收起抽屉）
  */
 (function () {
 	'use strict';
@@ -22,66 +26,72 @@
 	}
 
 	ready(function () {
-		var sidebar = document.getElementById('adminSidebar');
-		var toggle = document.getElementById('adminSidebarToggle');
-		var backdrop = document.getElementById('adminSidebarBackdrop');
+		var sidebarToggle = document.getElementById('adminSidebarToggle');
+		var sidebarPanel = document.getElementById('adminSidebar');
+		var sidebarOverlay = document.getElementById('adminSidebarBackdrop');
 
-		if (!sidebar || !toggle) {
+		if (!sidebarToggle || !sidebarPanel) {
 			return;
 		}
 
-		var DESKTOP = '(min-width: 1024px)';
-		var mq = window.matchMedia(DESKTOP);
-		var isOpen = false;
+		function setSidebarOpen(isOpen) {
+			document.body.dataset.sidebar = isOpen ? 'open' : 'closed';
+			sidebarToggle.setAttribute('aria-expanded', String(isOpen));
+			sidebarToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
 
-		function setState(open) {
-			isOpen = open;
-			sidebar.classList.toggle('admin-drawer-open', open);
-			if (backdrop) {
-				backdrop.classList.toggle('admin-drawer-open', open);
+			if (isOpen) {
+				// 面板在过渡开始一帧后才变为可见，因此延迟两帧再移入焦点
+				requestAnimationFrame(function () {
+					requestAnimationFrame(function () {
+						var first = sidebarPanel.querySelector('a');
+						if (first) {
+							first.focus();
+						}
+					});
+				});
 			}
-			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-			// 抽屉打开时锁定背景滚动
-			document.body.classList.toggle('admin-drawer-lock', open);
 		}
 
-		toggle.addEventListener('click', function () {
-			setState(!isOpen);
+		sidebarToggle.addEventListener('click', function () {
+			setSidebarOpen(sidebarToggle.getAttribute('aria-expanded') !== 'true');
 		});
 
-		if (backdrop) {
-			backdrop.addEventListener('click', function () {
-				setState(false);
+		if (sidebarOverlay) {
+			sidebarOverlay.addEventListener('click', function () {
+				setSidebarOpen(false);
 			});
 		}
 
-		document.addEventListener('keydown', function (event) {
-			if (event.key === 'Escape' && isOpen) {
-				setState(false);
+		// 侧栏只在 lg 以下滑入，窗口变宽跨过断点时自动复位
+		var desktopQuery = globalThis.matchMedia('(min-width: 64rem)');
+		function onDesktopChange(mediaEvent) {
+			if (mediaEvent.matches) {
+				setSidebarOpen(false);
+			}
+		}
+		if (desktopQuery.addEventListener) {
+			desktopQuery.addEventListener('change', onDesktopChange);
+		} else if (desktopQuery.addListener) {
+			// 兼容旧版 Safari
+			desktopQuery.addListener(onDesktopChange);
+		}
+
+		// Esc 关闭抽屉，并把焦点归还给汉堡按钮
+		document.addEventListener('keydown', function (keyboardEvent) {
+			if (keyboardEvent.key === 'Escape' && document.body.dataset.sidebar === 'open') {
+				setSidebarOpen(false);
+				sidebarToggle.focus();
 			}
 		});
 
-		// 回到桌面宽度时清除移动端抽屉状态
-		function onMediaChange(event) {
-			if (event.matches) {
-				setState(false);
-			}
-		}
-		if (mq.addEventListener) {
-			mq.addEventListener('change', onMediaChange);
-		} else if (mq.addListener) {
-			// 兼容旧版 Safari
-			mq.addListener(onMediaChange);
-		}
-
-		// 移动端：点击左菜单导航后自动收起抽屉
-		sidebar.addEventListener('click', function (event) {
+		// Z-BlogPHP 附加行为：移动端点击左菜单导航后自动收起抽屉
+		sidebarPanel.addEventListener('click', function (event) {
 			if (typeof event.target.closest !== 'function') {
 				return;
 			}
 			var link = event.target.closest('#leftmenu a');
-			if (link && !mq.matches) {
-				setState(false);
+			if (link && !desktopQuery.matches) {
+				setSidebarOpen(false);
 			}
 		});
 	});
