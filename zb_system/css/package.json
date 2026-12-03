@@ -1,12 +1,16 @@
 {
   "name": "zblogphp-admin-css",
   "private": true,
-  "description": "Build pipeline for Z-BlogPHP admin CSS (Tailwind v4, compiled static output)",
+  "description": "Build pipeline for Z-BlogPHP admin UI (Tailwind v4 + Basecoat UI, compiled static output)",
   "scripts": {
-    "build": "tailwindcss -i ./src/admin.src.css -o ./admin-modern.css --minify",
-    "watch": "tailwindcss -i ./src/admin.src.css -o ./admin-modern.css --watch"
+    "build": "node ./scripts/vendor.js && tailwindcss -i ./src/admin.src.css -o ./admin-modern.css --minify",
+    "watch": "node ./scripts/vendor.js && tailwindcss -i ./src/admin.src.css -o ./admin-modern.css --watch",
+    "vendor": "node ./scripts/vendor.js"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.0"
+  },
+  "dependencies": {
+    "basecoat-css": "^1.3.0"
   }
 }

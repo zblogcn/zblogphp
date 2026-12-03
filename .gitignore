@@ -85,6 +85,7 @@ phpinfo.php
 /vendor1/
 /.idea/
 .php_cs.cache
+.phpunit.result.cache
 favicon.ico
 nologin.php
 test1.php
@@ -96,3 +97,4 @@ zbp*.zip
 nginx.htaccess
 .env
 .php-cs-fixer.cache
+.alma-snapshots

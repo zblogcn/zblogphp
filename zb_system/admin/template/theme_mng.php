@@ -19,10 +19,11 @@ foreach ($GLOBALS['hooks']['Filter_Plugin_Admin_ThemeMng_SubMenu'] as $fpname =>
     $fpname();
 }
 echo '</div>';
-echo '<div id="divMain2" style="min-width:550px;"><form id="frmTheme" method="post" action="../cmd.php?act=ThemeSet">';
+echo '<div id="divMain2"><form id="frmTheme" method="post" action="../cmd.php?act=ThemeSet">';
 echo '<input type="hidden" name="csrfToken" value="' . $zbp->GetCSRFToken() . '">';
 echo '<input type="hidden" name="theme" id="theme" value="" />';
 echo '<input type="hidden" name="style" id="style" value="" />';
+echo '<div class="theme-grid">';
 
 foreach ($allthemes as $theme) {
     echo "\n\n";
@@ -57,6 +58,7 @@ foreach ($allthemes as $theme) {
     echo '</div>';
 }
 
+echo '</div>'; // /.theme-grid
 echo '</form></div>';
 echo '<script>ActiveLeftMenu("aThemeMng");</script>';
 echo '<script>AddHeaderFontIcon("icon-grid-1x2-fill");</script>';

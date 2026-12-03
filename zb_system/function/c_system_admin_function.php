@@ -191,11 +191,16 @@ function ResponseAdmin_LeftMenu()
     global $zbp;
     global $leftmenus;
 
+    // 分组边界用 data-group 标注「紧随其后的这一组」的标题；第一组的标题由渲染层兜底。
+    // 另外在第一个边界前放一个空占位分隔符：AuditRecords 等历史插件用
+    // `array_unshift($m,'')` + `$m[0]=$m[1]` 把自己插到索引 1，会覆盖数字键 0 的元素，
+    // 让占位符当牺牲品，真实的「管理」边界和落位就都不受影响（与旧版行为一致）。
     $leftmenus['nav_new'] = MakeLeftMenu("ArticleEdt", $zbp->lang['msg']['new_article'], $zbp->cmdurl . "?act=ArticleEdt", "nav_new", "aArticleEdt", "", "icon-pencil-square-fill");
     $leftmenus['nav_article'] = MakeLeftMenu("ArticleMng", $zbp->lang['msg']['article_manage'], $zbp->cmdurl . "?act=ArticleMng", "nav_article", "aArticleMng", "", "icon-stickies");
     $leftmenus['nav_page'] = MakeLeftMenu("PageMng", $zbp->lang['msg']['page_manage'], $zbp->cmdurl . "?act=PageMng", "nav_page", "aPageMng", "", "icon-stickies-fill");
 
-    $leftmenus[] = "<li class='split'><hr/></li>";
+    $leftmenus[] = '<li class="split"><hr/></li>';
+    $leftmenus[] = '<li class="split" data-group="' . htmlspecialchars($zbp->lang['msg']['nav_group_manage']) . '"><hr/></li>';
 
     $leftmenus['nav_category'] = MakeLeftMenu("CategoryMng", $zbp->lang['msg']['category_manage'], $zbp->cmdurl . "?act=CategoryMng", "nav_category", "aCategoryMng", "", "icon-folder-fill");
     $leftmenus['nav_tags'] = MakeLeftMenu("TagMng", $zbp->lang['msg']['tag_manage'], $zbp->cmdurl . "?act=TagMng", "nav_tags", "aTagMng", "", "icon-tags-fill");
@@ -203,7 +208,7 @@ function ResponseAdmin_LeftMenu()
     $leftmenus['nav_upload'] = MakeLeftMenu("UploadMng", $zbp->lang['msg']['upload_manage'], $zbp->cmdurl . "?act=UploadMng", "nav_upload", "aUploadMng", "", "icon-inboxes-fill");
     $leftmenus['nav_member'] = MakeLeftMenu("MemberMng", $zbp->lang['msg']['member_manage'], $zbp->cmdurl . "?act=MemberMng", "nav_member", "aMemberMng", "", "icon-people-fill");
 
-    $leftmenus[] = "<li class='split'><hr/></li>";
+    $leftmenus[] = '<li class="split" data-group="' . htmlspecialchars($zbp->lang['msg']['nav_group_extend']) . '"><hr/></li>';
 
     $leftmenus['nav_theme'] = MakeLeftMenu("ThemeMng", $zbp->lang['msg']['theme_manage'], $zbp->cmdurl . "?act=ThemeMng", "nav_theme", "aThemeMng", "", "icon-grid-1x2-fill");
     $leftmenus['nav_module'] = MakeLeftMenu("ModuleMng", $zbp->lang['msg']['module_manage'], $zbp->cmdurl . "?act=ModuleMng", "nav_module", "aModuleMng", "", "icon-grid-3x3-gap-fill");
@@ -213,8 +218,49 @@ function ResponseAdmin_LeftMenu()
         $fpname($leftmenus);
     }
 
+    // 扁平数组 → 侧栏分组。历史分隔符 `<li class="split">` 视为分组边界，
+    // 其 data-group 作为下一组的标题；插件追加的菜单项落在最后一组，顺序与旧版一致。
+    $groups = array();
+    $current = array('label' => '', 'items' => array());
     foreach ($leftmenus as $m) {
-        echo $m;
+        if (!is_string($m) || trim($m) === '') {
+            continue;
+        }
+        if (strpos($m, 'class="split"') !== false || strpos($m, "class='split'") !== false) {
+            if (!empty($current['items'])) {
+                $groups[] = $current;
+            }
+            $label = '';
+            if (preg_match('/data-group="([^"]*)"/', $m, $matched)) {
+                $label = $matched[1];
+            }
+            $current = array('label' => $label, 'items' => array());
+            continue;
+        }
+        $current['items'][] = $m;
+    }
+    if (!empty($current['items'])) {
+        $groups[] = $current;
+    }
+
+    $groupIndex = 0;
+    foreach ($groups as $group) {
+        $groupIndex++;
+        $label = $group['label'];
+        if ($label === '' && $groupIndex === 1) {
+            // 第一组没有前置分隔符，用「内容」作为默认标题
+            $label = htmlspecialchars($zbp->lang['msg']['nav_group_content']);
+        }
+        $labelId = 'leftmenu-group-' . $groupIndex;
+        if ($label !== '') {
+            echo '<div role="group" aria-labelledby="' . $labelId . '"><h3 id="' . $labelId . '">' . $label . '</h3><ul>';
+        } else {
+            echo '<div role="group"><ul>';
+        }
+        foreach ($group['items'] as $item) {
+            echo $item;
+        }
+        echo '</ul></div>';
     }
 }
 

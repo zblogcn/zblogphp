@@ -1,31 +1,111 @@
 /*
- * Z-BlogPHP 后台样式源文件（Tailwind v4, CSS-first 配置）
+ * Z-BlogPHP 后台样式源文件（Tailwind v4 + Basecoat UI，CSS-first 配置）
+ *
  * 编译：cd zb_system/css && npm run build → ../admin-modern.css
  * 静态分发产物 admin-modern.css 直接入库，运行时无 Node 依赖。
+ *
+ * 设计基线：https://basecoatui.com/（shadcn/ui 的纯 CSS + vanilla JS 实现）
+ *   - 基础 token / 组件结构 / 视觉风格全部来自 basecoat（nova 风格包）
+ *   - 本文件只做三件事：品牌化 token、应用外壳（顶部导航 + 侧栏 + 抽屉 + 主区域）、
+ *     以及把历史类名桥接到 basecoat 的设计语言上。
+ *
+ * 第三方开发者可直接使用 basecoat 组件类（全部静态产出，无需改构建）：
+ *   .btn[data-variant=primary|secondary|outline|ghost|link|destructive][data-size=sm|lg|icon]
+ *   .card > header/section/footer   .input   .textarea   .field   .label
+ *   .table/.table-container   .badge[data-variant=...]   .alert   .avatar
+ *   .breadcrumb   .tabs   .dropdown-menu   .sidebar   .empty   .item   .kbd   .progress
+ * 组件交互（下拉/抽屉/标签页/Toast）见 zb_system/script/basecoat/*.js。
  */
 
-@import "tailwindcss";
+@import 'tailwindcss';
+@import 'basecoat-css/nova';
 
-/* ---------- 设计 token ---------- */
-@theme {
-  --color-admin-bg: oklch(97.6% 0.006 255);        /* 页面底色 */
-  --color-admin-surface: white;                     /* 卡片/内容面板 */
-  --color-admin-header: #3a6ea5;                    /* 顶部通栏经典蓝（用户指定） */
-  --color-admin-sidebar: oklch(23% 0.025 262);      /* 左侧菜单深色 */
-  --color-admin-sidebar-hover: oklch(30% 0.03 262);
-  --color-admin-primary: oklch(55% 0.17 255);       /* 主操作色 */
-  --color-admin-accent: oklch(70% 0.15 165);
-  --color-admin-text: oklch(24% 0.015 260);
-  --color-admin-muted: oklch(55% 0.02 260);
-  --color-admin-border: oklch(91% 0.008 260);
-  --color-admin-danger: oklch(58% 0.21 27);
+/* ---------- 品牌化：覆盖 basecoat 的设计 token ---------- */
+:root {
+    --radius: 0.625rem;
 
-  --font-sans: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    /* 主色：Z-Blog 经典蓝的现代化版本 */
+    --primary: oklch(0.52 0.13 252);
+    --primary-foreground: oklch(0.99 0 0);
+    --ring: oklch(0.52 0.13 252 / 0.45);
 
-  --radius-admin: 0.5rem;
+    --background: oklch(0.995 0 0);
+    --foreground: oklch(0.19 0.012 260);
+    --card: oklch(1 0 0);
+    --card-foreground: var(--foreground);
+    --popover: oklch(1 0 0);
+    --popover-foreground: var(--foreground);
+    --secondary: oklch(0.965 0.004 260);
+    --secondary-foreground: oklch(0.28 0.012 260);
+    --muted: oklch(0.968 0.004 260);
+    --muted-foreground: oklch(0.53 0.012 260);
+    --accent: oklch(0.955 0.012 252);
+    --accent-foreground: oklch(0.36 0.09 252);
+    --border: oklch(0.916 0.005 260);
+    --input: oklch(0.916 0.005 260);
+    --destructive: oklch(0.58 0.2 27);
 
-  /* 暗色模式：CSS 变量层，html.dark 时切换 */
-  --admin-transition: 0.2s ease;
+    --sidebar: oklch(0.994 0.002 260);
+    --sidebar-foreground: oklch(0.32 0.012 260);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: oklch(0.99 0 0);
+    --sidebar-accent: oklch(0.955 0.014 252);
+    --sidebar-accent-foreground: oklch(0.36 0.1 252);
+    --sidebar-border: oklch(0.916 0.005 260);
+    --sidebar-ring: oklch(0.52 0.13 252 / 0.4);
+    --sidebar-width: 15rem;
+}
+
+.dark {
+    --primary: oklch(0.66 0.13 252);
+    --primary-foreground: oklch(0.16 0.01 260);
+    --ring: oklch(0.66 0.13 252 / 0.45);
+
+    --background: oklch(0.185 0.006 260);
+    --foreground: oklch(0.95 0.004 260);
+    --card: oklch(0.225 0.007 260);
+    --card-foreground: var(--foreground);
+    --popover: oklch(0.245 0.007 260);
+    --popover-foreground: var(--foreground);
+    --secondary: oklch(0.28 0.008 260);
+    --secondary-foreground: oklch(0.95 0.004 260);
+    --muted: oklch(0.27 0.008 260);
+    --muted-foreground: oklch(0.72 0.008 260);
+    --accent: oklch(0.3 0.02 252);
+    --accent-foreground: oklch(0.93 0.02 252);
+    --border: oklch(1 0 0 / 12%);
+    --input: oklch(1 0 0 / 16%);
+    --destructive: oklch(0.68 0.19 22);
+
+    --sidebar: oklch(0.21 0.007 260);
+    --sidebar-foreground: oklch(0.88 0.006 260);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: oklch(0.16 0.01 260);
+    --sidebar-accent: oklch(0.29 0.02 252);
+    --sidebar-accent-foreground: oklch(0.93 0.02 252);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.66 0.13 252 / 0.4);
+}
+
+/* ---------- 历史 token 别名：指向 basecoat 语义色（自动跟随暗色） ---------- */
+@theme inline {
+    --color-admin-bg: var(--muted);
+    --color-admin-surface: var(--card);
+    --color-admin-header: var(--primary);
+    --color-admin-sidebar: var(--sidebar);
+    --color-admin-sidebar-hover: var(--sidebar-accent);
+    --color-admin-primary: var(--primary);
+    --color-admin-primary-foreground: var(--primary-foreground);
+    --color-admin-accent: oklch(0.63 0.14 160);
+    --color-admin-text: var(--foreground);
+    --color-admin-muted: var(--muted-foreground);
+    --color-admin-border: var(--border);
+    --color-admin-danger: var(--destructive);
+
+    --radius-admin: var(--radius);
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 /* ---------- Tailwind 内容源 ---------- */
@@ -34,796 +114,1184 @@
 @source "../../script/*.php";
 @source "../../login.php";
 @source "../../defend/*.php";
+/* UI 演示插件页（adminui_demo/main.php）：直接引用本仓组件做示例 */
+@source "../../../zb_users/plugin/adminui_demo/main.php";
 
-/* 插件后台页 safelist：zb_users/plugin/ 下的 PHP 不在扫描范围，
-   插件开发文档（docs/admin-ui-development-guide.md）引用的工具类必须在此强制生成 */
-@source inline("{mb-2,mb-3,mb-4,mt-2,mt-4,p-3,p-4,px-3,px-4,py-2,py-3,gap-2,gap-3,gap-4,grid,grid-cols-1,sm:grid-cols-2,lg:grid-cols-3,xl:grid-cols-4,rounded-admin,rounded-full,border,w-full,hidden,inline-flex,flex,flex-wrap,items-center,justify-center,font-medium,font-semibold,text-xs,text-sm,text-base,text-lg}");
-@source inline("{text-admin-danger,text-admin-muted,text-admin-accent,text-admin-primary,text-admin-text,bg-admin-bg,bg-admin-surface,bg-admin-primary,bg-admin-accent,bg-admin-danger,border-admin-border}");
-@source inline("{hover:}{bg-admin-bg,bg-admin-bg/40,text-admin-primary,bg-admin-primary/90,bg-admin-danger/90,border-admin-muted/40}");
-
-/* 边缘页面：login.php、defend/error.php 的类名也参与扫描 */
-@source "../../login.php";
-@source "../../defend/*.php";
-
-/* UI 演示插件页（alma_adminui_demo/main.php）：该页使用自研组件类，
-   直接加入扫描源以保证类名编译。。
-   其他插件仍按文档约定使用 @source inline safelist。 */
-@source "../../../zb_users/plugin/alma_adminui_demo/main.php";
+/* 插件后台页 safelist：第三方 PHP 不在扫描范围。
+   注意——basecoat 的组件类（.btn/.card/.input/.table/.badge/.alert/.field…）
+   是静态产出的，插件可直接使用，无需在此登记；这里只补少量常用工具类。 */
+@source inline("{mb-2,mb-3,mb-4,mt-2,mt-4,p-3,p-4,px-3,px-4,py-2,py-3,gap-2,gap-3,gap-4,grid,grid-cols-1,sm:grid-cols-2,lg:grid-cols-3,xl:grid-cols-4,rounded-lg,rounded-full,border,w-full,hidden,inline-flex,flex,flex-wrap,items-center,justify-center,font-medium,font-semibold,text-xs,text-sm,text-base,text-lg}");
+@source inline("{text-muted-foreground,text-primary,text-destructive,text-foreground,bg-card,bg-muted,bg-primary,bg-destructive,border-border}");
 
 /* ============================================================
- * 兼容桥：旧类名 → 新样式
- * 插件输出的 HTML 使用历史类名，全部在此重定义。
- * 契约清单见 docs/admin-modernization.md，类名不可删除。
+ * 应用外壳：顶部导航 + 侧栏导航 + 侧栏抽屉 + 主区域
+ *
+ * 侧栏使用 basecoat .sidebar 组件（行为由 script/basecoat/sidebar.js 驱动）：
+ *   - >=768px 常驻，主列自动获得 --sidebar-width 的左外边距
+ *   - <768px  收起为 off-canvas 抽屉，aria-hidden=false 时整块 aside 充当遮罩
+ * DOM 契约（docs/admin-modernization.md）全部保留：
+ *   #adminSidebar #leftmenu #topmenu #avatar #divMain #divMain2
+ *   body.body-admin .header .left .main .divHeader .SubMenu
  * ============================================================ */
 @layer components {
-  /* 页面框架 */
-  /* AddHeaderIcon/AddHeaderFontIcon 会以 inline 背景图挂到 .divHeader 上（旧契约），
-     必须限定 no-repeat + 左侧图标槽位，否则 logo 横向平铺整行 */
-  .divHeader {
-    @apply px-6 pt-6 pb-2 text-lg font-semibold text-admin-text;
-    background-repeat: no-repeat;
-    background-position: 0.75rem center;
-    background-size: 1.4em;
-    padding-left: 2.6rem;
-  }
-  .divHeader2 {
-    @apply px-6 pb-3 text-base font-medium text-admin-muted;
-    background-repeat: no-repeat;
-    background-position: 0.75rem center;
-    background-size: 1.4em;
-    padding-left: 2.6rem;
-  }
-  /* SubMenu 与旧版一致默认隐藏，由 c_admin_js_add.php 在有子项时 .show() 展开
-     （jQuery show() 会写入内联 display:block，因此子项按行内布局兼容设计） */
-  .SubMenu {
-    @apply hidden px-6 py-2 text-sm leading-6;
-  }
-  .SubMenu span.m-left {
-    @apply inline-flex items-center gap-1.5 rounded-admin px-3 py-1.5 text-admin-muted hover:bg-admin-bg hover:text-admin-text transition-colors cursor-pointer;
-  }
-  .SubMenu span.m-right {
-    @apply inline-flex items-center gap-1.5 rounded-admin px-3 py-1.5 text-admin-muted hover:bg-admin-bg hover:text-admin-text transition-colors cursor-pointer ml-auto;
-  }
-  .SubMenu span.m-now {
-    @apply bg-admin-primary text-white hover:bg-admin-primary hover:text-white;
-  }
+    body.body-admin {
+        @apply min-h-svh bg-muted/40 font-sans text-foreground antialiased;
+    }
 
-  /* 表格 */
-  .tableFull {
-    @apply w-full border-collapse text-sm;
-  }
-  .tableBorder {
-    @apply w-full border-collapse text-sm bg-admin-surface rounded-admin overflow-hidden shadow-sm;
-  }
-  .tableBorder td,
-  .tableBorder th {
-    @apply border-b border-admin-border px-3 py-2.5 text-left align-middle;
-  }
-  .tableBorder-thcenter th {
-    @apply text-center;
-  }
-  .table_striped tbody tr:nth-child(even) {
-    @apply bg-admin-bg/60;
-  }
-  .table_hover tbody tr:hover {
-    @apply bg-admin-bg transition-colors;
-  }
-  .td5   { @apply w-[5%]; }
-  .td10  { @apply w-[10%]; }
-  .td15  { @apply w-[15%]; }
-  .td20  { @apply w-[20%]; }
-  .td25  { @apply w-[25%]; }
-  .tdCenter { @apply text-center; }
+    /* 侧栏在外壳里的定位：basecoat 的 nav 为 fixed inset-y-0，抽屉行为保持不变；
+     .admin-main 是 .sidebar 的相邻兄弟，basecoat 会自动补 --sidebar-width 左边距 */
+    .admin-app {
+        @apply min-h-svh;
+    }
+    .admin-main {
+        @apply flex min-h-svh min-w-0 flex-col;
+    }
 
-  /* 表单 */
-  .editmod {
-    @apply mb-4;
-  }
-  .editmod2 {
-    @apply mb-4;
-  }
-  /* editmod3 仅用于编辑页标签/文本域成对容器，间距由配对外层 editmod 控制（旧版 margin:0） */
-  .editmod3 {
-    @apply text-sm;
-  }
-  .editinputname {
-    @apply block mb-1 text-sm font-medium text-admin-text;
-  }
-  /* 旧版字段标题（category/tag/module/member_edit 的 span.title，契约保留） */
-  .title {
-    @apply font-medium text-admin-text;
-  }
-  .edit {
-    @apply w-full rounded-admin border border-admin-border bg-admin-surface px-3 py-2 text-sm text-admin-text
-           focus:border-admin-primary focus:outline-none focus:ring-2 focus:ring-admin-primary/20 transition-colors;
-  }
-  .editmod input[type="text"], .editmod input[type="password"], .editmod input[type="email"],
-  .editmod input[type="number"], .editmod select, .editmod textarea,
-  .editmod2 input[type="text"], .editmod2 textarea, .editmod2 select {
-    @apply w-full rounded-admin border border-admin-border bg-admin-surface px-3 py-2 text-sm text-admin-text
-           focus:border-admin-primary focus:outline-none focus:ring-2 focus:ring-admin-primary/20 transition-colors;
-  }
-  .button {
-    @apply inline-flex items-center gap-1.5 rounded-admin border border-admin-border bg-admin-surface px-4 py-2
-           text-sm font-medium text-admin-text hover:bg-admin-bg hover:border-admin-muted/40
-           focus:outline-none focus:ring-2 focus:ring-admin-primary/20 transition-colors cursor-pointer;
-  }
-  .btn-icon {
-    @apply inline-flex h-7 w-7 items-center justify-center rounded-admin text-admin-muted hover:bg-admin-bg hover:text-admin-primary transition-colors;
-  }
+    /* ---------- 侧栏品牌区 ---------- */
+    /* basecoat 的 `.sidebar > nav > header/footer` 是 flex-col，这里显式改回横排 */
+    .sidebar-brand {
+        @apply flex! flex-row! h-14 shrink-0 items-center gap-2.5 border-b border-sidebar-border px-3;
+    }
+    .sidebar-brand .logo {
+        @apply flex min-w-0 flex-1 items-center;
+    }
+    .sidebar-brand .logo img {
+        width: 7.5rem;
+        height: 2rem;
+        background: url('../image/admin/logo.svg') left center no-repeat;
+        background-size: contain;
+    }
+    .dark .sidebar-brand .logo img {
+        background-image: url('../image/admin/logo_white.svg');
+    }
 
-  /* 分页 */
-  .pagebar {
-    @apply flex items-center justify-center gap-1.5 px-6 py-4 text-sm;
-  }
-  .pagebar a, .pagebar span {
-    @apply inline-flex min-w-8 justify-center rounded-admin px-2.5 py-1.5 text-admin-muted hover:bg-admin-bg hover:text-admin-text transition-colors;
-  }
-  .now-page {
-    @apply bg-admin-primary text-white hover:bg-admin-primary hover:text-white;
-  }
+    /* ---------- 侧栏导航 ---------- */
+    .app-nav {
+        @apply flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden px-2 py-3;
+    }
+    #leftmenu {
+        @apply flex flex-col gap-4;
+    }
+    #leftmenu > [role='group'] {
+        @apply flex flex-col gap-1;
+    }
+    #leftmenu > [role='group'] > h3 {
+        @apply px-2 pb-1 text-[0.7rem] font-semibold tracking-wider text-muted-foreground/80 uppercase;
+    }
+    #leftmenu ul {
+        @apply flex flex-col gap-0.5;
+    }
+    #leftmenu li > a {
+        @apply flex h-8 w-full items-center gap-2 overflow-hidden rounded-md px-2 text-sm
+           text-sidebar-foreground transition-colors
+           hover:bg-sidebar-accent hover:text-sidebar-accent-foreground;
+    }
+    #leftmenu li > a > span {
+        @apply flex min-w-0 items-center gap-2 truncate;
+    }
+    #leftmenu li > a > span > i {
+        @apply w-4 shrink-0 text-center text-[1rem] leading-none opacity-80;
+    }
+    /* 插件可传图片 URL，输出 span.bgicon（契约保留） */
+    #leftmenu li > a > span.bgicon {
+        @apply pl-5;
+        background-repeat: no-repeat;
+        background-size: 1rem;
+        background-position: left center;
+    }
+    /* 选中态：浅主色底 + 主色文字 + 左侧指示条（ActiveLeftMenu 写入 li.on） */
+    #leftmenu li.on > a {
+        @apply bg-sidebar-accent font-medium text-sidebar-accent-foreground;
+        box-shadow: inset 2px 0 0 var(--sidebar-primary);
+    }
+    #leftmenu li.split {
+        @apply hidden;
+    }
+    #leftmenu li.sub > a {
+        @apply h-7 pl-7 text-xs;
+    }
 
-  /* 提示 */
-  .note {
-    @apply rounded-admin border border-admin-border bg-admin-bg px-3 py-2 text-sm text-admin-muted;
-  }
-  .cmt-note {
-    @apply text-admin-muted text-xs;
-  }
-  .star {
-    @apply text-admin-danger;
-  }
+    /* 侧栏底部用户区 */
+    .sidebar-foot {
+        @apply flex! flex-row! shrink-0 items-center gap-2 border-t border-sidebar-border p-2;
+    }
+    .sidebar-foot .avatar {
+        @apply size-8 border border-border;
+    }
+    .sidebar-foot .name {
+        @apply truncate text-xs font-medium;
+    }
+    .sidebar-foot .role {
+        @apply truncate text-[0.7rem] text-muted-foreground;
+    }
 
-  /* 选项卡（c_admin_js_add.php 依赖 tab-content / default-tab 行为） */
-  .content-box { @apply rounded-admin bg-admin-surface shadow-sm; }
-  .content-box-header { @apply border-b border-admin-border; }
-  .content-box-tabs { @apply flex gap-1 border-b border-admin-border px-3 pt-2; }
-  .content-box-tabs a { @apply rounded-t-admin px-3.5 py-2 text-sm text-admin-muted hover:text-admin-text transition-colors; }
-  .content-box-tabs a.default-tab, .content-box-tabs a.current { @apply bg-admin-surface text-admin-text font-medium border border-b-0 border-admin-border -mb-px; }
-  .content-box-content { @apply p-4; }
-  .tab-content { @apply p-0; }
+    /* ---------- 顶栏 ---------- */
+    .header {
+        @apply sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-border
+           bg-background/85 px-3 backdrop-blur-md lg:px-6;
+    }
+    .admin-sidebar-toggle {
+        @apply inline-flex size-8 shrink-0 items-center justify-center rounded-md text-base
+           text-muted-foreground transition-colors hover:bg-muted hover:text-foreground
+           md:hidden;
+    }
+    .header .crumb {
+        @apply hidden min-w-0 items-center gap-1.5 text-sm sm:flex;
+    }
+    .header .crumb .sep {
+        @apply text-muted-foreground/50;
+    }
+    .header .crumb .current {
+        @apply truncate font-medium text-foreground;
+    }
+    .header .menu {
+        @apply ml-auto flex min-w-0 shrink items-center gap-1 overflow-x-auto;
+    }
+    .header .menu #topmenu {
+        @apply flex items-center gap-1;
+    }
+    .header .menu #topmenu li a {
+        @apply inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-sm
+           text-muted-foreground transition-colors hover:bg-muted hover:text-foreground;
+    }
+    .header .menu #topmenu li.on a {
+        @apply bg-muted font-medium text-foreground;
+    }
+    .header .menu #topmenu li i {
+        @apply text-[1rem];
+    }
+    .header .menu #topmenu li a > span {
+        @apply hidden lg:inline;
+    }
+    .header .user {
+        @apply ml-1 flex shrink-0 items-center;
+    }
+    .header .user .username {
+        @apply ml-1 hidden text-xs text-muted-foreground xl:block;
+    }
 
-  /* 插件管理：.plugin-list 是插件表格（tableFull 系）上的类，不是网格容器，勿设 display:grid */
-  .plugin-list i.icon-power { font-weight: bold; color: var(--color-admin-accent); }
-  .plugin-list i.icon-power.off { color: var(--color-admin-muted); }
-  .plugin-list i.icon-power.off:hover { color: var(--color-admin-danger); }
-  .plugin-on { @apply text-admin-accent; }
-  .plugin-note { @apply text-xs text-admin-muted cursor-pointer; }
-  .btn-enable { @apply text-admin-accent; }
-  .btn-disable { @apply text-admin-danger; }
-  /* 插件配置入口图标（plugin_mng.php，与 .btn-icon 组合输出） */
-  .btn-manage { @apply text-admin-muted hover:text-admin-primary transition-colors; }
+    /* ---------- 主区域 ---------- */
+    .main {
+        @apply min-w-0 flex-1 px-3 py-4 md:px-5 lg:px-8 lg:py-6;
+    }
+    #divMain {
+        @apply flex min-w-0 flex-col gap-4;
+    }
+    /* 内容区保持块级流式布局：模块管理的拖拽侧栏依赖 float 几何，
+     用 flex/grid 会让 .widget-left / .siderbar-list 叠行。 */
+    #divMain2 {
+        @apply min-w-0;
+        display: flow-root;
+    }
+    #divMain2 > * + * {
+        @apply mt-4;
+    }
+    /* 纵向 flex 容器里的卡片是 flex item，min-width:auto 会被宽表格撑破，显式清零 */
+    #divMain > *,
+    #divMain2 > *,
+    .card {
+        @apply min-w-0;
+    }
 
-  /* 主题管理 */
-  .theme { @apply rounded-admin border border-admin-border bg-admin-surface overflow-hidden shadow-sm; width: 230px; height: auto; }
-  .theme-name { @apply px-3 pt-3 font-medium text-admin-text; }
-  .theme-author { @apply px-3 pb-2 text-xs text-admin-muted; }
-  /* theme_mng.php 按 IsUsed 输出 theme-now / theme-other 两种状态卡 */
-  .theme-now {
-    @apply float-left border-admin-primary bg-admin-primary/5 ring-1 ring-admin-primary/30;
-    padding: .6em 1em; margin: 0 1em 1em 0;
-  }
-  .theme-other {
-    @apply float-left bg-admin-surface transition-shadow hover:border-admin-muted/60 hover:shadow-md;
-    padding: .6em 1em; margin: 0 1em 1em 0;
-  }
-  /* 浮动小卡包含：防止溢出 divMain2 */
-  body.admin-ThemeMng #divMain2 { display: flow-root; }
-  .theme-other a { @apply cursor-pointer; }
-  .theme-other .theme-name img { @apply opacity-50; }
-  /* 截图框：legacy 几何（原 admin2.css div.theme-img），padding-bottom 撑起固定高度承载外链截图 */
-  .theme-img { @apply overflow-hidden; }
-  .theme-img span {
-    @apply relative block w-full text-center overflow-hidden border border-admin-border;
-    height: 0;
-    padding-bottom: 150px;
-  }
-  .theme-img span img { @apply absolute top-0 left-0 w-full min-h-full; }
-  /* 风格下拉 + 启用按钮一行排布（select.edit 默认 w-full，此处行内重置） */
-  .theme-style { @apply flex items-center gap-2 px-3 py-3; }
-  .theme-style .edit { @apply w-auto min-w-0 flex-1; }
-  .theme-style .theme-activate { @apply shrink-0; }
+    /* 页头：divHeader / divHeader2 */
+    .divHeader {
+        @apply flex items-center gap-2.5 text-xl leading-tight font-semibold tracking-tight text-foreground;
+    }
+    .divHeader > i {
+        @apply text-2xl text-primary;
+    }
+    .divHeader2 {
+        @apply flex items-center gap-2 text-base font-medium text-muted-foreground;
+    }
+    .divHeader2 > i {
+        @apply text-xl text-primary;
+    }
+    /* 插件用 AddHeaderIcon 时以背景图挂图标（旧契约），需要左侧图标槽位 */
+    .divHeader:not(:has(> i)),
+    .divHeader2:not(:has(> i)) {
+        padding-left: 2.4rem;
+        background-repeat: no-repeat;
+        background-position: left center;
+        background-size: 1.6rem;
+    }
+    .divHeader > span,
+    .divHeader2 > span {
+        @apply min-w-0 truncate;
+    }
 
-  /* 模块管理：float 双栏几何（原 admin2.css 几何平移，负外边距实现左宽右窄）。
-     .widget-list 是 jQuery UI draggable/sortable/droppable 的宿主（module_mng.php），
-     必须保持 float 布局语义，勿改回 grid/flex，否则破坏拖拽占位计算。 */
-  .widget-left {
-    float: left;
-    clear: left;
-    width: 100%;
-    margin-right: -290px;
-    overflow: hidden;
-  }
-  .widget-list {
-    @apply rounded-admin border border-admin-border bg-admin-surface;
-    min-width: 270px;
-    margin-right: 290px;
-    padding: 0.75rem 0.75rem 1.25rem;
-  }
-  .widget-list-header { @apply clear-both mb-1.5 rounded-admin bg-admin-bg px-3 py-2 text-center text-sm font-bold text-admin-text; }
-  .widget-list-note { @apply py-1 text-center text-xs text-admin-muted; }
-
-  /* 可拖拽模块卡片（CreateModuleDiv 输出，固定宽度 float 排布） */
-  .widget { @apply relative float-left rounded-admin border border-admin-border bg-admin-surface shadow-sm; width: 15.75rem; margin: 0.25rem; }
-  .widget-title { @apply px-3 py-2 text-sm font-medium text-admin-text cursor-move; }
-  .widget-title span { @apply inline-block; }
-  .widget-title i { @apply mx-1.5 text-admin-primary; }
-  .widget-title a:hover i { @apply text-admin-danger; }
-  .widget-action { @apply float-right; }
-
-  /* 侧栏拖放区：siderbar-list 浮右 290px，与 .widget-left 的负外边距对应 */
-  .siderbar-list { float: right; width: 290px; }
-  .siderbar-drop { @apply float-right rounded-t-admin border-2 border-admin-border bg-admin-surface; margin: 0 5px 10px 15px; }
-  .siderbar-header { @apply clear-both cursor-pointer rounded-t-admin bg-admin-bg px-2 py-1.5 text-center text-sm font-bold text-admin-text; }
-  .siderbar-header:hover { @apply text-admin-text bg-admin-primary/20; }
-  .siderbar-header .ui-icon { @apply float-right; }
-  /* 排序列表：sortable 容器，模块卡叠在占位文字之上 */
-  .siderbar-sort-list { @apply float-right relative z-0; width: 262px; min-height: 30px; }
-  .siderbar-sort-list .widget { @apply relative z-[2]; }
-  .siderbar-note { @apply absolute top-0 left-0 z-[1] mt-[3px] w-[252px] bg-admin-surface text-center text-sm font-bold text-admin-muted; }
-  /* 保存中的 loading 小图：默认隐藏，JS 保存排序时 jQuery .show()/.hide() 控制 */
-  .siderbar-list .roll { @apply hidden; }
-
-  /* 通用 */
-  .clear { @apply clear-both; }
-  .off-hide { @apply hidden; }
-  .search { @apply rounded-admin border border-admin-border px-3 py-2 text-sm focus:border-admin-primary focus:outline-none focus:ring-2 focus:ring-admin-primary/20; }
-  .js-tip { @apply text-xs text-admin-muted; }
-
-  /* 排序按钮可见性（MakeOrderButton 输出，管理列表脚本 mouseenter/mouseleave 切换） */
-  .element-visibility-visible { @apply visible; }
-  .element-visibility-hidden { @apply invisible; }
-  .element-visibility-visible-always { @apply visible; }
-  .element-visibility-hidden-always { @apply invisible; }
+    /* 页级操作条：SubMenu（MakeSubMenu 输出 span.m-left / span.m-right） */
+    .SubMenu {
+        @apply -mt-1 flex flex-wrap items-center gap-1.5;
+    }
+    .SubMenu:not(:has(a)) {
+        display: none;
+    }
+    .SubMenu span.m-left,
+    .SubMenu span.m-right {
+        @apply inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-sm
+           text-muted-foreground transition-colors
+           hover:bg-muted hover:text-foreground cursor-pointer;
+    }
+    .SubMenu span.m-now {
+        @apply bg-accent font-medium text-accent-foreground;
+    }
+    .SubMenu span.m-right {
+        @apply ml-auto;
+    }
 }
 
 /* ============================================================
- * 框架层：admin_header / admin_top / admin_left / admin_footer
- * 壳结构：HyperUI「Top bar with sidebar」（顶部通栏 + 左侧栏 + 内容区）。
- * 语义类名保留（header/logo/user/menu/left/main/body-admin），
- * id（#topmenu #avatar #leftmenu 等）原位保留，样式全面现代化。
- * 断点约定：lg(1024px) 以上侧栏常驻（sticky），以下为移动端 + off-canvas
- * 抽屉，状态由 body[data-sidebar=open] 驱动，与 admin-modern.js 一致。
+ * 兼容桥：历史类名 → basecoat 设计语言
+ * 插件输出的 HTML 使用这些历史类名，全部在此重定义，类名不可删除。
+ * 契约清单见 docs/admin-modernization.md。
  * ============================================================ */
 @layer components {
-  body.body-admin {
-    @apply min-h-screen bg-admin-bg text-admin-text font-sans antialiased;
-  }
-  /* 抽屉状态挂在 body[data-sidebar=open]（admin-modern.js 维护），
-     body 同时挂 .group，供下方 group-data-[sidebar=open]:* 变体命中 */
+    /* ---------- 卡片（自研 .card 系列，同时兼容 basecoat 的 header/section/footer） ---------- */
+    .card {
+        @apply flex flex-col overflow-hidden rounded-xl border border-border bg-card text-sm text-card-foreground shadow-xs;
+    }
+    .card > header {
+        @apply flex flex-col gap-1 border-b border-border/70 px-5 py-4;
+    }
+    .card > header > :is(h2, h3, h4, [data-title]) {
+        @apply text-base leading-snug font-semibold;
+    }
+    .card > header > :is(p, [data-description]) {
+        @apply text-xs text-muted-foreground;
+    }
+    .card > section {
+        @apply px-5 py-4;
+    }
+    .card > footer {
+        @apply border-t border-border/70 bg-muted/40 px-5 py-3;
+    }
+    .card-hd {
+        @apply flex flex-wrap items-center justify-between gap-3 border-b border-border/70 px-5 py-4;
+    }
+    .card-hd > :is(h2, h3) {
+        @apply text-base font-semibold;
+    }
+    .card-bd {
+        @apply px-5 py-4;
+    }
+    .card-bd:last-child {
+        @apply pb-5;
+    }
 
-  /* 顶栏（HyperUI「Top bar with sidebar」：顶部通栏，左 logo + 右用户导航） */
-  .header {
-    @apply sticky top-0 z-50 flex h-14 items-center gap-3 bg-admin-header
-           px-3 text-white shadow-sm lg:h-16 lg:px-5;
+    /* ---------- 表格 ---------- */
+    .table-scroll-x {
+        @apply w-full overflow-x-auto rounded-xl border border-border bg-card shadow-xs;
+    }
+    .table-scroll-x > table {
+        @apply border-0;
+    }
+    .tableFull {
+        @apply w-full border-collapse text-sm;
+    }
+    .tableBorder {
+        @apply w-full border-collapse text-sm;
+    }
+    .tableBorder tr {
+        @apply border-b border-border/70 transition-colors last:border-0;
+    }
+    .tableBorder td,
+    .tableBorder th {
+        @apply px-3 py-2.5 text-left align-middle;
+    }
+    .tableBorder th {
+        @apply bg-muted/50 text-xs font-medium tracking-wide whitespace-nowrap text-muted-foreground;
+    }
+    .tableBorder tr:first-child > th {
+        @apply py-3;
+    }
+    .tableBorder-thcenter th {
+        @apply text-center;
+    }
+    .table_striped tbody tr:nth-child(even) > td,
+    .table_striped tr:nth-child(even) > td {
+        @apply bg-muted/25;
+    }
+    .table_hover tbody tr:hover > td,
+    .table_hover tr:hover > td {
+        @apply bg-muted/50;
+    }
+    .td5 {
+        @apply w-[5%];
+    }
+    .td10 {
+        @apply w-[10%];
+    }
+    .td15 {
+        @apply w-[15%];
+    }
+    .td20 {
+        @apply w-[20%];
+    }
+    .td25 {
+        @apply w-[25%];
+    }
+    .td30 {
+        @apply w-[30%];
+    }
+    .td35 {
+        @apply w-[35%];
+    }
+    .tdCenter {
+        @apply text-center;
+    }
+    /* 仪表盘的「首行 th 即卡片头」：去掉表头底色，按卡片头排版（tbody 结构不被改动） */
+    #tbStatistic > tr:first-child > th,
+    #tbUpdateInfo > tr:first-child > th,
+    #thankslist > thead > tr > th {
+        @apply border-b border-border/70 bg-transparent px-5 py-3.5 text-sm font-semibold text-foreground;
+    }
+    .noteinfo {
+        @apply text-xs font-normal text-muted-foreground italic;
+    }
+
+    /* ---------- 表单 ---------- */
+    .editmod {
+        @apply mb-4;
+    }
+    .editmod2 {
+        @apply mb-4;
+    }
+    .editmod3 {
+        @apply text-sm;
+    }
+    .editinputname {
+        @apply mb-1 block text-sm font-medium text-foreground;
+    }
+    .title {
+        @apply font-medium text-foreground;
+    }
+    .edit {
+        @apply h-9 w-full min-w-0 rounded-lg border border-input bg-transparent px-3 text-sm
+           text-foreground transition-colors outline-none
+           placeholder:text-muted-foreground
+           focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30
+           disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    textarea.edit {
+        @apply h-auto min-h-20 py-2;
+    }
+    select.edit {
+        @apply cursor-pointer pr-8;
+    }
+    .editmod input[type='text'],
+    .editmod input[type='password'],
+    .editmod input[type='email'],
+    .editmod input[type='number'],
+    .editmod input[type='url'],
+    .editmod input[type='search'],
+    .editmod select,
+    .editmod2 input[type='text'],
+    .editmod2 select {
+        @apply h-9 w-full min-w-0 rounded-lg border border-input bg-transparent px-3 text-sm
+           transition-colors outline-none
+           focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30;
+    }
+    .editmod textarea,
+    .editmod2 textarea {
+        @apply w-full min-w-0 rounded-lg border border-input bg-transparent px-3 py-2 text-sm
+           transition-colors outline-none
+           focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30;
+    }
+    .form-grid {
+        @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
+    }
+    .form-grid > .form-span-2 {
+        @apply sm:col-span-2;
+    }
+    .form-field-label {
+        @apply mb-1 block text-sm font-medium text-foreground;
+    }
+    .form-field label {
+        @apply mb-1 block text-sm font-medium text-foreground;
+    }
+    .form-field .form-tip {
+        @apply mt-1 block text-xs text-muted-foreground;
+    }
+    form.search {
+        @apply rounded-xl border border-border bg-card px-4 py-3 shadow-xs;
+    }
+    form.search p {
+        @apply flex flex-wrap items-center gap-2 text-sm text-muted-foreground;
+    }
+    form.search input[type='text'] {
+        @apply h-9 rounded-lg border border-input bg-transparent px-3 text-sm text-foreground outline-none
+           focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30;
+    }
+
+    /* ---------- 按钮 ---------- */
+    .button {
+        @apply inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg
+           border border-border bg-background px-3 text-sm font-medium whitespace-nowrap
+           text-foreground transition-colors outline-none select-none
+           hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30
+           disabled:pointer-events-none disabled:opacity-50;
+    }
+    input.button[type='submit'],
+    button.button[type='submit'] {
+        @apply border-primary bg-primary text-primary-foreground hover:bg-primary/88;
+    }
+    .button2 {
+        @apply border-transparent bg-transparent text-muted-foreground hover:bg-muted;
+    }
+    .btn-icon {
+        @apply inline-flex size-7 items-center justify-center rounded-md text-[1rem]
+           text-muted-foreground transition-colors hover:bg-muted hover:text-foreground;
+    }
+
+    /* ---------- 分页 ---------- */
+    .pagebar {
+        @apply flex flex-wrap items-center gap-1 text-sm;
+    }
+    .pagebar a,
+    .pagebar span {
+        @apply inline-flex h-8 min-w-8 items-center justify-center rounded-md px-2
+           text-muted-foreground transition-colors hover:bg-muted hover:text-foreground;
+    }
+    .pagebar .now-page {
+        @apply bg-primary font-medium text-primary-foreground hover:bg-primary hover:text-primary-foreground;
+    }
+    .pagebar input[type='submit'] {
+        @apply ml-auto inline-flex h-8 cursor-pointer items-center rounded-lg border border-border
+           bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted;
+    }
+
+    /* ---------- 提示 / 注记 ---------- */
+/* 块级 .note = 提示块；行内 span.note 是历史写法里的小字说明（旧 admin2.css 只给了
+   font-size:.9em），不能被套上边框和内边距，否则插件页里会「异常大」。 */
+  .note:not(span) {
+    @apply rounded-lg border border-border bg-muted/60 px-3 py-2 text-sm text-muted-foreground;
   }
-  .header .header-start {
-    @apply flex shrink-0 items-center gap-2;
+  span.note {
+    @apply inline border-0 bg-transparent p-0 align-baseline text-[0.9em] font-normal text-muted-foreground;
   }
-  .header .logo {
-    @apply flex shrink-0 items-center;
+    .js-tip {
+        @apply text-xs text-muted-foreground;
+    }
+    .cmt-note {
+        @apply text-xs text-muted-foreground;
+    }
+    .star {
+        @apply text-destructive;
+    }
+
+    /* 系统提示条：$zbp->GetHint() 输出 .hint > p.hint_* */
+    .hint p {
+        @apply mb-2 flex items-start gap-2 rounded-lg border px-3.5 py-2.5 text-sm leading-relaxed;
+    }
+    .hint p a {
+        @apply underline underline-offset-2;
+    }
+    .hint p::before {
+        font-family: 'zblog' !important;
+        speak: never;
+        font-style: normal;
+        font-weight: normal;
+        font-variant: normal;
+        text-transform: none;
+        line-height: 1.4;
+    }
+    .hint p.hint_good,
+    .hint p.hint_succeed {
+        @apply border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400;
+    }
+    .hint p.hint_bad,
+    .hint p.hint_failed {
+        @apply border-destructive/30 bg-destructive/10 text-destructive;
+    }
+    .hint p.hint_tips {
+        @apply border-border bg-muted/60 text-muted-foreground;
+    }
+    .hint p.hint_good::before,
+    .hint p.hint_succeed::before {
+        content: '\ea62';
+    }
+    .hint p.hint_bad::before,
+    .hint p.hint_failed::before {
+        content: '\ed79';
+    }
+    .hint p.hint_tips::before {
+        content: '\eaf9';
+    }
+
+    /* ---------- 选项卡（c_admin_js_add.php 依赖 tab-content / default-tab 行为） ---------- */
+    .content-box {
+        @apply flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xs;
+    }
+    .content-box-header {
+        @apply border-b border-border/70 bg-muted/30;
+    }
+    .content-box-tabs {
+        @apply flex flex-wrap gap-1 px-3;
+    }
+    .content-box-tabs li {
+        @apply list-none;
+    }
+    .content-box-tabs a {
+        @apply -mb-px inline-flex h-9 items-center gap-1.5 rounded-t-md border-b-2 border-transparent px-3
+           text-sm text-muted-foreground transition-colors hover:text-foreground;
+    }
+    .content-box-tabs a.current,
+    .content-box-tabs a.default-tab.current {
+        @apply border-primary font-medium text-foreground;
+    }
+    .content-box-content {
+        @apply flex-1 p-5;
+    }
+    .tab-content {
+        @apply flex flex-col gap-4;
+    }
+    /* 选项页里的分区卡不再叠加投影，避免「盒中盒」过重 */
+    .content-box .card {
+        @apply shadow-none;
+    }
+
+    /* ---------- 插件管理 ---------- */
+    .plugin-list i.icon-power {
+        @apply font-bold text-emerald-600 dark:text-emerald-400;
+    }
+    .plugin-list i.icon-power.off {
+        @apply text-muted-foreground;
+    }
+    .plugin-list i.icon-power.off:hover {
+        @apply text-destructive;
+    }
+    .plugin-on {
+        @apply text-emerald-600 dark:text-emerald-400;
+    }
+    .plugin-note {
+        @apply cursor-pointer text-xs text-muted-foreground;
+    }
+    .btn-enable {
+        @apply text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400;
+    }
+    .btn-disable {
+        @apply text-muted-foreground hover:text-destructive;
+    }
+    .btn-manage {
+        @apply text-muted-foreground transition-colors hover:text-primary;
+    }
+
+    /* ---------- 主题管理 ---------- */
+    .theme {
+        @apply relative flex w-[230px] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xs transition-shadow;
+    }
+    .theme-name {
+        @apply flex items-center gap-1.5 px-3 py-2.5 text-sm font-medium text-card-foreground;
+    }
+    .theme-author {
+        @apply px-3 pb-2.5 text-xs text-muted-foreground;
+    }
+    .theme-now {
+        @apply border-primary/50 ring-1 ring-primary/30;
+    }
+    .theme-other:hover {
+        @apply border-border shadow-md;
+    }
+    .theme-img {
+        @apply overflow-hidden;
+    }
+    .theme-img span {
+        @apply relative block h-0 w-full overflow-hidden border-y border-border/70 text-center;
+        padding-bottom: 150px;
+    }
+    .theme-img span img {
+        @apply absolute top-0 left-0 min-h-full w-full object-cover;
+    }
+    .theme-style {
+        @apply flex items-center gap-2 px-3 py-2.5;
+    }
+    .theme-style .edit {
+        @apply h-8 w-auto min-w-0 flex-1 text-xs;
+    }
+    .theme-style .theme-activate {
+        @apply shrink-0;
+    }
+    .theme-other .theme-name img {
+        @apply opacity-50;
+    }
+    /* 主题卡片栅格（theme_mng 模板输出 .theme-grid） */
+    .theme-grid {
+        @apply flex flex-wrap gap-4;
+    }
+
+    /* ---------- 模块管理：float 几何必须保留（jQuery-UI 拖拽占位计算依赖） ---------- */
+    .widget-left {
+        float: left;
+        clear: left;
+        width: 100%;
+        margin-right: -290px;
+        overflow: hidden;
+    }
+    .widget-list {
+        @apply rounded-xl border border-border bg-card shadow-xs;
+        min-width: 270px;
+        margin-right: 290px;
+        padding: 0.75rem 0.75rem 1.25rem;
+    }
+    .widget-list-header {
+        @apply clear-both mb-2 rounded-md bg-muted/60 px-3 py-2 text-center text-xs font-semibold text-muted-foreground;
+    }
+    .widget-list-note {
+        @apply py-1 text-center text-xs text-muted-foreground;
+    }
+    .widget {
+        @apply relative float-left rounded-lg border border-border bg-card shadow-xs;
+        width: 15.75rem;
+        margin: 0.25rem;
+    }
+    .widget-title {
+        @apply cursor-move rounded-t-lg px-3 py-2 text-sm font-medium text-card-foreground;
+    }
+    .widget-title span {
+        @apply inline-block;
+    }
+    .widget-title i {
+        @apply mx-1.5 text-primary;
+    }
+    .widget-title a:hover i {
+        @apply text-destructive;
+    }
+    .widget-action {
+        @apply float-right;
+    }
+    .widget_ishidden_true img.more-action {
+        @apply opacity-40;
+    }
+    .widget_source_system .widget-title {
+        @apply bg-muted;
+    }
+    .widget_source_user .widget-title {
+        @apply bg-primary/10;
+    }
+    .widget_source_theme .widget-title {
+        @apply bg-emerald-500/10;
+    }
+    .widget_source_themeinclude .widget-title {
+        @apply bg-orange-500/10;
+    }
+    .widget_source_plugin .widget-title {
+        @apply bg-violet-500/10;
+    }
+    .widget_source_other .widget-title {
+        @apply bg-amber-500/10;
+    }
+    .siderbar-list {
+        float: right;
+        width: 290px;
+    }
+    .siderbar-drop {
+        @apply float-right rounded-t-xl border border-border bg-card;
+        margin: 0 5px 10px 15px;
+    }
+    .siderbar-header {
+        @apply clear-both cursor-pointer rounded-t-xl bg-muted/60 px-2 py-1.5 text-center text-xs font-semibold text-muted-foreground transition-colors;
+    }
+    .siderbar-header:hover {
+        @apply bg-accent text-accent-foreground;
+    }
+    .siderbar-header .ui-icon {
+        @apply float-right;
+    }
+    .siderbar-sort-list {
+        @apply relative z-0 float-right;
+        width: 262px;
+        min-height: 30px;
+    }
+    .siderbar-sort-list .widget {
+        @apply relative z-[2];
+    }
+    .siderbar-note {
+        @apply absolute top-0 left-0 z-[1] mt-[3px] w-[252px] bg-card text-center text-xs font-medium text-muted-foreground;
+    }
+    .siderbar-list .roll {
+        @apply hidden;
+    }
+
+    /* 裸复选框/单选框（不带历史 .checkbox/.radio/.toggle 类）沿用 basecoat 视觉 */
+    .main input[type='checkbox']:not([class]),
+    .main input[type='radio']:not([class]) {
+        @apply size-4 shrink-0 cursor-pointer appearance-none border border-input bg-transparent align-middle transition-colors;
+    }
+    .main input[type='checkbox']:not([class]) {
+        @apply rounded-[4px];
+    }
+    .main input[type='radio']:not([class]) {
+        @apply rounded-full;
+    }
+    .main input[type='checkbox']:not([class]):checked {
+        @apply border-primary bg-primary;
+        color: var(--primary-foreground);
+    }
+    .main input[type='checkbox']:not([class]):checked::after {
+        @apply block size-3.5 content-[''] bg-current;
+        mask: var(--check-icon) center / contain no-repeat;
+    }
+    .main input[type='radio']:not([class]):checked {
+        @apply border-primary bg-primary;
+        color: var(--primary-foreground);
+    }
+    .main input[type='radio']:not([class]):checked::after {
+        @apply m-auto block size-2 content-[''] rounded-full bg-current;
+    }
+
+    /* 插件页常见写法：不带 .edit / .input 的裸控件也要有可见边框（旧 admin2.css 全局给过
+   input/select/textarea 1px 边框）。用 :where() 归零特异性，保证任何组件类都能覆盖。 */
+  .main :where(input, select, textarea):where(:not(
+      [type="checkbox"], [type="radio"], [type="submit"], [type="reset"], [type="button"],
+      [type="file"], [type="hidden"], [type="image"], [type="range"], [type="color"],
+      .checkbox, .radio, .toggle, .imgcheck, .button, .btn, .edit, .input, .select, .textarea, .search
+    )) {
+    @apply rounded-lg border border-input bg-transparent text-sm text-foreground transition-colors;
+    padding: 0.35rem 0.6rem;
   }
-  .header .logo img {
-    width: 8.5rem;
-    height: 2.25rem;
-    background: url("../image/admin/logo_white.svg") left center no-repeat;
-    background-size: contain;
+  .main :where(input, select, textarea):where(:not(
+      [type="checkbox"], [type="radio"], [type="submit"], [type="reset"], [type="button"],
+      [type="file"], [type="hidden"], [type="image"], [type="range"], [type="color"],
+      .checkbox, .radio, .toggle, .imgcheck, .button, .btn, .edit, .input, .select, .textarea, .search
+    )):focus-visible {
+    @apply border-ring ring-3 ring-ring/30 outline-none;
   }
-  /* 右上角用户区：HyperUI dropdown「Base」模式 —— 触发器/面板类名直接写在
-     admin_top.php（Tailwind 扫描范围内），展开/收起逻辑见 admin-modern.js。
-     .user 仅保留容器定位职责；.username / #avatar 契约类名保留在模板上 */
-  .header .user {
-    @apply ml-auto flex shrink-0 items-center text-white;
-  }
-  .header .user i {
-    @apply mr-1.5 text-sm;
+  /* 没有 class 的提交按钮：按主操作按钮呈现 */
+  .main :where(input[type="submit"], input[type="button"], button):where(:not([class])) {
+    @apply inline-flex h-8 cursor-pointer items-center justify-center rounded-lg border border-primary
+           bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/88;
   }
 
-  /* 顶部菜单（MakeTopMenu 输出 li > a > i + span） */
-  .header .menu {
-    @apply min-w-0 flex-1 overflow-x-auto;
-  }
-  .header .menu #topmenu {
-    @apply flex items-center justify-end gap-1;
-  }
-  .header .menu #topmenu li a {
-    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-admin px-3 py-1.5 text-sm text-white/75 hover:bg-white/10 hover:text-white transition-colors;
-  }
-  .header .menu #topmenu li.on a {
-    @apply bg-white/10 font-medium text-white;
-  }
-  .header .menu #topmenu li i {
-    @apply text-base;
-  }
+  /* 原生文件选择框：把浏览器默认控件改成描边按钮 */
+    .main input[type='file'] {
+        @apply max-w-full text-sm text-muted-foreground;
+    }
+    .main input[type='file']::file-selector-button {
+        @apply mr-2 h-8 cursor-pointer rounded-lg border border-border bg-background px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted;
+    }
 
-  /* 移动端汉堡按钮（仅 <lg 显示，原生 JS 切换抽屉） */
-  .admin-sidebar-toggle {
-    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-admin text-lg text-white/85
-           hover:bg-white/10 hover:text-white transition-colors lg:hidden;
-  }
+    /* 键盘按键：basecoat 只给结构，这里补视觉 */
+    .kbd {
+        @apply inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-border bg-muted px-1.5 text-[0.7rem] font-medium text-muted-foreground;
+    }
 
-  /* 壳容器：顶栏之下、侧栏 + 内容区的 flex 行（HyperUI 壳的 flex 容器） */
-  .admin-shell {
-    @apply relative flex min-h-[calc(100vh-3.5rem)] lg:min-h-[calc(100vh-4rem)];
-  }
+    /* ---------- 通用 ---------- */
+    .clear {
+        @apply clear-both;
+    }
+    .off-hide {
+        @apply hidden;
+    }
+    .search {
+        @apply rounded-lg border border-input px-3 py-2 text-sm outline-none
+           focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30;
+    }
+    .element-visibility-visible {
+        @apply visible;
+    }
+    .element-visibility-hidden {
+        @apply invisible;
+    }
+    .element-visibility-visible-always {
+        @apply visible;
+    }
+    .element-visibility-hidden-always {
+        @apply invisible;
+    }
 
-  /* 左侧菜单：HyperUI side-menu「Logo, links with accordion menu and profile details」
-     自研视觉 —— aside 白色背景 + admin-border 右边框；MakeLeftMenu 输出的 li>a 结构不可改，
-     通过下方兼容桥选择器呈现 side-menu 菜单项视觉（block rounded-lg px-4 py-2 text-sm
-     font-medium，激活 bg-admin-primary/10 + 主色指示条，悬停 hover:bg-admin-bg）。
-     桌面 lg 起常驻（sticky，顶栏之下）；移动端 off-canvas 抽屉机制
-     （body[data-sidebar=open] + group 变体，见 admin-modern.js）保持不变。 */
-  .left {
-    @apply absolute inset-y-0 start-0 z-40 flex w-64 -translate-x-full flex-col
-           overflow-y-auto overflow-x-hidden border-e border-admin-border bg-admin-surface
-           pt-4 pb-8 text-admin-muted transition-[transform,visibility] duration-300
-           group-data-[sidebar=open]:translate-x-0
-           max-lg:fixed max-lg:top-14 max-lg:invisible max-lg:group-data-[sidebar=open]:visible
-           lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:shrink-0 lg:translate-x-0;
-  }
-  .left #leftmenu {
-    @apply flex flex-col px-2;
-  }
-  .left #leftmenu li a {
-    @apply flex items-center rounded-admin px-4 py-2 text-sm font-medium text-admin-muted transition-colors hover:bg-admin-bg hover:text-admin-text;
-  }
-  .left #leftmenu li a span {
-    @apply flex min-w-0 items-center gap-2.5 truncate;
-  }
-  .left #leftmenu li a span i {
-    @apply w-5 shrink-0 text-center text-base;
-  }
-  /* 插件可传图片 URL，输出 span.bgicon（契约保留） */
-  .left #leftmenu li a span.bgicon {
-    background-repeat: no-repeat;
-    background-size: 1rem;
-    background-position: left center;
-    padding-left: 1.5rem;
-  }
-  /* TailAdmin 式 active：浅主色底 + 主色文字 + 左侧主色指示条 */
-  .left #leftmenu li.on a {
-    @apply bg-admin-primary/10 font-semibold text-admin-primary;
-    box-shadow: inset 3px 0 0 var(--color-admin-primary);
-  }
-  .left #leftmenu li.split {
-    @apply my-2 h-0 border-t border-admin-border;
-  }
-  .left #leftmenu li.split hr {
-    @apply hidden;
-  }
-  .left #leftmenu li.sub {
-    @apply pl-6;
-  }
-  .left #leftmenu li.sub a {
-    @apply py-1.5 text-xs;
-  }
-  /* 多层导航预留：应用可在 #leftmenu 下挂嵌套 ul（系统页为单层） */
-  .left #leftmenu ul ul {
-    @apply mt-1 space-y-1 pl-4;
-  }
-  .left #leftmenu li.sub span.m-now {
-    @apply font-semibold text-admin-primary;
-  }
+    /* 表格行配色（插件与列表页使用，契约保留） */
+    tr.color1 > td {
+        @apply bg-muted/30;
+    }
+    tr.color2 > td {
+        @apply bg-muted/60;
+    }
+    tr.color3 > td {
+        @apply bg-card;
+    }
+    tr.color4 > td {
+        @apply bg-amber-500/10;
+    }
+    .ui-sortable tr.color4 {
+        @apply cursor-move;
+    }
 
-  /* 抽屉遮罩（移动端，HyperUI 壳的 data-sidebar-overlay 模式） */
-  .admin-drawer-backdrop {
-    @apply fixed inset-0 z-30 hidden bg-black/50 max-lg:group-data-[sidebar=open]:block;
-  }
+    /* 单选 / 复选 / 开关（c_admin_js_add.php 把 input.checkbox 转成 span.imgcheck） */
+    .radio,
+    .checkbox,
+    .toggle {
+        position: absolute;
+        display: none;
+    }
+    .radio[disabled],
+    .checkbox[disabled] {
+        cursor: not-allowed;
+    }
+    .radio + label,
+    .checkbox + label {
+        @apply relative inline-block cursor-pointer align-middle select-none;
+        padding-left: 1.6rem;
+    }
+    .radio + label::before,
+    .checkbox + label::before {
+        @apply absolute top-1/2 left-0 box-border inline-block size-4 -translate-y-1/2 border border-input bg-transparent content-[''];
+        border-radius: 4px;
+        transition:
+            background-color 0.15s,
+            border-color 0.15s;
+    }
+    .radio + label::after,
+    .checkbox + label::after {
+        @apply absolute hidden content-[''];
+    }
+    .radio + label:hover::before,
+    .checkbox + label:hover::before {
+        @apply border-ring;
+    }
+    .radio + label::before {
+        border-radius: 9999px;
+    }
+    .radio + label::after {
+        @apply top-1/2 left-1 size-2 -translate-y-1/2 rounded-full bg-primary;
+    }
+    .radio:checked + label::before {
+        @apply border-primary;
+    }
+    .radio:checked + label::after {
+        @apply block;
+    }
+    .checkbox + label::after {
+        @apply top-1/2 left-[5px] block size-2 -translate-y-1/2 rotate-45 border-2 border-t-0 border-l-0 border-white;
+    }
+    .checkbox:checked + label::before {
+        @apply border-primary bg-primary;
+    }
+    .checkbox:not(:checked) + label::after {
+        @apply hidden;
+    }
+    .toggle + label {
+        @apply relative inline-flex h-5 w-9 cursor-pointer items-center align-middle;
+        padding-left: 0;
+        margin-right: 0.5rem;
+    }
+    .toggle + label::before {
+        @apply absolute left-0 box-border h-5 w-9 content-[''] rounded-full border-0 bg-input transition-colors;
+    }
+    .toggle + label::after {
+        @apply absolute top-[2px] left-[2px] size-4 content-[''] rounded-full bg-white shadow-sm transition-transform;
+    }
+    .toggle:checked + label::before {
+        @apply bg-primary;
+    }
+    .toggle:checked + label::after {
+        @apply translate-x-4;
+    }
+    .toggle:disabled + label {
+        @apply cursor-not-allowed opacity-50;
+    }
+    /* imgcheck 开关（c_admin_js_add.php 动态生成 span.imgcheck，
+   并把 input.checkbox 的 display 内联复制到该 span 上：必须 !important 才能显示） */
+    .imgcheck {
+        @apply relative inline-flex h-5 w-9 cursor-pointer items-center align-middle;
+        display: inline-flex !important;
+        margin-right: 0.5rem;
+    }
+    .imgcheck::before {
+        @apply absolute left-0 box-border h-5 w-9 content-[''] rounded-full border-0 bg-input transition-colors;
+    }
+    .imgcheck::after {
+        @apply absolute top-[2px] left-[2px] size-4 content-[''] rounded-full bg-white shadow-sm transition-transform;
+    }
+    .imgcheck-on::before {
+        @apply bg-primary;
+    }
+    .imgcheck-on::after {
+        @apply translate-x-4;
+    }
+    .imgcheck-disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
 
-  /* 主内容区 */
-  .main {
-    @apply min-w-0 flex-1 px-3 py-4 lg:px-6 lg:py-5;
-  }
-  .main #divMain,
-  .main #divMain2 {
-    @apply min-w-0;
-  }
-  .main #divMain a,
-  .main #divMain2 a {
-    @apply text-admin-primary hover:text-admin-danger transition-colors;
-  }
-  .divHeader i,
-  .divHeader2 i {
-    @apply mr-1.5 inline-block align-middle text-xl;
-  }
-  .divHeader span,
-  .divHeader2 span {
-    @apply align-middle;
-  }
+    /* 自研下拉（历史 .dropdown 系列，保留给插件） */
+    .dropdown {
+        @apply relative inline-block;
+    }
+    .dropdown-panel {
+        @apply absolute end-0 top-full z-50 mt-2 hidden w-56 rounded-lg border border-border bg-popover py-1 text-popover-foreground shadow-md;
+    }
+    .dropdown.open .dropdown-panel {
+        @apply block;
+    }
+    .dropdown-item {
+        @apply flex items-center gap-2 px-3 py-2 text-sm text-popover-foreground no-underline transition-colors hover:bg-accent hover:text-accent-foreground;
+    }
+    .dropdown-divider {
+        @apply my-1 border-t border-border;
+    }
 
-  /* 提示条（$zbp->GetHint() 在 admin_top.php 输出，框架层渲染） */
-  .hint {
-    @apply mx-0 mb-2 w-full;
-  }
-  .hint p {
-    @apply rounded-admin border px-3.5 py-2.5 text-sm leading-relaxed;
-  }
-  .hint p a {
-    @apply underline;
-  }
-  .hint p.hint_good, .hint p.hint_succeed {
-    border-color: oklch(80% 0.12 145);
-    background: oklch(96% 0.05 145);
-    color: oklch(40% 0.14 145);
-  }
-  .hint p.hint_bad, .hint p.hint_failed {
-    border-color: oklch(78% 0.13 27);
-    background: oklch(96% 0.04 27);
-    color: oklch(45% 0.19 27);
-  }
-  .hint p.hint_tips {
-    border-color: oklch(82% 0.07 260);
-    background: oklch(96% 0.025 260);
-    color: oklch(42% 0.09 260);
-  }
-  .hint p::before {
-    font-family: "zblog" !important;
-    speak: never;
-    font-style: normal;
-    font-weight: normal;
-    font-variant: normal;
-    text-transform: none;
-    vertical-align: middle;
-    margin-right: 0.5rem;
-  }
-  .hint p.hint_good::before, .hint p.hint_succeed::before { content: "\ea62"; }
-  .hint p.hint_bad::before, .hint p.hint_failed::before { content: "\ed79"; }
-  .hint p.hint_tips::before { content: "\eaf9"; }
-
-  /* 全局加载遮罩 */
-  #loading {
-    @apply fixed inset-0 z-[1000] hidden;
-    background: rgb(170 170 170 / 0.3) url("../image/admin/loading-big.gif") 50% 50% no-repeat;
-  }
-
-  /* 美化单选框和复选框（admin2.css 原有规则平移，类名契约保留） */
-  .radio, .checkbox, .toggle {
-    position: absolute;
-    display: none;
-  }
-  .radio[disabled], .checkbox[disabled] { cursor: not-allowed; }
-  .radio + label, .checkbox + label {
-    position: relative;
-    padding-left: 25px;
-    cursor: pointer;
-    vertical-align: middle;
-    user-select: none;
-    display: inline-block;
-  }
-  .radio + label::before, .checkbox + label::before {
-    margin: auto 0;
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    display: inline-block;
-    width: 18px;
-    height: 18px;
-    content: "";
-    border: 1px solid var(--color-admin-border);
-    border-radius: 2px;
-    background: #fff;
-  }
-  .radio + label::after, .checkbox + label::after {
-    position: absolute;
-    display: none;
-    content: "";
-  }
-  .radio + label:hover::before, .checkbox + label:hover::before { border-color: var(--color-admin-primary); }
-  .radio + label::before { border-radius: 50%; }
-  .radio + label::after {
-    margin: auto 0;
-    top: 0;
-    bottom: 0;
-    left: 5px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--color-admin-primary);
-  }
-  .radio:checked + label::before { border-color: var(--color-admin-primary); }
-  .checkbox + label::after {
-    margin: auto 0;
-    top: -3px;
-    bottom: 0;
-    left: 7px;
-    box-sizing: border-box;
-    width: 6px;
-    height: 12px;
-    transform: rotate(45deg);
-    border-width: 2px;
-    border-style: solid;
-    border-color: #fff;
-    border-top: 0;
-    border-left: 0;
-  }
-  .checkbox:checked + label::before {
-    border-color: var(--color-admin-primary);
-    background: var(--color-admin-primary);
-  }
-  .toggle + label {
-    display: inline-block;
-    position: relative;
-    width: 40px;
-    height: 16px;
-    max-height: 1em;
-    cursor: pointer;
-    margin-right: 10px;
-    padding-left: 40px;
-    line-height: 16px;
-  }
-  .toggle + label::before {
-    position: absolute;
-    display: inline-block;
-    left: 0;
-    content: "";
-    border-style: solid;
-    width: 40px;
-    height: 22px;
-    border-width: 0;
-    border-color: transparent;
-    background: #d8d8d8;
-    border-radius: 20px;
-    transition: all 0.3s;
-  }
-  .toggle + label::after {
-    color: #ffffff;
-    position: absolute;
-    content: "";
-    width: 20px;
-    height: 20px;
-    line-height: 20px;
-    top: 1px;
-    left: 1px;
-    text-align: center;
-    background: #ffffff;
-    box-shadow: 0 2px 5px 0 rgb(51 51 51 / 0.25);
-    border-radius: 10px;
-    transition: left 0.3s, right 0.3s;
-  }
-  .toggle:checked + label::before {
-    background: var(--color-admin-primary);
-    transition: all 0.3s;
-  }
-  .toggle:checked + label::after {
-    left: 19px;
-    transition: left 0.3s, right 0.3s;
-    background: #ffffff;
-  }
-  .toggle:disabled + label { cursor: no-drop; }
-  .toggle:disabled + label::before { opacity: 0.3; }
-
-  /* imgcheck 开关（c_admin_js_add.php 动态生成 span.imgcheck） */
-  .imgcheck {
-    background: none !important;
-    display: inline-block !important;
-    position: relative;
-    width: 40px;
-    height: 16px;
-    max-height: 1em;
-    cursor: pointer;
-    margin-right: 10px;
-    padding-left: 30px;
-    line-height: 16px;
-  }
-  .imgcheck::before {
-    position: absolute;
-    display: inline-block;
-    left: 0;
-    content: "";
-    border-style: solid;
-    width: 40px;
-    height: 22px;
-    border-width: 0;
-    border-color: transparent;
-    background: #d8d8d8;
-    border-radius: 20px;
-    transition: all 0.3s;
-    margin-top: -2px;
-  }
-  .imgcheck::after {
-    color: #ffffff;
-    position: absolute;
-    content: "";
-    width: 20px;
-    height: 20px;
-    line-height: 20px;
-    top: 1px;
-    left: 1px;
-    text-align: center;
-    background: #ffffff;
-    box-shadow: 0 2px 5px 0 rgb(51 51 51 / 0.25);
-    border-radius: 10px;
-    transition: left 0.3s, right 0.3s;
-    margin-top: -2px;
-  }
-  .imgcheck-on::before { background: var(--color-admin-primary); transition: all 0.3s; }
-  .imgcheck-on::after { left: 19px; transition: left 0.3s, right 0.3s; background: #ffffff; }
-  .imgcheck-disabled { opacity: 0.3; cursor: not-allowed; }
-
-  /* 表格行配色（插件与列表页使用，契约保留） */
-  tr.color1 { @apply bg-admin-bg; }
-  tr.color2 { background: oklch(96% 0.004 260); }
-  tr.color3 { @apply bg-white; }
-  tr.color4 { background: oklch(97% 0.04 100); }
-  .ui-sortable tr.color4 { @apply cursor-move; }
+    /* 承载页脚附加内容 */
+    .admin-footer {
+        @apply mt-auto px-4 py-4 text-center text-xs text-muted-foreground;
+    }
 }
 
-/* ---------- 工具扩展：JS/插件依赖的显隐工具类（admin2.css 平移） ---------- */
+/* ---------- 历史页面细节补遗（admin2.css 平移，类名/ID 契约保留） ---------- */
+@layer components {
+    /* 编辑器：UEditor 内部固定宽度会把双栏布局撑破 */
+    .edui-default .edui-editor {
+        width: 100% !important;
+    }
+    #editor_content,
+    textarea#editor_content {
+        width: 100%;
+        height: 300px;
+        padding: 0.5em;
+    }
+    /* jQuery-UI 对话框默认隐藏，由脚本 open 时显示 */
+    #dialog-confirm,
+    #dialog-form {
+        display: none;
+    }
+    .boxfloat {
+        position: fixed;
+        top: 0;
+        z-index: 295;
+    }
+    #batch iframe {
+        float: left;
+        margin: 5px 5px 0 8px;
+    }
+    div.hint {
+        width: 100%;
+    }
+    span.note {
+        @apply text-xs text-muted-foreground;
+    }
+    #ulTag {
+        @apply mx-0 my-2;
+    }
+    #ajaxtags {
+        @apply rounded-lg border border-border bg-popover p-3 text-sm shadow-lg;
+    }
+    #ajaxtags a {
+        @apply mr-2 inline-block rounded px-1.5 py-0.5 text-muted-foreground hover:bg-muted;
+    }
+    #ajaxtags a.selected {
+        @apply bg-primary/10 text-primary;
+    }
+    .totoro {
+        @apply p-2.5;
+    }
+    .totoro dd {
+        @apply mb-1 leading-6;
+    }
+
+    /* jQuery-UI 皮肤贴合 basecoat（对话框 / 提示气泡 / 日期选择） */
+    .ui-widget {
+        font-family: var(--font-sans);
+    }
+    .ui-dialog {
+        @apply overflow-hidden rounded-xl border border-border bg-card p-0 text-card-foreground shadow-xl;
+    }
+    .ui-dialog .ui-dialog-titlebar {
+        @apply flex items-center justify-between gap-3 border-b border-border bg-muted/40 px-4 py-3 text-sm font-semibold;
+    }
+    .ui-dialog .ui-dialog-content {
+        @apply px-4 py-3 text-sm;
+    }
+    .ui-dialog .ui-dialog-buttonpane {
+        @apply border-t border-border bg-muted/30 px-3 py-2;
+    }
+    .ui-dialog .ui-dialog-buttonpane button {
+        @apply inline-flex h-8 cursor-pointer items-center rounded-lg border border-border bg-background px-3 text-sm
+           font-medium text-foreground transition-colors hover:bg-muted;
+    }
+    .ui-dialog .ui-dialog-titlebar-close {
+        @apply rounded-md p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground;
+    }
+    .ui-tooltip {
+        @apply max-w-sm rounded-lg border border-border bg-popover px-2.5 py-1.5 text-xs text-popover-foreground shadow-md;
+    }
+    .ui-datepicker {
+        @apply rounded-lg border border-border bg-popover p-2 text-xs shadow-lg;
+    }
+    .ui-state-default,
+    .ui-widget-content .ui-state-default {
+        @apply rounded border-0 bg-transparent text-foreground;
+    }
+    .ui-state-hover,
+    .ui-widget-content .ui-state-hover {
+        @apply bg-muted text-foreground;
+    }
+    .ui-state-active,
+    .ui-widget-content .ui-state-active {
+        @apply bg-primary text-primary-foreground;
+    }
+}
+
+/* ---------- 工具扩展：JS/插件依赖的显隐工具类 ---------- */
 @layer utilities {
-  .table-scroll-x {
-    @apply w-full overflow-x-auto;
-  }
-  .element-display-block { display: block; }
-  .element-display-none { display: none; }
-  .element-display-block-always { display: block; }
-  .element-display-none-always { display: none; }
-  .element-visibility-visible { visibility: visible; }
-  .element-visibility-hidden { visibility: hidden; }
-  .element-visibility-visible-always { visibility: visible; }
-  .element-visibility-hidden-always { visibility: hidden; }
+    .element-display-block {
+        display: block;
+    }
+    .element-display-none {
+        display: none;
+    }
+    .element-display-block-always {
+        display: block;
+    }
+    .element-display-none-always {
+        display: none;
+    }
+    .element-visibility-visible {
+        visibility: visible;
+    }
+    .element-visibility-hidden {
+        visibility: hidden;
+    }
+    .element-visibility-visible-always {
+        visibility: visible;
+    }
+    .element-visibility-hidden-always {
+        visibility: hidden;
+    }
 }
 
 /* ============================================================
- * 边缘页面：login.php / defend/error.php / c_system_misc.php（misc_vrs、phpinfo）
- * 历史上这些页面引用 css/admin.css，本次起改引 admin-modern.css；
- * admin.css 原样保留不删，供未升级场景与外部引用继续使用。
+ * 边缘页面：login.php / defend/error.php / misc_vrs / phpinfo
  * 共用壳：body.body-login / body.error / body.short + .bg #wrapper .logo .login
- * （结构类名沿用旧标记，插件注入的历史 HTML 仍可正常渲染）
  * ============================================================ */
 @layer components {
-  body.body-login,
-  body.error,
-  body.short {
-    @apply min-h-screen bg-white font-sans text-admin-text antialiased;
-  }
+    body.body-login,
+    body.error,
+    body.short {
+        @apply min-h-svh bg-background font-sans text-foreground antialiased;
+    }
 
-  /* 顶部深色渐变横幅（旧版蓝色 banner 的现代等价物，位于内容层之下） */
-  .bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -10;
-    width: 100%;
-    height: 15rem;
-    background: linear-gradient(180deg, oklch(24% 0.03 262), oklch(35% 0.05 256));
-  }
-  body.short .bg {
-    height: 12rem;
-  }
+    .bg {
+        @apply pointer-events-none absolute top-0 left-0 -z-10 h-64 w-full;
+        background: radial-gradient(60% 120% at 50% -20%, oklch(0.52 0.13 252 / 0.18), transparent 70%), linear-gradient(180deg, oklch(0.965 0.01 252), transparent);
+    }
+    body.short .bg {
+        @apply h-48;
+    }
 
-  #wrapper {
-    @apply mx-auto w-full px-4 pb-20 sm:px-6;
-  }
+    #wrapper {
+        @apply mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6;
+    }
 
-  .logo {
-    @apply flex h-44 items-center justify-center sm:h-48;
-  }
-  body.short .logo {
-    @apply h-36;
-  }
-  .logo img {
-    width: 200px;
-    height: 70px;
-    background: url("../image/admin/logo_white.svg") center / contain no-repeat;
-  }
+    .logo {
+        @apply flex h-32 items-center justify-center sm:h-36;
+    }
+    body.short .logo {
+        @apply h-28;
+    }
+    .logo img {
+        width: 200px;
+        height: 60px;
+        background: url('../image/admin/logo.svg') center / contain no-repeat;
+    }
+    .dark .logo img {
+        background-image: url('../image/admin/logo_white.svg');
+    }
 
-  /* 卡片：登录卡片；错误/权限页加 .loginw 加宽 */
-  .login {
-    @apply relative mx-auto -mt-6 mb-12 w-full max-w-md rounded-2xl bg-admin-surface p-6 shadow-xl ring-1 ring-admin-border sm:p-8;
-  }
-  .login.loginw {
-    @apply max-w-3xl p-6 sm:p-8;
-  }
+    .login {
+        @apply relative mx-auto -mt-4 mb-10 w-full max-w-md rounded-xl border border-border bg-card p-6 text-card-foreground shadow-lg sm:p-8;
+    }
+    .login.loginw {
+        @apply max-w-3xl p-6 sm:p-8;
+    }
 
-  /* misc_vrs 权限查看页的 dl/dt/dd 列表（登录表单已不再使用 dl 结构） */
-  .login dl {
-    @apply m-0;
-  }
-  .login dt {
-    @apply mb-3 text-sm leading-relaxed text-admin-muted;
-  }
-  .login dt b {
-    @apply font-medium text-admin-text;
-  }
-  .login dd {
-    @apply border-b border-dashed border-admin-border py-2 text-sm text-admin-muted last:border-b-0;
-  }
-  .login dd b {
-    @apply font-medium text-admin-text;
-  }
+    .login dl {
+        @apply m-0;
+    }
+    .login dt {
+        @apply mb-3 text-sm leading-relaxed text-muted-foreground;
+    }
+    .login dt b {
+        @apply font-medium text-foreground;
+    }
+    .login dd {
+        @apply border-b border-dashed border-border py-2 text-sm text-muted-foreground last:border-b-0;
+    }
+    .login dd b {
+        @apply font-medium text-foreground;
+    }
 
-  /* defend/error.php 的 divHeader / content / goback 结构 */
-  body.error .divHeader,
-  body.short .divHeader {
-    @apply mb-4 p-0 text-center text-xl font-semibold text-admin-text;
-  }
-  body.error .content,
-  body.short .content {
-    @apply text-sm leading-relaxed text-admin-muted;
-  }
-  body.error .content > div,
-  body.short .content > div {
-    @apply mb-3 rounded-admin border border-admin-border bg-admin-bg/60 p-4;
-  }
-  body.error .content > div > p,
-  body.short .content > div > p {
-    @apply mb-2 font-semibold text-admin-text;
-  }
-  body.error .content pre,
-  body.short .content pre {
-    @apply overflow-x-auto rounded-admin p-3 text-xs leading-relaxed;
-    background: oklch(24% 0.02 260);
-    color: oklch(95% 0.01 260);
-  }
-  body.error .content code,
-  body.short .content code {
-    @apply text-xs;
-  }
-  body.error .table_striped td,
-  body.short .table_striped td {
-    @apply border-b border-admin-border px-2 py-1.5 align-top text-xs;
-  }
-  body.error .goback,
-  body.short .goback {
-    @apply flex flex-wrap items-center gap-3 pt-4;
-  }
-  body.error .goback a,
-  body.short .goback a {
-    @apply inline-flex items-center gap-1.5 rounded-admin border border-admin-border bg-admin-bg px-4 py-2 text-sm font-medium text-admin-text no-underline transition-colors hover:border-admin-primary/40 hover:text-admin-primary;
-  }
+    body.error .divHeader,
+    body.short .divHeader {
+        @apply mb-4 justify-center p-0 text-center text-xl font-semibold;
+    }
+    body.error .content,
+    body.short .content {
+        @apply text-sm leading-relaxed text-muted-foreground;
+    }
+    body.error .content > div,
+    body.short .content > div {
+        @apply mb-3 rounded-lg border border-border bg-muted/50 p-4;
+    }
+    body.error .content > div > p,
+    body.short .content > div > p {
+        @apply mb-2 font-semibold text-foreground;
+    }
+    body.error .content pre,
+    body.short .content pre {
+        @apply overflow-x-auto rounded-lg bg-foreground/90 p-3 text-xs leading-relaxed text-background;
+    }
+    body.error .content code,
+    body.short .content code {
+        @apply text-xs;
+    }
+    body.error .table_striped td,
+    body.short .table_striped td {
+        @apply border-b border-border px-2 py-1.5 align-top text-xs;
+    }
+    body.error .goback,
+    body.short .goback {
+        @apply flex flex-wrap items-center justify-center gap-3 pt-4;
+    }
+    body.error .goback a,
+    body.short .goback a {
+        @apply inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-background px-4
+           text-sm font-medium text-foreground no-underline transition-colors
+           hover:border-primary/40 hover:text-primary;
+    }
 
-  /* 旧配色工具类（error 页与插件历史输出使用，契约保留） */
-  .blodcolor { @apply font-semibold text-admin-primary; }
-  .normalcolor { @apply text-admin-muted; }
-  .lightcolor { color: oklch(80% 0.06 255); }
-  .highcolor { color: oklch(62% 0.15 230); }
-  .anticolor { @apply text-admin-danger; }
-  .bg-blodcolor { @apply bg-admin-sidebar; }
-  .bg-normalcolor { @apply bg-admin-primary; }
-  .bg-lightcolor { @apply bg-admin-bg; }
-  .bg-highcolor { @apply bg-admin-primary/20; }
-  .bg-anticolor { @apply bg-admin-danger; }
-  /* ---------- 自研组件类体系（系统页面统一使用；布局参考 TailAdmin，CSS 自实现） ---------- */
-  .card {
-    @apply rounded-admin border border-admin-border bg-admin-surface shadow-sm;
-  }
-  .card-hd {
-    @apply flex items-center justify-between gap-3 border-b border-admin-border px-5 py-3.5 font-semibold text-admin-text;
-  }
-  .card-bd {
-    @apply p-5;
-  }
-  .page-title {
-    @apply text-xl font-semibold text-admin-text;
-  }
-  .form-grid {
-    @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
-  }
-  .form-grid > .form-span-2 {
-    @apply sm:col-span-2;
-  }
-  .form-field-label {
-    @apply mb-1 block text-sm font-medium text-admin-text;
-  }  .form-field label {
-    @apply mb-1 block text-sm font-medium text-admin-text;
-  }
-  .form-field .form-tip {
-    @apply mt-1 block text-xs text-admin-muted;
-  }
-  .dropdown {
-    @apply relative inline-block;
-  }
-  .dropdown-panel {
-    @apply absolute end-0 top-full z-50 mt-2 hidden w-56 rounded-admin border border-admin-border bg-admin-surface py-1 shadow-md;
-  }
-  .dropdown.open .dropdown-panel {
-    @apply block;
-  }
-  .dropdown-item {
-    @apply block px-3 py-2 text-sm text-admin-text no-underline transition-colors hover:bg-admin-bg;
-  }
-  .dropdown-divider {
-    @apply my-1 border-t border-admin-border;
-  }
+    /* 旧配色工具类（error 页与插件历史输出使用，契约保留） */
+    .blodcolor {
+        @apply font-semibold text-primary;
+    }
+    .normalcolor {
+        @apply text-muted-foreground;
+    }
+    .lightcolor {
+        @apply text-primary/60;
+    }
+    .highcolor {
+        @apply text-primary;
+    }
+    .anticolor {
+        @apply text-destructive;
+    }
+    .bg-blodcolor {
+        @apply bg-foreground;
+    }
+    .bg-normalcolor {
+        @apply bg-primary;
+    }
+    .bg-lightcolor {
+        @apply bg-muted;
+    }
+    .bg-highcolor {
+        @apply bg-primary/15;
+    }
+    .bg-anticolor {
+        @apply bg-destructive;
+    }
+
+    /* 全局加载遮罩 */
+    #loading {
+        @apply fixed inset-0 z-[1000] hidden;
+        background: color-mix(in oklab, var(--foreground) 12%, transparent) url('../image/admin/loading.gif') 50% 50% no-repeat;
+    }
 }
