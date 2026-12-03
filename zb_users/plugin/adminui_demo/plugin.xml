@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<plugin version="php">
+<id>adminui_demo</id>
+<name>AdminUIDemo</name>
+<url>https://github.com/zblogcn/zblogphp</url>
+<note>新后台 UI 组件演示插件：展示 Tailwind 现代化后台下插件可用的菜单、表单、表格、卡片与颜色</note>
+<description>演示新后台（Tailwind 现代化改造）下插件的全部界面元素：插件内选项卡导航、表单与配置保存、表格与分页、文本卡片、设计 token 颜色与徽章，配套开发文档 docs/admin-ui-development-guide.md</description>
+<path>main.php</path>
+<include>include.php</include>
+<level>1</level>
+<author>
+  <name>未寒</name>
+  <email></email>
+  <url></url>
+</author>
+<source>
+  <name></name>
+  <email></email>
+  <url></url>
+</source>
+<adapted>173540</adapted>
+<version>1.0</version>
+<pubdate>2026-12-01</pubdate>
+<modified>2026-12-01</modified>
+<price>0</price>
+<phpver>5.2</phpver>
+<advanced>
+  <dependency></dependency>
+  <rewritefunctions></rewritefunctions>
+  <existsfunctions></existsfunctions>
+  <conflict></conflict>
+</advanced>
+<sidebars>
+  <sidebar1></sidebar1>
+  <sidebar2></sidebar2>
+  <sidebar3></sidebar3>
+  <sidebar4></sidebar4>
+  <sidebar5></sidebar5>
+  <sidebar6></sidebar6>
+  <sidebar7></sidebar7>
+  <sidebar8></sidebar8>
+  <sidebar9></sidebar9>
+</sidebars>
+</plugin>

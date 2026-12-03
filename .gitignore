@@ -55,6 +55,7 @@ mix-manifest.json
 !/zb_users/plugin/ScheduledTasks
 !/zb_users/plugin/Scheduler
 !/zb_users/plugin/ViewIndex
+!/zb_users/plugin/adminui_demo
 
 # Unoffical Theme
 /zb_users/theme/*
