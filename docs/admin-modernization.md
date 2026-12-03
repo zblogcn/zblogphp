@@ -96,7 +96,9 @@ npm run vendor       # 仅同步 Basecoat 脚本到 ../script/basecoat/
   （`@import "tailwindcss"` + `@import "basecoat-css/nova"` + 品牌 token 覆盖 + 兼容桥 + 外壳）
 - 扫描范围：`zb_system/admin/**/*.php`、`zb_system/function/*.php`、`zb_system/script/*.php`、
   `login.php`、`defend/*.php`、`zb_users/plugin/adminui_demo/main.php`；
-  插件页的自定义工具类需要写进 `@source inline(...)` 白名单（组件类不需要）。
+  组件类（`.btn`/`.card`/`.input`…）静态产出、无需登记；**插件常用的一整套工具类**（间距 0–12、栅格 1–12 列、
+  弹性/尺寸/文字/语义色/边框阴影等约 390 个）已用 `@source inline(...)` 全量登记，插件直接写类名即可，
+  代价是 CSS 381KB→393KB（gzip 40KB→42KB）。清单见 `docs/admin-ui-development-guide.md` 附录九。
 - `zb_system/css/admin.css` / `admin2.css` / `admin3.css` 已不再被后台引用，保留给未升级的外部引用。
 
 ## 五、主题

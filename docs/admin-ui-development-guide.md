@@ -7,9 +7,10 @@
 
 1. **优先用 Basecoat 组件类**：`.btn` `.card` `.input` `.table` `.badge` `.alert` `.field` `.avatar` `.empty` `.tabs` `.dropdown-menu`…
    它们永远可用（静态产出），不受 Tailwind 扫描范围限制。
-2. **自定义工具类要登记**：`zb_system/plugin/` 不在 Tailwind 扫描范围，插件里写的 `mt-7`、`grid-cols-5` 这类工具类需要
-   加进 `zb_system/css/src/admin.src.css` 的 `@source inline(...)` 白名单并 `npm run build`，否则不会生成。
-   **能不写工具类就不写**——组件类 + 少量 `style` 已够用。
+2. **常用工具类已全量内置**：`zb_system/plugin/` 不在 Tailwind 扫描范围，所以系统把「插件常用的一整套工具类」
+   预先登记在 `admin.src.css` 的 safelist 里（约 390 个，见下方清单）。**直接写类名即可，不需要构建、不需要改系统 CSS。**
+   只有清单之外的极端写法（如 `mt-13`、`w-[37%]`、`grid-cols-7` 以外的断点组合）才会静默失效——那种情况用
+   `style=""` 或插件自带 CSS 更稳。
 3. **不要引入外部 CSS 框架**（Bootstrap / Tailwind CDN 等）：CSP 限制 + 会与后台样式冲突。
 
 ## 二、页面骨架（路径式插件页）
@@ -297,3 +298,25 @@ if (count($_POST) > 0) {
 | `include.php`    | 左侧菜单 / 顶部菜单 / 页面子菜单注册 + 安装卸载                                                              |
 | `main.php`       | **Basecoat 组件速查（按钮/徽标/表单/提示/标签页/下拉/进度/头像/空状态）** + 可保存表单 + 表格分页 + 颜色徽章 |
 | `language/*.php` | 三语语言包                                                                                                   |
+
+## 九、附录：插件可直接使用的工具类清单
+
+`safelist` 定义在 `zb_system/css/src/admin.src.css`，编译后写死在 `admin-modern.css` 里，插件页面直接写类名即可，
+**不需要构建、不需要改系统 CSS**。清单之外的类只能改核心仓库的 `@source inline(...)` 再 `npm run build` 才会生成。
+
+| 分组 | 可用类 |
+|---|---|
+| 间距（0–12） | `m-*` `mt-*` `mb-*` `ml-*` `mr-*` `mx-*` `my-*` `p-*` `pt-*` `pb-*` `pl-*` `pr-*` `px-*` `py-*` |
+| 显示 / 弹性 | `block` `inline-block` `inline` `flex` `inline-flex` `grid` `contents` `hidden` `table` `flex-col` `flex-row` `flex-wrap` `flex-nowrap` `flex-1` `flex-none` `grow` `shrink` `shrink-0` `items-start` `items-center` `items-end` `items-stretch` `justify-start` `justify-center` `justify-between` `justify-end` `self-start` `self-center` `self-end` `order-1`~`order-3` |
+| gap | `gap-0` ~ `gap-8` |
+| 栅格 | `grid-cols-1`~`grid-cols-12`、`col-span-1`~`col-span-12`、`sm:`/`md:`/`lg:` 的 `grid-cols-2/3/4`、`xl:grid-cols-4` |
+| 尺寸 | `w-full` `w-auto` `w-1/2` `w-1/3` `w-2/3` `w-1/4` `w-3/4` `w-6/8/10/12/16` `h-6/8/9/10/12/16` `min-w-0` `min-h-0` `max-w-md/lg/xl/3xl` `size-3/4/5/6/8/10` |
+| 文字 | `text-xs/sm/base/lg/xl/2xl` `font-normal/medium/semibold/bold` `text-left/center/right` `leading-none/5/6/7` `truncate` `whitespace-nowrap` `tabular-nums` `break-all` `break-words` |
+| 颜色（语义） | `text-foreground` `text-muted-foreground` `text-primary` `text-primary-foreground` `text-destructive` `text-card-foreground` `bg-background` `bg-card` `bg-muted` `bg-primary` `bg-primary-foreground` `bg-destructive` `bg-accent` `border-border` `border-input` `border-primary` `border-destructive` |
+| 颜色（历史别名） | `text-admin-text/muted/primary/accent/danger` `bg-admin-bg/surface/primary/accent/danger` `border-admin-border` |
+| hover 变体 | `hover:bg-muted` `hover:bg-accent` `hover:bg-primary/90` `hover:text-foreground` `hover:text-primary` `hover:text-destructive` |
+| 边框 / 圆角 / 阴影 | `border` `border-0` `border-2` `border-t/b/l/r` `border-dashed` `rounded` `rounded-sm/md/lg/xl/2xl` `rounded-full` `shadow-xs/sm/md/lg` `ring-1` `ring-2` |
+| 其它 | `relative` `absolute` `fixed` `sticky` `top-0` `right-0` `bottom-0` `left-0` `inset-0` `z-0/10/20` `overflow-hidden` `overflow-x-auto` `overflow-y-auto` `cursor-pointer` `opacity-50/60/70` `transition-colors` `space-y-1/2/3/4` `divide-y` `sr-only` `not-sr-only` `select-none` `pointer-events-none` `align-middle` `align-top` `list-disc` `list-none` |
+
+不在清单里的写法（`mt-13`、`w-[37%]`、`bg-black`、`text-emerald-600`…）**不会生成也不会报错**，属于静默失效。
+这类需求请用 `style="…"` 或插件自带 CSS（用 `var(--primary)` / `var(--border)` / `var(--radius)` 等设计变量，自动跟随亮暗）。
