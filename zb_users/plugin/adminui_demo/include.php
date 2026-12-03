@@ -1,9 +1,10 @@
 <?php
+
 if (!defined('ZBP_PATH')) {
     exit('Access denied');
 }
 
-/**
+/*
  * AdminUIDemo — 新后台 UI 组件演示插件
  *
  * 演示新后台（Tailwind 现代化改造后）下插件可用的全部界面元素：
@@ -33,7 +34,9 @@ function ActivePlugin_adminui_demo()
 }
 
 /**
- * 左侧菜单：在「插件管理」分组下加一个入口
+ * 左侧菜单：在「插件管理」分组下加一个入口.
+ *
+ * @param mixed $leftmenus
  */
 function adminui_demo_LeftMenu(&$leftmenus)
 {
@@ -46,12 +49,14 @@ function adminui_demo_LeftMenu(&$leftmenus)
         'nav_adminui_demo',                        // <li> id
         'aAlmaAdminUIDemo',                             // <a> id（配合 ActiveLeftMenu 高亮）
         '',
-        'icon-star-fill'                                // icon 字体类名
+        'icon-star-fill',                                // icon 字体类名
     );
 }
 
 /**
- * 顶部菜单
+ * 顶部菜单.
+ *
+ * @param mixed $topmenus
  */
 function adminui_demo_TopMenu(&$topmenus)
 {
@@ -63,12 +68,12 @@ function adminui_demo_TopMenu(&$topmenus)
         $zbp->host . 'zb_users/plugin/adminui_demo/main.php',
         '_self',
         '',
-        'icon-star-fill'
+        'icon-star-fill',
     );
 }
 
 /**
- * 文章管理页右上角子菜单（MakeSubMenu 输出 span.m-left / span.m-right，兼容桥已定义样式）
+ * 文章管理页右上角子菜单（MakeSubMenu 输出 span.m-left / span.m-right，兼容桥已定义样式）.
  */
 function adminui_demo_ArticleSubMenu()
 {
@@ -81,12 +86,12 @@ function adminui_demo_ArticleSubMenu()
         '',
         '',
         '',
-        'icon-star-fill'
+        'icon-star-fill',
     );
 }
 
 /**
- * 页面管理页子菜单（演示 m-left）
+ * 页面管理页子菜单（演示 m-left）.
  */
 function adminui_demo_PageSubMenu()
 {
@@ -99,7 +104,7 @@ function adminui_demo_PageSubMenu()
         '',
         '',
         '',
-        'icon-star-fill'
+        'icon-star-fill',
     );
 }
 

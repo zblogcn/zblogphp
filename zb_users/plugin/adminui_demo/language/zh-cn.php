@@ -1,8 +1,10 @@
 <?php
+
 if (!defined('ZBP_PATH')) {
     exit('Access denied');
 }
-return array(
+
+return [
     'nav_name' => '界面演示',
     'page_title' => '后台界面组件演示',
     'page_subtitle' => '新后台 UI（Tailwind 现代化）下插件可用的全部界面元素示例',
@@ -106,4 +108,4 @@ return array(
     'badge_off' => '已停用',
     'badge_draft' => '草稿',
     'badge_tag' => '标签',
-);
+];

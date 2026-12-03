@@ -1,8 +1,10 @@
 <?php
+
 if (!defined('ZBP_PATH')) {
     exit('Access denied');
 }
-return array(
+
+return [
     'nav_name' => 'UI Demo',
     'page_title' => 'Admin UI Components Demo',
     'page_subtitle' => 'All UI elements available to plugins under the new Tailwind admin UI',
@@ -106,4 +108,4 @@ return array(
     'badge_off' => 'Disabled',
     'badge_draft' => 'Draft',
     'badge_tag' => 'Tag',
-);
+];

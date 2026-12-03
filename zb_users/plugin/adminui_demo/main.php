@@ -1,11 +1,12 @@
 <?php
 require '../../../zb_system/function/c_system_base.php';
+
 require '../../../zb_system/function/c_system_admin.php';
 
 $zbp->Load();
 
 // 未登录直接访问管理页时，跳转登录页而不是报错误 6
-if ($zbp->user->ID == 0) {
+if (0 == $zbp->user->ID) {
     Redirect($zbp->host . 'zb_system/login.php');
 }
 
@@ -13,13 +14,15 @@ if ($zbp->user->ID == 0) {
 $action = 'root';
 if (!$zbp->CheckRights($action)) {
     $zbp->ShowError(6);
-    die();
+
+    exit;
 }
 
 // 插件未启用时禁止访问管理页，报错误 48
 if (!$zbp->CheckPlugin('adminui_demo')) {
     $zbp->ShowError(48);
-    die();
+
+    exit;
 }
 
 $blogtitle = $zbp->lang['adminui_demo']['page_title'];
@@ -28,12 +31,12 @@ $blogtitle = $zbp->lang['adminui_demo']['page_title'];
 
 // ---- 表单提交处理（CSRF：CheckIsRefererValid + 隐藏域 csrfToken，字段名与旧版保持一致）----
 $cfg = $zbp->Config('adminui_demo');
-if (count($_POST) > 0 && GetVars('demo_submit', 'POST') == '1') {
+if (count($_POST) > 0 && '1' == GetVars('demo_submit', 'POST')) {
     CheckIsRefererValid();
     $cfg->demo_text = GetVars('demo_text', 'POST');
     $cfg->demo_select = GetVars('demo_select', 'POST');
     $cfg->demo_radio = GetVars('demo_radio', 'POST');
-    $cfg->demo_enabled = (GetVars('demo_enabled', 'POST') == '1') ? '1' : '0';
+    $cfg->demo_enabled = ('1' == GetVars('demo_enabled', 'POST')) ? '1' : '0';
     $cfg->demo_intro = GetVars('demo_intro', 'POST');
     $zbp->SaveConfig('adminui_demo');
     $zbp->SetHint('good');
@@ -43,9 +46,10 @@ if (count($_POST) > 0 && GetVars('demo_submit', 'POST') == '1') {
 $demoLang = $zbp->lang['adminui_demo'];
 
 // 真实站点数据：最新文章（表格与时间线共用）
-$demo_posts = $zbp->GetPostList(null, array(array('=', 'log_Type', 0)), array('log_ID' => 'DESC'), 8);
+$demo_posts = $zbp->GetPostList(null, [['=', 'log_Type', 0]], ['log_ID' => 'DESC'], 8);
 
 require $blogpath . 'zb_system/admin/admin_header.php';
+
 require $blogpath . 'zb_system/admin/admin_top.php';
 ?>
 <div id="divMain">
@@ -269,9 +273,15 @@ require $blogpath . 'zb_system/admin/admin_top.php';
               <div>
                 <label for="demo_select" class="block text-sm font-medium text-admin-text"><?php echo $demoLang['field_select']; ?></label>
                 <select name="demo_select" id="demo_select" class="mt-1 w-full rounded-md border-admin-border text-sm text-admin-text shadow-xs">
-                  <option value="a" <?php if ($cfg->demo_select == 'a') { echo 'selected="selected"'; } ?>>Option A</option>
-                  <option value="b" <?php if ($cfg->demo_select == 'b') { echo 'selected="selected"'; } ?>>Option B</option>
-                  <option value="c" <?php if ($cfg->demo_select == 'c') { echo 'selected="selected"'; } ?>>Option C</option>
+                  <option value="a" <?php if ('a' == $cfg->demo_select) {
+                      echo 'selected="selected"';
+                  } ?>>Option A</option>
+                  <option value="b" <?php if ('b' == $cfg->demo_select) {
+                      echo 'selected="selected"';
+                  } ?>>Option B</option>
+                  <option value="c" <?php if ('c' == $cfg->demo_select) {
+                      echo 'selected="selected"';
+                  } ?>>Option C</option>
                 </select>
               </div>
               <div class="sm:col-span-2">
@@ -292,11 +302,15 @@ require $blogpath . 'zb_system/admin/admin_top.php';
                 <legend class="sr-only"><?php echo $demoLang['field_radio']; ?></legend>
                 <label for="demo_radio_a" class="flex items-center justify-between gap-4 rounded border border-admin-border bg-card p-3 text-sm font-medium shadow-sm transition-colors hover:bg-admin-bg has-checked:border-blue-600 has-checked:ring-1 has-checked:ring-blue-600">
                   <p class="text-admin-text"><?php echo $demoLang['radio_a']; ?></p>
-                  <input type="radio" name="demo_radio" value="a" id="demo_radio_a" class="sr-only" <?php if ($cfg->demo_radio == 'a') { echo 'checked="checked"'; } ?> />
+                  <input type="radio" name="demo_radio" value="a" id="demo_radio_a" class="sr-only" <?php if ('a' == $cfg->demo_radio) {
+                      echo 'checked="checked"';
+                  } ?> />
                 </label>
                 <label for="demo_radio_b" class="flex items-center justify-between gap-4 rounded border border-admin-border bg-card p-3 text-sm font-medium shadow-sm transition-colors hover:bg-admin-bg has-checked:border-blue-600 has-checked:ring-1 has-checked:ring-blue-600">
                   <p class="text-admin-text"><?php echo $demoLang['radio_b']; ?></p>
-                  <input type="radio" name="demo_radio" value="b" id="demo_radio_b" class="sr-only" <?php if ($cfg->demo_radio == 'b') { echo 'checked="checked"'; } ?> />
+                  <input type="radio" name="demo_radio" value="b" id="demo_radio_b" class="sr-only" <?php if ('b' == $cfg->demo_radio) {
+                      echo 'checked="checked"';
+                  } ?> />
                 </label>
               </fieldset>
 
@@ -316,7 +330,9 @@ require $blogpath . 'zb_system/admin/admin_top.php';
 
               <div class="flex flex-wrap items-center gap-4">
                 <label for="demo_enabled" class="relative inline-block h-8 w-14 rounded-full bg-admin-border transition-colors has-checked:bg-green-500">
-                  <input type="checkbox" name="demo_enabled" id="demo_enabled" value="1" class="peer sr-only" <?php if ($cfg->demo_enabled == '1') { echo 'checked="checked"'; } ?> />
+                  <input type="checkbox" name="demo_enabled" id="demo_enabled" value="1" class="peer sr-only" <?php if ('1' == $cfg->demo_enabled) {
+                      echo 'checked="checked"';
+                  } ?> />
                   <span class="absolute inset-y-0 start-0 m-1 size-6 rounded-full bg-card transition-[inset-inline-start] peer-checked:start-6"></span>
                 </label>
                 <span class="text-sm font-medium text-admin-text"><?php echo $demoLang['field_enabled']; ?></span>
@@ -352,7 +368,7 @@ require $blogpath . 'zb_system/admin/admin_top.php';
                 <td class="px-3 py-2 whitespace-nowrap"><a href="<?php echo $post->Url; ?>" target="_blank"><?php echo htmlspecialchars($post->Title); ?></a></td>
                 <td class="px-3 py-2 whitespace-nowrap"><?php echo htmlspecialchars($post->Author->Name); ?></td>
                 <td class="px-3 py-2 whitespace-nowrap">
-                  <?php if ($post->Status == 0) { ?>
+                  <?php if (0 == $post->Status) { ?>
                   <span class="rounded-full bg-admin-accent/15 px-2.5 py-0.5 text-xs font-medium text-admin-accent"><?php echo $post->StatusName; ?></span>
                   <?php } else { ?>
                   <span class="rounded-full bg-admin-bg px-2.5 py-0.5 text-xs font-medium text-admin-muted"><?php echo $post->StatusName; ?></span>
@@ -669,7 +685,12 @@ require $blogpath . 'zb_system/admin/admin_top.php';
       <section id="sec-timelines" class="scroll-mt-20 rounded-lg border border-admin-border bg-card p-6">
         <h2 class="text-base font-semibold text-admin-text"><?php echo $demoLang['sec_timelines']; ?></h2>
         <ol class="relative mt-4 space-y-8 before:absolute before:-ms-px before:h-full before:w-0.5 before:rounded-full before:bg-admin-bg">
-          <?php $demo_tl_i = 0; foreach ($demo_posts as $post) { $demo_tl_i++; if ($demo_tl_i > 3) { break; } ?>
+          <?php $demo_tl_i = 0;
+          foreach ($demo_posts as $post) {
+              ++$demo_tl_i;
+              if ($demo_tl_i > 3) {
+                  break;
+              } ?>
           <li class="relative -ms-1.5 flex items-start gap-4">
             <span class="size-3 shrink-0 rounded-full bg-admin-primary"></span>
             <div class="-mt-2">
