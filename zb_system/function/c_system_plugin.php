@@ -25,10 +25,10 @@ define('PLUGIN_EXITSIGNAL_BREAK', 'break');
  */
 define('PLUGIN_EXITSIGNAL_GOTO', 'goto');
 
-//定义总插件激活列表
+// 定义总插件激活列表
 $GLOBALS['plugins'] = [];
 
-//定义总接口列表，1.5版启用，逐渐过度到hooks
+// 定义总接口列表，1.5版启用，逐渐过度到hooks
 $GLOBALS['hooks'] = [];
 $GLOBALS['hooks_addition'] = [];
 
@@ -138,10 +138,6 @@ function RemovePluginFilter($strPluginFilter)
 /**
  * 设置插件自身信号.
  *
- * @param $plugname
- * @param $functionname
- * @param $signal
- *
  * @return bool
  */
 function SetPluginSignal($plugname, $functionname, $signal = PLUGIN_EXITSIGNAL_NONE)
@@ -159,9 +155,6 @@ function SetPluginSignal($plugname, $functionname, $signal = PLUGIN_EXITSIGNAL_N
 
 /**
  * 获取插件自身信号.
- *
- * @param $plugname
- * @param $functionname
  *
  * @return string or null
  */
@@ -477,8 +470,8 @@ function SetFilterPluginAddition($plugname, $key, $value)
     return false;
 }
 
-//###############################################################################################################
-//<c_system_dubug,c_system_common里的接口>
+// ###############################################################################################################
+// <c_system_dubug,c_system_common里的接口>
 
 /*
 '**************************************************<
@@ -557,8 +550,8 @@ DefinePluginFilter('Filter_Plugin_Http_Request_Convert_To_Global');
  */
 DefinePluginFilter('Filter_Plugin_Logs');
 
-//###############################################################################################################
-//<DbSql类里的接口>
+// ###############################################################################################################
+// <DbSql类里的接口>
 
 /*
 '**************************************************<
@@ -571,8 +564,8 @@ DefinePluginFilter('Filter_Plugin_Logs');
  */
 DefinePluginFilter('Filter_Plugin_DbSql_Filter');
 
-//###############################################################################################################
-//<ZBP类里的接口>
+// ###############################################################################################################
+// <ZBP类里的接口>
 
 /*
 '**************************************************<
@@ -794,8 +787,8 @@ DefinePluginFilter('Filter_Plugin_Zbp_Terminate');
  */
 DefinePluginFilter('Filter_Plugin_Zbp_CheckSiteClosed');
 
-//###############################################################################################################
-//<前台view,index>
+// ###############################################################################################################
+// <前台view,index>
 
 /*
 '**************************************************<
@@ -881,8 +874,8 @@ DefinePluginFilter('Filter_Plugin_Feed_Begin');
  */
 DefinePluginFilter('Filter_Plugin_Feed_End');
 
-//###############################################################################################################
-//<cmd.php里的接口>
+// ###############################################################################################################
+// <cmd.php里的接口>
 
 /*
 '**************************************************<
@@ -939,8 +932,8 @@ DefinePluginFilter('Filter_Plugin_Cmd_Redirect');
  */
 DefinePluginFilter('Filter_Plugin_Misc_Begin');
 
-//###############################################################################################################
-//<后台管理里的接口>
+// ###############################################################################################################
+// <后台管理里的接口>
 
 /*
 '**************************************************<
@@ -1057,7 +1050,6 @@ DefinePluginFilter('Filter_Plugin_Admin_Footer');
 '**************************************************>
  */
 DefinePluginFilter('Filter_Plugin_Admin2_ActionInfo');
-
 
 /*
 '**************************************************<
@@ -1642,8 +1634,8 @@ DefinePluginFilter('Filter_Plugin_OutputOptionItemsOfTemplate');
  */
 DefinePluginFilter('Filter_Plugin_OutputOptionItemsOfCommon');
 
-//###############################################################################################################
-//<c_system_event.php里的接口>
+// ###############################################################################################################
+// <c_system_event.php里的接口>
 /*
 '**************************************************<
 '类型:Filter
@@ -2271,8 +2263,8 @@ DefinePluginFilter('Filter_Plugin_DisablePlugin');
  */
 DefinePluginFilter('Filter_Plugin_BatchPost');
 
-//###############################################################################################################
-//<lib类里的接口>
+// ###############################################################################################################
+// <lib类里的接口>
 
 /*
 '**************************************************<
@@ -2692,7 +2684,7 @@ DefinePluginFilter('Filter_Plugin_Module_Save');
 '**************************************************>
  */
 DefinePluginFilter('Filter_Plugin_Member_Avatar');
-//修正一个名字错误，以后版本应删除
+// 修正一个名字错误，以后版本应删除
 $GLOBALS['hooks']['Filter_Plugin_Mebmer_Avatar'] = &$GLOBALS['hooks']['Filter_Plugin_Member_Avatar'];
 
 /*
@@ -2846,9 +2838,9 @@ DefinePluginFilter('Filter_Plugin_Template_Display');
 '调用:未启用
 '**************************************************
  */
-//DefinePluginFilter('Filter_Plugin_Template_MakeTemplatetags');
+// DefinePluginFilter('Filter_Plugin_Template_MakeTemplatetags');
 
-//<大数据操作相关>
+// <大数据操作相关>
 
 /*
 '**************************************************<
@@ -2905,7 +2897,7 @@ DefinePluginFilter('Filter_Plugin_LargeData_CountTagArray');
  */
 DefinePluginFilter('Filter_Plugin_LargeData_GetList');
 
-//<其它杂项接口>
+// <其它杂项接口>
 
 /*
 '**************************************************<
@@ -2929,8 +2921,8 @@ DefinePluginFilter('Filter_Plugin_Xmlrpc_Begin');
  */
 DefinePluginFilter('Filter_Plugin_CSP_Backend');
 
-//###############################################################################################################
-//<api里的接口>
+// ###############################################################################################################
+// <api里的接口>
 
 /*
 '**************************************************<
