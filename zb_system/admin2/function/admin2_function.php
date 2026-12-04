@@ -236,6 +236,9 @@ function zbp_admin2_GetActionInfo($action, $extra = null)
             break;
     }
 
+    // 插件自定义 act 内容槽：按需填充 $main 的 Title/Header/Content 等
+    HookFilterPlugin('Filter_Plugin_Admin2_ActionInfo', $action, $main);
+
     // 返回原 SubMenu 接口设置的菜单
     $main->SubMenu = zbp_admin2_GenSubMenu($action);
 

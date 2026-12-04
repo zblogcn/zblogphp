@@ -1050,6 +1050,18 @@ DefinePluginFilter('Filter_Plugin_Admin_Footer');
 /*
 '**************************************************<
 '类型:Filter
+'名称:Filter_Plugin_Admin2_ActionInfo
+'参数:$action, $main
+'说明:admin2 自定义后台动作内容槽，插件按需填充 ActionInfo
+'调用:zb_system/admin2/function/admin2_function.php
+'**************************************************>
+ */
+DefinePluginFilter('Filter_Plugin_Admin2_ActionInfo');
+
+
+/*
+'**************************************************<
+'类型:Filter
 '名称:Filter_Plugin_Admin_LeftMenu
 '参数:&$leftmenus
 '说明:定义后台左侧栏接口
