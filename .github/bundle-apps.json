@@ -10,6 +10,11 @@
       "name": "UEditor",
       "source": "download",
       "url": "https://github.com/wdssmq/zbp_UEditor/releases/download/v1.7.0/UEditor_1.7.0_2022-09-15.zba"
+    },
+    {
+      "name": "Gravatar",
+      "source": "download",
+      "url": "https://github.com/wdssmq/zbp_Gravatar/releases/download/v1.5.0/Gravatar_1.5.0_2026-12-04.zba"
     }
   ]
 }
