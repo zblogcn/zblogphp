@@ -1,4 +1,4 @@
-<?php exit(); ?>
+<?php exit; ?>
 <script {if isset($main.Js_Nonce)}nonce="{$main.Js_Nonce}"{/if}>
     {if strpos($main.HeaderIcon, '/')!==false}AddHeaderIcon("{$main.HeaderIcon}");{/if}
     {if strpos($main.HeaderIcon, '/')===false}AddHeaderFontIcon("{$main.HeaderIcon}");{/if}
