@@ -96,7 +96,7 @@ Z-BlogPHP CLI 安装器
     --site-name="我的站点" --admin-user=admin
 
 参数:
-  --db-type        sqlite3、pdo_sqlite、mysqli、pdo_mysql、pgsql 或 pdo_postgresql
+  --db-type        sqlite3、pdo_sqlite、mysqli、pdo_mysql、postgresql 或 pdo_postgresql
   --db-name        SQLite 文件名或 MySQL/PostgreSQL 数据库名；对于 SQLite 请留空以自动生成
   --db-server      数据库地址（SQLite 不需要）
   --db-port        数据库端口

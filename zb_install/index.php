@@ -220,6 +220,8 @@ switch ($zblogstep) {
         return false;
       };
 
+      $(".dbdetail:hidden input").prop("disabled", true);
+
     }
 
     $(function() {
