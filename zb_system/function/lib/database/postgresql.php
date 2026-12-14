@@ -3,38 +3,32 @@
 if (!defined('ZBP_PATH')) {
     exit('Access denied');
 }
+
 /**
  * PgSQL数据库操作类.
  */
 class Database__PostgreSQL implements Database__Interface
 {
-
     public $type = 'postgresql';
 
     public $version = '';
 
-    public $error = array();
+    public $error = [];
 
     /**
-     * @var string|null 数据库名前缀
+     * @var null|string 数据库名前缀
      */
-    public $dbpre = null;
-
-    protected $db = null; //数据库连接
-
-    private $isconnected = false; //是否已打开连接
-
-    private $ispersistent = false; //是否持久连接
+    public $dbpre;
 
     /**
-     * @var string|null 数据库名
+     * @var null|string 数据库名
      */
-    public $dbname = null;
+    public $dbname;
 
     /**
-     * @var DbSql|null DbSql实例
+     * @var null|DbSql DbSql实例
      */
-    public $sql = null;
+    public $sql;
 
     /**
      * @var string 字符集
@@ -44,7 +38,13 @@ class Database__PostgreSQL implements Database__Interface
     /**
      * @var string 字符排序
      */
-    public $collate = null;
+    public $collate;
+
+    protected $db; // 数据库连接
+
+    private $isconnected = false; // 是否已打开连接
+
+    private $ispersistent = false; // 是否持久连接
 
     /**
      * 构造函数，实例化$sql参数.
@@ -98,21 +98,21 @@ class Database__PostgreSQL implements Database__Interface
 
         if (!$db_link) {
             return false;
-        } else {
-            $this->db = $db_link;
-            $this->dbpre = $array[4];
-            $this->dbname = $array[3];
-            $v = pg_version($db_link);
-            if (isset($v['client'])) {
-                $this->version = $v['client'];
-            }
-            if (isset($v['server'])) {
-                $this->version = $v['server'];
-            }
-
-            $this->isconnected = true;
-            return true;
         }
+        $this->db = $db_link;
+        $this->dbpre = $array[4];
+        $this->dbname = $array[3];
+        $v = pg_version($db_link);
+        if (isset($v['client'])) {
+            $this->version = $v['client'];
+        }
+        if (isset($v['server'])) {
+            $this->version = $v['server'];
+        }
+
+        $this->isconnected = true;
+
+        return true;
     }
 
     /**
@@ -131,10 +131,10 @@ class Database__PostgreSQL implements Database__Interface
 
         $this->isconnected = true;
 
-        $isExists = @$this->Query("select count(*) from pg_catalog.pg_database where datname = '$dbpgsql_name';");
+        $isExists = @$this->Query("select count(*) from pg_catalog.pg_database where datname = '{$dbpgsql_name}';");
         $hasDB = false;
         if (is_array($isExists) && is_array($isExists[0]) && isset($isExists[0]['count'])) {
-            if ($isExists[0]['count'] != '0') {
+            if ('0' != $isExists[0]['count']) {
                 $hasDB = true;
             }
         }
@@ -145,6 +145,7 @@ class Database__PostgreSQL implements Database__Interface
 
         $r = @pg_query($this->db, $this->sql->Filter('CREATE DATABASE ' . $dbpgsql_name));
         $this->LogsError();
+
         return true;
     }
 
@@ -157,8 +158,9 @@ class Database__PostgreSQL implements Database__Interface
             return;
         }
         $this->isconnected = false;
-        if ($this->ispersistent == true) {
+        if (true == $this->ispersistent) {
             $this->db = null;
+
             return;
         }
         if (is_resource($this->db)) {
@@ -177,16 +179,16 @@ class Database__PostgreSQL implements Database__Interface
         return $this->QueryMulti($s);
     }
 
-    //错别字函数，历史原因保留下来
+    // 错别字函数，历史原因保留下来
 
     public function QueryMulti($s)
     {
         $result = false;
-        //$a=explode(';',str_replace('%pre%', $this->dbpre,$s));
+        // $a=explode(';',str_replace('%pre%', $this->dbpre,$s));
         $a = explode(';', $s);
         foreach ($a as $s) {
             $s = trim($s);
-            if ($s != '') {
+            if ('' != $s) {
                 $result = pg_query($this->db, $this->sql->Filter($s));
                 $this->LogsError();
             }
@@ -204,16 +206,16 @@ class Database__PostgreSQL implements Database__Interface
      */
     public function Query($query)
     {
-        //$query=str_replace('%pre%', $this->dbpre, $query);
+        // $query=str_replace('%pre%', $this->dbpre, $query);
         $results = @pg_query($this->db, $this->sql->Filter($query));
 
         $st = pg_result_status($results);
-        if ($st == PGSQL_BAD_RESPONSE || $st == PGSQL_NONFATAL_ERROR || $st == PGSQL_FATAL_ERROR) {
+        if (PGSQL_BAD_RESPONSE == $st || PGSQL_NONFATAL_ERROR == $st || PGSQL_FATAL_ERROR == $st) {
             trigger_error(pg_result_error($results), E_USER_NOTICE);
         }
 
         $this->LogsError();
-        $data = array();
+        $data = [];
 
         if (!is_resource($results) && !is_object($results)) {
             return $data;
@@ -236,9 +238,10 @@ class Database__PostgreSQL implements Database__Interface
      */
     public function Update($query)
     {
-        //$query=str_replace('%pre%', $this->dbpre, $query);
+        // $query=str_replace('%pre%', $this->dbpre, $query);
         $r = pg_query($this->db, $this->sql->Filter($query));
         $this->LogsError();
+
         return $r;
     }
 
@@ -251,9 +254,10 @@ class Database__PostgreSQL implements Database__Interface
      */
     public function Delete($query)
     {
-        //$query=str_replace('%pre%', $this->dbpre, $query);
+        // $query=str_replace('%pre%', $this->dbpre, $query);
         $r = pg_query($this->db, $this->sql->Filter($query));
         $this->LogsError();
+
         return $r;
     }
 
@@ -266,38 +270,45 @@ class Database__PostgreSQL implements Database__Interface
      */
     public function Insert($query)
     {
-        //$query=str_replace('%pre%', $this->dbpre, $query);
+        // $query=str_replace('%pre%', $this->dbpre, $query);
         pg_query($this->db, $this->sql->Filter($query));
         $this->LogsError();
         $id = null;
-        if (preg_match('/[\s]*INSERT[\s]+INTO[\s]+([\S]+)[\s]+/i', $query, $m) == 1) {
+        if (1 == preg_match('/[\s]*INSERT[\s]+INTO[\s]+([\S]+)[\s]+/i', $query, $m)) {
             $seq = $m[1];
-            $seq = str_replace(array('"',"'"), '', $seq) . '_seq';
+            $seq = str_replace(['"', "'"], '', $seq) . '_seq';
             $query = "select currval('{$seq}'::regclass)";
             $r = pg_query($this->db, $query);
             $id = (int) pg_fetch_result($r, 0, 0);
         }
+
         return $id;
     }
 
     /**
+     * @param null|mixed $table
+     *
      * @return int
      */
     public function GetInsertId($table = null)
     {
         $seq = $table;
-        $seq = str_replace(array('"',"'"), '', $seq) . '_seq';
+        $seq = str_replace(['"', "'"], '', $seq) . '_seq';
         $query = "select currval('{$seq}'::regclass)";
         $r = pg_query($this->db, $query);
-        $id = (int) pg_fetch_result($r, 0, 0);
-        return $id;
+
+        return (int) pg_fetch_result($r, 0, 0);
     }
 
     /**
      * 新建表.
      *
-     * @param string $tablename 表名
-     * @param array  $datainfo  表结构
+     * @param string     $tablename 表名
+     * @param array      $datainfo  表结构
+     * @param mixed      $table
+     * @param null|mixed $engine
+     * @param null|mixed $charset
+     * @param null|mixed $collate
      */
     public function CreateTable($table, $datainfo, $engine = null, $charset = null, $collate = null)
     {
@@ -338,21 +349,13 @@ class Database__PostgreSQL implements Database__Interface
         $c = (int) current($b);
         if ($c > 0) {
             return true;
-        } else {
-            return false;
         }
-    }
 
-    protected function LogsError()
-    {
-        $e = pg_last_error($this->db);
-        if (!empty($e)) {
-            $this->error[] = array(PGSQL_BAD_RESPONSE, $e);
-        }
+        return false;
     }
 
     /**
-     * 事务处理
+     * 事务处理.
      *
      * @param string $query 指令
      *
@@ -377,13 +380,21 @@ class Database__PostgreSQL implements Database__Interface
         $table = strtolower($table);
         $field = strtolower($field);
         ZbpErrorControl::SuspendErrorHook();
-        $s = "SELECT * FROM information_schema.columns WHERE table_schema = 'public' AND table_name = '$table' AND column_name = '$field'";
+        $s = "SELECT * FROM information_schema.columns WHERE table_schema = 'public' AND table_name = '{$table}' AND column_name = '{$field}'";
         $r = @$this->Query($s);
         ZbpErrorControl::ResumeErrorHook();
-        if (is_array($r) && count($r) == 0) {
+        if (is_array($r) && 0 == count($r)) {
             return false;
         }
+
         return true;
     }
 
+    protected function LogsError()
+    {
+        $e = pg_last_error($this->db);
+        if (!empty($e)) {
+            $this->error[] = [PGSQL_BAD_RESPONSE, $e];
+        }
+    }
 }

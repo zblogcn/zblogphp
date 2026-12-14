@@ -3,38 +3,32 @@
 if (!defined('ZBP_PATH')) {
     exit('Access denied');
 }
+
 /**
  * pdo_SQLite数据库操作类.
  */
 class Database__PDO_PostgreSQL implements Database__Interface
 {
-
     public $type = 'postgresql';
 
     public $version = '';
 
-    public $error = array();
+    public $error = [];
 
     /**
-     * @var string|null 数据库名前缀
+     * @var null|string 数据库名前缀
      */
-    public $dbpre = null;
-
-    protected $db = null; //数据库连接实例
-
-    private $isconnected = false; //是否已打开连接
-
-    private $ispersistent = false; //是否持久连接
+    public $dbpre;
 
     /**
-     * @var string|null 数据库名
+     * @var null|string 数据库名
      */
-    public $dbname = null;
+    public $dbname;
 
     /**
-     * @var DbSql|null DbSql实例
+     * @var null|DbSql DbSql实例
      */
-    public $sql = null;
+    public $sql;
 
     /**
      * @var 字符集
@@ -44,7 +38,13 @@ class Database__PDO_PostgreSQL implements Database__Interface
     /**
      * @var 字符排序
      */
-    public $collate = null;
+    public $collate;
+
+    protected $db; // 数据库连接实例
+
+    private $isconnected = false; // 是否已打开连接
+
+    private $ispersistent = false; // 是否持久连接
 
     /**
      * 构造函数，实例化$sql参数.
@@ -55,8 +55,6 @@ class Database__PDO_PostgreSQL implements Database__Interface
     }
 
     /**
-     * @param $s
-     *
      * @return string
      */
     public function EscapeString($s)
@@ -91,7 +89,7 @@ class Database__PDO_PostgreSQL implements Database__Interface
         if (false == $this->ispersistent) {
             $db_link = new PDO($s);
         } else {
-            $db_link = new PDO($s, null, null, array(PDO::ATTR_PERSISTENT => true));
+            $db_link = new PDO($s, null, null, [PDO::ATTR_PERSISTENT => true]);
         }
         $this->db = $db_link;
         $this->dbpre = $array[4];
@@ -99,9 +97,10 @@ class Database__PDO_PostgreSQL implements Database__Interface
         $myver = $this->db->getAttribute(PDO::ATTR_SERVER_VERSION);
         $this->version = SplitAndGet($myver, '-', 0);
         $this->db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_SILENT);
-        //$this->db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        // $this->db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
         $this->isconnected = true;
+
         return true;
     }
 
@@ -119,25 +118,26 @@ class Database__PDO_PostgreSQL implements Database__Interface
         $this->db = $db_link;
         $this->dbname = $dbpgsql_name;
 
-        //$db_link->query("SET client_encoding='UTF-8';");
+        // $db_link->query("SET client_encoding='UTF-8';");
         $this->isconnected = true;
 
-        $isExists = @$this->Query("select count(*) from pg_catalog.pg_database where datname = '$dbpgsql_name';");
+        $isExists = @$this->Query("select count(*) from pg_catalog.pg_database where datname = '{$dbpgsql_name}';");
         $hasDB = false;
         if (is_array($isExists) && is_array($isExists[0]) && isset($isExists[0]['count'])) {
-            if ($isExists[0]['count'] == '0') {
+            if ('0' == $isExists[0]['count']) {
                 $hasDB = false;
             } else {
                 $hasDB = true;
             }
         }
 
-        if ($hasDB == true) {
+        if (true == $hasDB) {
             return true;
         }
 
         $r = $this->db->exec($this->sql->Filter('CREATE DATABASE ' . $dbpgsql_name));
         $this->LogsError();
+
         return true;
     }
 
@@ -155,24 +155,22 @@ class Database__PDO_PostgreSQL implements Database__Interface
 
     /**
      * 执行多行SQL语句.
-     *
-     * @param $s
      */
     public function QueryMulit($s)
     {
         return $this->QueryMulti($s);
     }
 
-    //错别字函数，历史原因保留下来
+    // 错别字函数，历史原因保留下来
 
     public function QueryMulti($s)
     {
         $result = false;
-        //$a=explode(';',str_replace('%pre%', $this->dbpre, $s));
+        // $a=explode(';',str_replace('%pre%', $this->dbpre, $s));
         $a = explode(';', $s);
         foreach ($a as $s) {
             $s = trim($s);
-            if ($s != '') {
+            if ('' != $s) {
                 $result = $this->db->exec($this->sql->Filter($s));
                 $this->LogsError();
             }
@@ -182,96 +180,91 @@ class Database__PDO_PostgreSQL implements Database__Interface
     }
 
     /**
-     * @param $query
-     *
      * @return array
      */
     public function Query($query)
     {
-        //$query=str_replace('%pre%', $this->dbpre, $query);
+        // $query=str_replace('%pre%', $this->dbpre, $query);
         // 遍历出来
         $results = $this->db->query($this->sql->Filter($query));
         $e = trim($this->db->errorCode(), '0');
-        if ($e != '') {
+        if ('' != $e) {
             trigger_error(implode(' ', $this->db->errorInfo()), E_USER_NOTICE);
         }
         $this->LogsError();
-        //fetch || fetchAll
+        // fetch || fetchAll
         if (is_object($results)) {
             return $results->fetchAll();
-        } else {
-            return array($results);
         }
+
+        return [$results];
     }
 
     /**
-     * @param $query
-     *
      * @return bool|pgsql_result
      */
     public function Update($query)
     {
-        //$query=str_replace('%pre%', $this->dbpre, $query);
+        // $query=str_replace('%pre%', $this->dbpre, $query);
         $r = $this->db->query($this->sql->Filter($query));
         $this->LogsError();
+
         return $r;
     }
 
     /**
-     * @param $query
-     *
      * @return bool|pgsql_result
      */
     public function Delete($query)
     {
-        //$query=str_replace('%pre%', $this->dbpre, $query);
+        // $query=str_replace('%pre%', $this->dbpre, $query);
         $r = $this->db->query($this->sql->Filter($query));
         $this->LogsError();
+
         return $r;
     }
 
     /**
-     * @param $query
-     *
      * @return int
      */
     public function Insert($query)
     {
-        //$query=str_replace('%pre%', $this->dbpre, $query);
+        // $query=str_replace('%pre%', $this->dbpre, $query);
         $this->db->query($this->sql->Filter($query));
         $this->LogsError();
         $id = null;
-        if (preg_match('/[\s]*INSERT[\s]+INTO[\s]+([\S]+)[\s]+/i', $query, $m) == 1) {
+        if (1 == preg_match('/[\s]*INSERT[\s]+INTO[\s]+([\S]+)[\s]+/i', $query, $m)) {
             $seq = $m[1];
-            $seq = str_replace(array('"',"'"), '', $seq) . '_seq';
+            $seq = str_replace(['"', "'"], '', $seq) . '_seq';
             $id = $this->db->lastInsertId($seq);
         }
+
         return $id;
     }
 
     /**
+     * @param null|mixed $table
+     *
      * @return int
      */
     public function GetInsertId($table = null)
     {
         $seq = $table;
-        $seq = str_replace(array('"',"'"), '', $seq) . '_seq';
-        $id = $this->db->lastInsertId($seq);
-        return $id;
+        $seq = str_replace(['"', "'"], '', $seq) . '_seq';
+
+        return $this->db->lastInsertId($seq);
     }
 
     /**
-     * @param $table
-     * @param $datainfo
+     * @param null|mixed $engine
+     * @param null|mixed $charset
+     * @param null|mixed $collate
      */
     public function CreateTable($table, $datainfo, $engine = null, $charset = null, $collate = null)
     {
         $this->QueryMulit($this->sql->CreateTable($table, $datainfo));
     }
 
-    /**
-     * @param $table
-     */
     public function DelTable($table)
     {
         $table = str_replace('%pre%', $this->dbpre, $table);
@@ -279,8 +272,6 @@ class Database__PDO_PostgreSQL implements Database__Interface
     }
 
     /**
-     * @param $table
-     *
      * @return bool
      */
     public function ExistTable($table)
@@ -299,21 +290,13 @@ class Database__PDO_PostgreSQL implements Database__Interface
         $c = (int) current($b);
         if ($c > 0) {
             return true;
-        } else {
-            return false;
         }
-    }
 
-    protected function LogsError()
-    {
-        $e = trim($this->db->errorCode(), '0');
-        if ($e != '') {
-            $this->error[] = array($e, $this->db->errorInfo());
-        }
+        return false;
     }
 
     /**
-     * 事务处理
+     * 事务处理.
      *
      * @param string $query 指令
      *
@@ -321,13 +304,13 @@ class Database__PDO_PostgreSQL implements Database__Interface
      */
     public function Transaction($query)
     {
-        if (strcasecmp($query, 'begin') === 0) {
+        if (0 === strcasecmp($query, 'begin')) {
             return $this->db->beginTransaction();
         }
-        if (strcasecmp($query, 'commit') === 0) {
+        if (0 === strcasecmp($query, 'commit')) {
             return $this->db->commit();
         }
-        if (strcasecmp($query, 'rollback ') === 0) {
+        if (0 === strcasecmp($query, 'rollback ')) {
             return $this->db->rollBack();
         }
     }
@@ -346,13 +329,21 @@ class Database__PDO_PostgreSQL implements Database__Interface
         $table = strtolower($table);
         $field = strtolower($field);
         ZbpErrorControl::SuspendErrorHook();
-        $s = "SELECT * FROM information_schema.columns WHERE table_schema = 'public' AND table_name = '$table' AND column_name = '$field'";
+        $s = "SELECT * FROM information_schema.columns WHERE table_schema = 'public' AND table_name = '{$table}' AND column_name = '{$field}'";
         $r = @$this->Query($s);
         ZbpErrorControl::ResumeErrorHook();
-        if (is_array($r) && count($r) == 0) {
+        if (is_array($r) && 0 == count($r)) {
             return false;
         }
+
         return true;
     }
 
+    protected function LogsError()
+    {
+        $e = trim($this->db->errorCode(), '0');
+        if ('' != $e) {
+            $this->error[] = [$e, $this->db->errorInfo()];
+        }
+    }
 }
