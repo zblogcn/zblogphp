@@ -115,7 +115,7 @@ class Database__PDO_PostgreSQL implements Database__Interface
     public function CreateDB($dbpgsql_server, $dbpgsql_port, $dbpgsql_username, $dbpgsql_password, $dbpgsql_name)
     {
         $dbpgsql_name = strtolower($dbpgsql_name);
-        $db_link = new PDO('pgsql:host=' . $dbpgsql_server . ';port=' . $dbpgsql_port, $dbpgsql_username, $dbpgsql_password);
+        $db_link = new PDO('pgsql:host=' . $dbpgsql_server . ';port=' . $dbpgsql_port . ';dbname=' . $dbpgsql_name, $dbpgsql_username, $dbpgsql_password);
         $this->db = $db_link;
         $this->dbname = $dbpgsql_name;
 
@@ -133,7 +133,7 @@ class Database__PDO_PostgreSQL implements Database__Interface
         }
 
         if ($hasDB == true) {
-            return false;
+            return true;
         }
 
         $r = $this->db->exec($this->sql->Filter('CREATE DATABASE ' . $dbpgsql_name));

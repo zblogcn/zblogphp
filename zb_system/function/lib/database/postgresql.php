@@ -125,7 +125,7 @@ class Database__PostgreSQL implements Database__Interface
     public function CreateDB($dbpgsql_server, $dbpgsql_port, $dbpgsql_username, $dbpgsql_password, $dbpgsql_name)
     {
         $dbpgsql_name = strtolower($dbpgsql_name);
-        $s = "host={$dbpgsql_server} port={$dbpgsql_port} user={$dbpgsql_username} password={$dbpgsql_password} options='--client_encoding=UTF8'";
+        $s = "host={$dbpgsql_server} port={$dbpgsql_port} dbname={$dbpgsql_name} user={$dbpgsql_username} password={$dbpgsql_password} options='--client_encoding=UTF8'";
         $this->db = pg_connect($s);
         $this->dbname = $dbpgsql_name;
 
@@ -140,7 +140,7 @@ class Database__PostgreSQL implements Database__Interface
         }
 
         if ($hasDB) {
-            return false;
+            return true;
         }
 
         $r = @pg_query($this->db, $this->sql->Filter('CREATE DATABASE ' . $dbpgsql_name));
