@@ -1595,7 +1595,7 @@ function HasNameInString($s, $name)
  *  验证字符串是否符合正则表达式.
  *
  * @param string $source 字符串
- * @param string $para   正则表达式，可用[username]|[password]|[email]|[homepage]或自定义表达式
+ * @param string $para   正则表达式，可用[username]|[nickname]|[password]|[email]|[homepage]|[template]或自定义表达式
  *
  * @return bool
  */
@@ -1611,6 +1611,9 @@ function CheckRegExp($source, $para)
         $para = '/^([0-9a-zA-Z]([-.\w]*[0-9a-zA-Z])*@([0-9a-zA-Z][-\w]*\.)+[a-zA-Z]*)$/u';
     } elseif (false !== strpos($para, '[homepage]')) {
         $para = '/^[a-zA-Z]+:\/\/[a-zA-Z0-9\_\-\.\&\?\/:=#\x{4e00}-\x{9fa5}]+$/u';
+    } elseif (false !== strpos($para, '[template]')) {
+        // 模板名：相对标识符，允许 . 与 / 子目录，拒绝 . / .. 段、绝对路径、反斜杠、流包装器与控制字符。
+        $para = '/^(?!\/)(?!.*(?:^|\/)\.{1,2}(?:\/|$))[^\x00-\x1F\x2F\x5C\x7F:]+(?:\/[^\x00-\x1F\x2F\x5C\x7F:]+)*$/u';
     } elseif (!$para) {
         return false;
     }

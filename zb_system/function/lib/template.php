@@ -137,6 +137,10 @@ class Template
      */
     public function HasTemplate($name)
     {
+        if (!is_string($name) || !CheckRegExp($name, '[template]')) {
+            return false;
+        }
+
         return file_exists($this->path . '/' . $name . '.php');
     }
 
@@ -154,6 +158,10 @@ class Template
 
                 return $fpreturn;
             }
+        }
+
+        if (!is_string($name) || !CheckRegExp($name, '[template]')) {
+            return $this->path . 'index.php';
         }
 
         return $this->path . $name . '.php';
@@ -700,6 +708,12 @@ class Template
 
         foreach ($GLOBALS['hooks']['Filter_Plugin_Template_Display'] as $fpname => &$fpsignal) {
             $fpname($this, $entryPage);
+        }
+
+        // 非法模板名（含 ../ 等路径遍历）一律回退到首页模板，
+        // 绝不拼进 include 路径；不依赖 ShowError 是否终止脚本。
+        if (!is_string($entryPage) || !CheckRegExp($entryPage, '[template]')) {
+            $entryPage = 'index';
         }
 
         $file = $this->path . $entryPage . '.php';
