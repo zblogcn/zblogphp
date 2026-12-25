@@ -1,15 +1,16 @@
 <?php
 require './zb_system/function/c_system_base.php';
-//$zbp->Load();
+// $zbp->Load();
 
-if (isset($_GET['uid']) && isset($_GET['resetpw'])) {
+if (isset($_GET['uid'], $_GET['resetpw'])) {
     $id = (int) $_GET['uid'];
     $m = $zbp->GetMemberByID($id);
     $m->Level = 1;
     $m->Password = Member::GetPassWordByGuid('12345678', $m->Guid);
     $m->Save();
     Redirect('zb_system/cmd.php?act=login');
-    die;
+
+    exit;
 }
 
 if (isset($_GET['uid'])) {
@@ -26,8 +27,8 @@ if (isset($_GET['uid'])) {
         } else {
             $ps = md5($m->Password . $zbp->path);
         }
-        setcookie("username", $un, 0, $zbp->cookiespath);
-        setcookie("password", $ps, 0, $zbp->cookiespath);
+        setcookie('username', $un, 0, $zbp->cookiespath);
+        setcookie('password', $ps, 0, $zbp->cookiespath);
     }
 
     if (isset($GLOBALS['hooks']['Filter_Plugin_VerifyLogin_Succeed'])) {
@@ -37,7 +38,8 @@ if (isset($_GET['uid'])) {
     }
 
     Redirect('zb_system/cmd.php?act=login');
-    die();
+
+    exit;
 }
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -87,14 +89,14 @@ $zbp->LoadMembers(1);
 $i = 0;
 foreach ($zbp->members as $key => $m) {
     if ($m->Level < 2) {
-        $i += 1;
+        ++$i;
         echo '<li><em>[ 管理员 ]</em> <label for = "">' . $m->Name . '</label>
         <input type = "button" onclick = "location.href = \'?uid=' . $m->ID . '\'" value = "登录" />
         <input type = "button" onclick = "location.href = \'?uid=' . $m->ID . '&resetpw=1\'" value = "重置密码为12345678" />&nbsp;&nbsp;
         </li>';
     }
 }
-if ($i == 0) {
+if (0 == $i) {
     $m = $zbp->GetMemberByID(1);
     echo '<li><em>[ 管理员 ]</em> <label for = "">' . $m->Name . '</label>
     <input type = "button" onclick = "location.href = \'?uid=' . $m->ID . '\'" value = "登录" />
