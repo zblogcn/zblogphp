@@ -107,7 +107,11 @@ parse_str($s, $array);
 unset($array['step']);
 $s = '';
 foreach ($array as $key => $value) {
-    $s .= '&amp;' . $key . '=' . urlencode($value);
+  $key = FilterCorrectName((string)$key);
+  if ($key === '') {
+    continue;
+  }
+  $s .= '&amp;' . htmlspecialchars($key, ENT_QUOTES) . '=' . urlencode($value);
 }
 if ($zblogstep >= 3) {
     $s = '';
