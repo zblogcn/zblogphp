@@ -37,19 +37,19 @@ function api_post_get()
 
     if ($postId > 0) {
         $post = new Post();
-        // 判断 id 是否有效
         if ($post->LoadInfoByID($postId)) {
-            //if ($post->Type != ZC_POST_TYPE_PAGE) {
-            //}
+
             if ($post->Status != ZC_POST_STATUS_PUBLIC
                 && !($zbp->user->ID > 0 && $post->AuthorID == $zbp->user->ID)
             ) {
-                // 非公开内容（草稿或审核状态）仅作者本人（已登录）或拥有 all 权限者可读取；
-                // 作者被删除后 AuthorID 置为 0，匿名用户 ID 同为 0，仍需鉴权，不可匿名读取。
-                ApiCheckAuth(true, $post->TypeActions['all']);
+                if (!$zbp->CheckRights($post->TypeActions['all'])) {
+                    return array(
+                        'code' => 404,
+                        'message' => $GLOBALS['lang']['error']['97'],
+                    );
+                }
             }
             if ($post->Status == ZC_POST_STATUS_PUBLIC) {
-                // 默认为公开状态的文章/页面
                 ApiCheckAuth(false, $post->TypeActions['view']);
             }
 

@@ -27,22 +27,47 @@ function api_comment_get()
 
     if ($commentId > 0) {
         $comment = $zbp->GetCommentByID($commentId);
-        $array = ApiGetObjectArray(
-            $comment,
-            array(),
-            array(),
-            ApiGetAndFilterRelationQuery(
-                array(
-                    'Post' => array(),
-                    'Author' => array(
-                        'other_props' => array('Url', 'Template', 'Avatar', 'StaticName'),
-                        'remove_props' => array('Guid', 'Password', 'IP')
-                    ),
-                )
-            )
-        );
 
         if ($comment && $comment->ID != null) {
+            $post = $comment->Post;
+            $isAuthor = ($zbp->user->ID > 0 && $post->AuthorID == $zbp->user->ID);
+
+            if ($comment->IsChecking && !$zbp->CheckRights('CommentAll') && !$isAuthor) {
+                return array(
+                    'code' => 404,
+                    'message' => $GLOBALS['lang']['error']['97'],
+                );
+            }
+            if ($post->ID == 0) {
+                return array(
+                    'code' => 404,
+                    'message' => $GLOBALS['lang']['error']['97'],
+                );
+            }
+            if ($post->Status != ZC_POST_STATUS_PUBLIC && !$isAuthor) {
+                if (!$zbp->CheckRights($post->TypeActions['all'])) {
+                    return array(
+                        'code' => 404,
+                        'message' => $GLOBALS['lang']['error']['97'],
+                    );
+                }
+            }
+
+            $array = ApiGetObjectArray(
+                $comment,
+                array(),
+                array(),
+                ApiGetAndFilterRelationQuery(
+                    array(
+                        'Post' => array(),
+                        'Author' => array(
+                            'other_props' => array('Url', 'Template', 'Avatar', 'StaticName'),
+                            'remove_props' => array('Guid', 'Password', 'IP')
+                        ),
+                    )
+                )
+            );
+
             return array(
                 'data' => array('comment' => $array),
             );

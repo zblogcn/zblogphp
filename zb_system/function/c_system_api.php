@@ -555,6 +555,13 @@ function ApiGetObjectArray($object, $other_props = [], $remove_props = [], $with
             $remove_props[] = 'IP';
 
             break;
+        case 'Comment':
+            if (!$GLOBALS['zbp']->CheckRights('CommentAll')) {
+                $remove_props[] = 'Email';
+                $remove_props[] = 'IP';
+                $remove_props[] = 'Agent';
+            }
+            break;
         // ...
     }
 
