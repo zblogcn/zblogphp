@@ -2984,7 +2984,7 @@ function is_intranet_ip($check_ip)
         ) {
             return true;
         }
-        if ($ip[0] >= 0xFC00 && $ip[0] <= 0xFDFF) {
+        if (in_array(strtolower(substr($check_ip, 0, 2)), array('fc', 'fd'), true)) {
             return true;
         }
         if ((0 == $ip[0] && 0 == $ip[1] && 0 == $ip[2] && 0 == $ip[3] && 0 == $ip[4] && 0xFFFF == $ip[5])

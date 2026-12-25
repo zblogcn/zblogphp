@@ -259,6 +259,10 @@ class Thumb
     {
         global $bloghost;
 
+        if (!self::isAllowedExternalUrl($url)) {
+            throw new Exception($GLOBALS['zbp']->lang['error']['100']);
+        }
+
         $http = Network::Create();
         $http->open('GET', $url);
         $http->setRequestHeader('Referer', $bloghost);
@@ -268,6 +272,55 @@ class Thumb
         }
 
         throw new Exception($GLOBALS['zbp']->lang['error']['100']);
+    }
+
+    /**
+     * 判断远程 Url 是否允许被服务器请求（仅限 http/https、80/443 端口及公网地址，防止 SSRF）.
+     *
+     * @param string $url
+     *
+     * @return bool
+     */
+    protected static function isAllowedExternalUrl($url)
+    {
+        $parts = parse_url($url);
+        if (!is_array($parts) || empty($parts['scheme']) || empty($parts['host'])) {
+            return false;
+        }
+        if (isset($parts['user']) || isset($parts['pass'])) {
+            return false;
+        }
+
+        $scheme = strtolower($parts['scheme']);
+        if (!in_array($scheme, ['http', 'https'], true)) {
+            return false;
+        }
+
+        if (isset($parts['port'])) {
+            $default_port = ('https' === $scheme) ? 443 : 80;
+            if ((int) $parts['port'] !== $default_port) {
+                return false;
+            }
+        }
+
+        $host = strtolower(trim($parts['host'], '[]'));
+
+        if (false === filter_var($host, FILTER_VALIDATE_IP)) {
+            $ips = gethostbynamel($host);
+            if (!is_array($ips) || empty($ips)) {
+                return false;
+            }
+        } else {
+            $ips = [$host];
+        }
+
+        foreach ($ips as $ip) {
+            if (false !== is_intranet_ip($ip)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**

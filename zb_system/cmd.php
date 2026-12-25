@@ -255,6 +255,7 @@ switch ($zbp->action) {
         break;
     case 'PluginMng':
         if (GetVars('install', 'GET')) {
+            CheckIsRefererValid();
             InstallPlugin(GetVars('install', 'GET'));
             $zbp->BuildModule();
             $zbp->SaveCache();
@@ -280,13 +281,14 @@ switch ($zbp->action) {
         $zbp->BuildModule();
         $zbp->SaveCache();
         $zbp->SetHint('good');
-        Redirect_cmd_end('cmd.php?act=PluginMng' . $install);
+        Redirect_cmd_end('cmd.php?act=PluginMng' . $install . '&csrfToken=' . $zbp->GetCSRFToken());
         break;
     case 'ThemeMng':
-        if (GetVars('install', 'GET')) {
-            InstallPlugin(GetVars('install', 'GET'));
-        }
         if (GetVars('install', 'GET') !== null) {
+            CheckIsRefererValid();
+            if (GetVars('install', 'GET')) {
+                InstallPlugin(GetVars('install', 'GET'));
+            }
             $zbp->BuildTemplate();
         }
         Redirect_cmd_end('admin/index.php?' . GetVars('QUERY_STRING', 'SERVER'));
@@ -298,7 +300,7 @@ switch ($zbp->action) {
         $zbp->BuildModule();
         $zbp->SaveCache();
         $zbp->SetHint('good');
-        Redirect_cmd_end('cmd.php?act=ThemeMng' . $install);
+        Redirect_cmd_end('cmd.php?act=ThemeMng' . $install . '&csrfToken=' . $zbp->GetCSRFToken());
         break;
     case 'SidebarSet':
         CheckIsRefererValid();
@@ -347,6 +349,7 @@ switch ($zbp->action) {
         Redirect_cmd_end('cmd.php?act=SettingMng');
         break;
     case 'PostBat':
+        CheckIsRefererValid();
         BatchPost(GetVars('type', 'GET'));
         $zbp->BuildModule();
         $zbp->SaveCache();

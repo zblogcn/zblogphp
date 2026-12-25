@@ -211,6 +211,7 @@ function Admin_ArticleMng()
     );
 
     echo '<form method="post" action="' . $zbp->host . 'zb_system/cmd.php?act=PostBat&type=' . ZC_POST_TYPE_ARTICLE . '">';
+    echo '<input type="hidden" name="csrfToken" value="' . $zbp->GetCSRFToken() . '">';
     echo '<table border="1" class="tableFull tableBorder table_hover table_striped tableBorder-thcenter">';
 
     list($button_id_html) = MakeOrderButton('id', $p->UrlRule, $order_get);
@@ -358,6 +359,7 @@ function Admin_PageMng()
     );
 
     echo '<form method="post" action="' . $zbp->host . 'zb_system/cmd.php?act=PostBat&type=' . ZC_POST_TYPE_PAGE . '">';
+    echo '<input type="hidden" name="csrfToken" value="' . $zbp->GetCSRFToken() . '">';
     echo '<table border="1" class="tableFull tableBorder tableBorder-thcenter table_hover table_striped">';
 
     list($button_id_html) = MakeOrderButton('id', $p->UrlRule, $order_get);
