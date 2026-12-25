@@ -10,6 +10,11 @@
       "name": "UEditor",
       "source": "download",
       "url": "https://github.com/wdssmq/zbp_UEditor/releases/download/v1.7.0/UEditor_1.7.0_2022-09-15.zba"
+    },
+    {
+      "name": "LinksManage",
+      "source": "download",
+      "url": "https://github.com/wdssmq/zbp_LinksManage/releases/download/v1.2.5/LinksManage_1.2.5_2026-12-25.zba"
     }
   ]
 }
