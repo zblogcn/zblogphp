@@ -26,6 +26,16 @@ jobs:
           php-version: '8.2'
           coverage: none
 
+      - name: Cache Composer dependencies
+        if: steps.changed.outputs.any_changed == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            vendor
+            ~/.cache/composer
+            ~/.composer/cache
+          key: ${{ runner.os }}-composer-${{ hashFiles('composer.lock') }}
+
       - name: Install dependencies
         if: steps.changed.outputs.any_changed == 'true'
         run: composer install --no-interaction --no-progress --prefer-dist
