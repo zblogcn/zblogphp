@@ -34,7 +34,7 @@ zb_system/script/zblogphp.orig.js     export-ignore
 # 用户目录
 zb_users/
 
-# 预置插件
+# 预置插件，新规范：通过 .github\bundle-apps.json 导入
 zb_users/plugin/AdminColor
 zb_users/plugin/alipay                export-ignore
 zb_users/plugin/app_zblogcn_admin_css export-ignore
