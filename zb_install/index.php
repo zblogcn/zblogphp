@@ -101,6 +101,11 @@ if ($a) {
 <body clas="install">
   <div class="setup">
     <?php
+    if (0 == $zblogstep) {
+        Setup0();
+        echo '</div></body></html>';
+        exit;
+    }
     $s = $_SERVER['QUERY_STRING'] ?? '';
 $array = [];
 parse_str($s, $array);

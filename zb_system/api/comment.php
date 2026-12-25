@@ -59,7 +59,9 @@ function api_comment_get()
                 array(),
                 ApiGetAndFilterRelationQuery(
                     array(
-                        'Post' => array(),
+                        'Post' => array(
+                            'remove_props' => array('Content')
+                        ),
                         'Author' => array(
                             'other_props' => array('Url', 'Template', 'Avatar', 'StaticName'),
                             'remove_props' => array('Guid', 'Password', 'IP')
@@ -231,7 +233,10 @@ function api_comment_list()
         array(),
         ApiGetAndFilterRelationQuery(
             array(
-                'Post' => array(),
+                // 所属文章不返回全文，其余字段照常返回
+                'Post' => array(
+                    'remove_props' => array('Content')
+                ),
                 'Author' => array(
                     'other_props' => array('Url', 'Template', 'Avatar', 'StaticName'),
                     'remove_props' => array('Guid', 'Password', 'IP')
