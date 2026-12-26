@@ -143,7 +143,7 @@ class SQL__Global
                 if (is_string($arg)) {
                     $this->columns[] = "{$upperKeyword}({$arg})";
                 } else {
-                    if (is_integer(key($arg))) {
+                    if (is_int(key($arg))) {
                         if (count($arg) > 1) {
                             $this->columns[] = "{$upperKeyword}({$arg[0]}) AS {$arg[1]}";
                         } else {
@@ -482,7 +482,7 @@ class SQL__Global
             if (is_array($column)) {
                 $this->columnLoaderArray($column);
             } else {
-                if (is_integer($key)) {
+                if (is_int($key)) {
                     $this->columns[] = $column;
                 } else {
                     $this->columns[] = $key . ' AS ' . $column;
@@ -500,7 +500,7 @@ class SQL__Global
         // array_walk
         foreach ($table as $index => $tableValue) {
             if (is_string($tableValue)) {
-                if (!is_integer($index)) {
+                if (!is_int($index)) {
                     $tableData[] = " {$index} AS {$tableValue} "; // 给表加AS
                 } else {
                     $tableData[] = " {$tableValue} "; // 为保证兼容性，不加反引号

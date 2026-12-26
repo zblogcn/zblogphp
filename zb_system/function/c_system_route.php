@@ -252,7 +252,7 @@ function ViewAuto_Process_Args_with(&$array, $args_with, $route)
 {
     if (isset($args_with) && is_array($args_with)) {
         foreach ($args_with as $key => $value) {
-            if (is_integer($key) && is_scalar($value)) {
+            if (is_int($key) && is_scalar($value)) {
                 if (isset($_GET[$value])) {
                     $array[$value] = $_GET[$value];
                 }
@@ -290,7 +290,7 @@ function ViewAuto_Process_Args_Merge(&$route)
 
     $with = GetValueInArray($route, 'args_with', array());
     foreach ($with as $key => $value) {
-        if (is_integer($key) && is_scalar($value)) {
+        if (is_int($key) && is_scalar($value)) {
             if (isset($_GET[$value])) {
                 $array[$value] = $_GET[$value];
             }
@@ -756,7 +756,7 @@ function ViewSearch()
         $disablebot = true;
     }
 
-    $q = trim(htmlspecialchars($q));
+    $q = trim(htmlspecialchars((string) $q));
     $page = max(1, (int) $page);
 
     $w = array();

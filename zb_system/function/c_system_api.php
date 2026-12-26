@@ -329,7 +329,7 @@ function ApiCheckModAndAct($mod, $act)
             foreach ($array as $k => $v) {
                 $list_mod = $k;
                 $list_act = $v;
-                if (is_integer($k)) {
+                if (is_int($k)) {
                     $list_mod = $v;
                     $list_act = '';
                 }
@@ -353,7 +353,7 @@ function ApiCheckModAndAct($mod, $act)
             foreach ($array as $k => $v) {
                 $list_mod = $k;
                 $list_act = $v;
-                if (is_integer($k)) {
+                if (is_int($k)) {
                     $list_mod = $v;
                     $list_act = '';
                 }

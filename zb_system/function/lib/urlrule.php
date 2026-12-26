@@ -311,7 +311,7 @@ class UrlRule
                     $newargs[] = $value;
                 }
             } else {
-                if (is_integer($key)) {
+                if (is_int($key)) {
                     //如果是  array( 'alias1@name1', 'alias2@name2')
                     if (stripos($value, '@') !== false) {
                         $alias = SplitAndGet($value, '@', 0);
