@@ -7,7 +7,7 @@ if (!defined('ZBP_PATH')) {
     exit('Access denied');
 }
 
-//###############################################################################################################
+// ###############################################################################################################
 
 /**
  * API Check Enable.
@@ -56,7 +56,7 @@ function ApiTokenVerify()
 function ApiDebugHandler($error)
 {
     $GLOBALS['hooks']['Filter_Plugin_Debug_Handler_ZEE']['ApiDebugHandler'] = PLUGIN_EXITSIGNAL_RETURN;
-    //全局拦截error,exception
+    // 全局拦截error,exception
     echo ApiResponse(null, $error, method_exists($error, 'getHttpCode') ? $error->getHttpCode() : 500);
     if (!IS_CLI) {
         exit(1);
@@ -71,7 +71,7 @@ function ApiDebugHandler($error)
 function ApiShowError()
 {
     $GLOBALS['hooks']['Filter_Plugin_Zbp_ShowError']['ApiShowError'] = PLUGIN_EXITSIGNAL_BREAK;
-    //主动跳过，直接throw
+    // 主动跳过，直接throw
 }
 
 /**
@@ -299,7 +299,7 @@ function ApiCheckMods()
 {
     global $zbp, $api_allow_mods_rule, $api_disallow_mods_rule, $mod, $act;
 
-    //接口及对$mods_allow, $mods_disallow的添加
+    // 接口及对$mods_allow, $mods_disallow的添加
     foreach ($GLOBALS['hooks']['Filter_Plugin_API_CheckMods'] as $fpname => &$fpsignal) {
         $new_allow = $new_disallow = [];
         $fpname($new_allow, $new_disallow);
@@ -445,7 +445,7 @@ function ApiResponse($data = null, $error = null, $code = 200, $message = null)
         }
     }
 
-    //输出错误
+    // 输出错误
     if (!is_null($error)) {
         SetHttpStatusCode($code, true);
         $r = JsonEncode($response);
@@ -464,11 +464,11 @@ function ApiResponse($data = null, $error = null, $code = 200, $message = null)
 
     $r = JsonEncode($response);
 
-    //if (is_null($error) && $code !== 200) {
+    // if (is_null($error) && $code !== 200) {
     // 如果 code 不为 200，又不是系统抛出的错误，再来抛出一个 Exception，适配 phpunit
-    //ZbpErrorControl::SuspendErrorHook();
-    //throw new Exception($message, $code);
-    //}
+    // ZbpErrorControl::SuspendErrorHook();
+    // throw new Exception($message, $code);
+    // }
 
     return $r;
 }
@@ -555,14 +555,16 @@ function ApiGetObjectArray($object, $other_props = [], $remove_props = [], $with
             $remove_props[] = 'IP';
 
             break;
+
         case 'Comment':
             if (!$GLOBALS['zbp']->CheckRights('CommentAll')) {
                 $remove_props[] = 'Email';
                 $remove_props[] = 'IP';
                 $remove_props[] = 'Agent';
             }
+
             break;
-        // ...
+            // ...
     }
 
     foreach ($remove_props as $key => $value) {
@@ -690,11 +692,11 @@ function ApiGetPagebarInfo($option = null)
     $info = [];
     $pagebar = &$option['pagebar'];
 
-    //$info['Count'] = $pagebar->Count;
+    // $info['Count'] = $pagebar->Count;
     $info['AllCount'] = $pagebar->AllCount;
     $info['CurrentCount'] = $pagebar->CurrentCount;
-    //$info['PageBarCount'] = $pagebar->PageBarCount;
-    //$info['PageCount'] = $pagebar->PageCount;
+    // $info['PageBarCount'] = $pagebar->PageBarCount;
+    // $info['PageCount'] = $pagebar->PageCount;
     $info['PerPageCount'] = $pagebar->PerPageCount;
     $info['PageAll'] = $pagebar->PageAll;
     $info['PageNow'] = $pagebar->PageNow;
@@ -879,13 +881,13 @@ function ApiExecute($mod, $act, $get = [], $post = [])
         $act = 'get';
     }
 
-    //foreach ($GLOBALS['hooks']['Filter_Plugin_API_Dispatch'] as $fpname => &$fpsignal) {
+    // foreach ($GLOBALS['hooks']['Filter_Plugin_API_Dispatch'] as $fpname => &$fpsignal) {
     //    $fpname($mods, $mod, $act);
-    //}
+    // }
 
-    //if (ApiCheckModAndAct($mod, $act) === false) {
+    // if (ApiCheckModAndAct($mod, $act) === false) {
     //    return null;
-    //}
+    // }
 
     $func = null;
 
